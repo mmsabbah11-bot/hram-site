@@ -44,3 +44,11 @@ footer{border-top:1px solid var(--gb);background:rgba(8,16,26,.85);padding:30px 
 .related{margin-top:34px}.related ul{list-style:none;padding:0;display:flex;flex-wrap:wrap;gap:10px}.related li a{display:inline-block;padding:9px 16px;border:1px solid var(--gb);background:rgba(255,255,255,.04);text-decoration:none;color:#fff}.related li a:hover{border-color:var(--a);color:var(--a)}
 .note-box{margin-top:26px;font-size:14px;color:var(--mut);border-right:3px solid var(--a);padding-right:12px}
 .pcard.link{text-decoration:none;color:inherit}
+/* HRAM Pro Suite 4 store pages */
+body.suite4{text-align:right}
+body.suite4 .code,body.suite4 .sha{text-align:left}
+body.suite4 .prose{overflow-x:auto}
+body.suite4 .prose th{width:auto}
+body.suite4 .btn{max-width:100%;white-space:normal;text-align:center;justify-content:center}
+body.suite4 .vatline{font-size:13.5px;color:var(--mut);margin-top:4px}
+body.suite4 .pcard .b{min-width:0}
