@@ -52,3 +52,14 @@ body.suite4 .prose th{width:auto}
 body.suite4 .btn{max-width:100%;white-space:normal;text-align:center;justify-content:center}
 body.suite4 .vatline{font-size:13.5px;color:var(--mut);margin-top:4px}
 body.suite4 .pcard .b{min-width:0}
+
+/* 4–10 PC volume pricing */
+.table-scroll{overflow-x:auto;-webkit-overflow-scrolling:touch}
+body.suite4 .qty-block .qty-product{margin:18px 0 8px;font-size:16px;color:#dfe6ee}
+body.suite4 .qty-table{border-collapse:collapse;width:100%;margin:0 0 8px}
+body.suite4 .qty-table th,body.suite4 .qty-table td{border:1px solid var(--gb);padding:8px 12px;text-align:right;vertical-align:middle}
+body.suite4 .qty-table th{background:rgba(255,255,255,.06);font-weight:700}
+body.suite4 .qty-table .btn{padding:8px 14px;font-size:14px;width:100%;box-sizing:border-box}
+body.suite4 .qty-label{display:block;font-size:14px;color:var(--mut);margin:8px 0 6px}
+body.suite4 .qty-select{width:100%;max-width:100%;padding:10px 12px;border:1px solid var(--gb);background:rgba(255,255,255,.06);color:#fff;font-family:inherit;font-size:16px;border-radius:8px}
+body.suite4 .qty-block [data-qty-btn]{margin-top:10px}
