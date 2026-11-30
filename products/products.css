@@ -63,3 +63,7 @@ body.suite4 .qty-table .btn{padding:8px 14px;font-size:14px;width:100%;box-sizin
 body.suite4 .qty-label{display:block;font-size:14px;color:var(--mut);margin:8px 0 6px}
 body.suite4 .qty-select{width:100%;max-width:100%;padding:10px 12px;border:1px solid var(--gb);background:rgba(255,255,255,.06);color:#fff;font-family:inherit;font-size:16px;border-radius:8px}
 body.suite4 .qty-block [data-qty-btn]{margin-top:10px}
+/* Promo videos – HRAM Pro Suite 4 */
+.shots video.demo{width:100%;display:block;background:#111}
+.shots figure.tall{display:flex;flex-direction:column;align-items:center}
+.shots figure.tall video{width:auto;max-width:100%;max-height:560px}
