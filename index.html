@@ -9,7 +9,7 @@
 <meta name="theme-color" content="#12304f">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Heebo:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Heebo:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
 <link rel="canonical" href="https://hram.co.il/">
 <meta property="og:locale" content="he_IL">
 <meta property="og:site_name" content="הרם הנדסה ותחבורה">
@@ -193,8 +193,64 @@ h1{font-size:clamp(28px,3.2vw,42px)}
 header{background:#fff;backdrop-filter:none;box-shadow:none;border-bottom:1px solid #D9E0E8}
 body{background:#F4F6F8;background-image:linear-gradient(rgba(13,33,63,.05) 1px,transparent 1px),linear-gradient(90deg,rgba(13,33,63,.05) 1px,transparent 1px);background-size:28px 28px}
 .dock{display:none}
+.cine{position:relative;height:100vh;min-height:640px;margin-top:-78px;background:#07111F;overflow:hidden;color:#F4F3EF}
+.cine canvas{position:absolute;inset:0;width:100%;height:100%;display:block;cursor:grab}
+.cine.dragging canvas{cursor:grabbing}
+.cine.no-gl{background:#07111F url(/img/copy-bureau.jpg) center/cover}
+.cine-shade{position:absolute;inset:0;pointer-events:none;background:linear-gradient(90deg,rgba(7,17,31,.15) 20%,rgba(7,17,31,.55) 58%,rgba(7,17,31,.88) 100%)}
+.cine-copy{position:absolute;z-index:3;inset-inline-end:6vw;top:18vh;max-width:34rem;text-align:right}
+.cine-copy h1{font-weight:900;font-size:clamp(46px,5.6vw,84px);line-height:1.02;color:#F7F4EE;margin:0 0 16px}
+.cine-copy .sub{color:#d5dde6;font-size:18px;max-width:28rem;margin-inline-start:auto}
+.cine .kicker{color:#00C47D;letter-spacing:.08em;font-size:13px}
+.hud{position:absolute;z-index:3;font:500 11px ui-monospace,monospace;letter-spacing:.08em;color:rgba(247,244,238,.72);direction:ltr}
+.hud-tl{top:96px;left:22px}
+.hud-bl{bottom:22px;left:22px}
+.hud-br{bottom:22px;right:22px}
+.plates{display:grid;grid-template-columns:1.35fr .9fr;grid-template-rows:1fr 1fr;gap:14px;background:#07111F;padding:28px max(20px,calc((100% - 1160px)/2)) 56px}
+.plate{position:relative;border:1px solid rgba(255,255,255,.14);padding:28px 26px 24px;min-height:240px;overflow:hidden;display:flex;flex-direction:column;text-decoration:none;color:inherit}
+.plate.tall{grid-row:span 2;background:#0D213F;color:#F4F3EF;min-height:520px}
+.plate.stone{background:#F4F3EF;color:#0D213F}
+.plate.obs{background:#07111F;color:#F4F3EF}
+.plate .num{font-weight:900;font-size:64px;line-height:.8;color:rgba(245,158,11,.85);margin-bottom:18px}
+.plate.stone .num{color:#0D213F}
+.plate h2{font-size:clamp(26px,2.4vw,36px);font-weight:800;margin:0 0 10px}
+.plate p{margin:0 0 18px;max-width:28rem}
+.plate .btn{margin-top:auto;align-self:flex-start}
+.plate svg.draw{width:100%;height:140px;margin-top:12px}
+.plate svg.draw path{fill:none;stroke:#00C47D;stroke-width:1.4;stroke-dasharray:240;stroke-dashoffset:240;animation:draw 2.8s ease forwards}
+.plate.stone svg.draw path{stroke:#0D213F}
+@keyframes draw{to{stroke-dashoffset:0}}
+.sheet{background:#F4F3EF;color:#0D213F;padding:28px 0 56px}
+.titleblock{width:100%;border-collapse:collapse;background:#fff;border:1px solid #0D213F}
+.titleblock th,.titleblock td{border:1px solid #0D213F;padding:10px 12px;text-align:right;font-size:15px}
+.titleblock th{width:22%;font-weight:700;background:#07111F;color:#F4F3EF}
+.screen{background:#07111F;color:#F4F3EF;padding:56px 0}
+.screen h2,.screen .intro{color:#F4F3EF}
+.screen .intro{color:#c9d4df}
+.screen .pb span{background:#00915A;border-radius:2px;padding:14px 22px;font-weight:800}
+header.over{background:transparent;border-color:transparent}
+header.over .logo img{filter:brightness(0) invert(1)}
+header.over nav a{color:#F4F3EF}
+header.over nav a:hover{color:#00C47D}
+header.over .burger{color:#F4F3EF;border-color:#F4F3EF;background:transparent}
+header.over nav.open{background:#fff}
+header.over nav.open a{color:#0D213F}
+@media (prefers-reduced-motion:reduce){.plate svg.draw path{animation:none;stroke-dashoffset:0}}
 @media(max-width:760px){
   .hero-stack{display:flex}
+  .cine{height:auto;min-height:100svh}
+  html,body{overflow-x:hidden}
+  .ctas{flex-wrap:wrap}
+  .fold{display:none}
+  .titleblock{table-layout:fixed;width:100%}
+  .cine{margin-top:-64px}
+  .cine-copy{position:relative;inset:auto;padding:108px 18px 28px;max-width:100%;box-sizing:border-box}
+  .cine-copy h1{font-size:clamp(34px,11vw,52px)}
+  .cine-shade{background:linear-gradient(180deg,rgba(7,17,31,.2),rgba(7,17,31,.88))}
+  .cine canvas{position:absolute}
+  .plates{grid-template-columns:1fr;padding-top:18px}
+  .plate.tall{grid-row:auto;min-height:0}
+  .hud-tl{top:74px}
   .pillars{order:-1;grid-template-columns:1fr}
   .head-cta{display:none}
   .logo img{height:44px}
@@ -216,7 +272,7 @@ body{background:#F4F6F8;background-image:linear-gradient(rgba(13,33,63,.05) 1px,
 </style>
 </head>
 <body>
-<header>
+<header id="hd" class="over">
 <div class="c nav">
 <a href="#top" class="logo"><img src="/img/logo.png" alt="הרם הנדסה ותחבורה"></a>
 <nav id="nv">
@@ -233,42 +289,59 @@ body{background:#F4F6F8;background-image:linear-gradient(rgba(13,33,63,.05) 1px,
 </div>
 </header>
 <main id="top">
-<section class="hero">
-<div class="c hero-stack">
-<div class="hero-grid">
-<div>
-<p class="kicker">הרם הנדסה ותחבורה בע״מ · ח.פ. 516561032</p>
-<h1>משרד הנדסה ותחבורה בטורעאן, ומכון העתקות.</h1>
-<p class="sub">מתכננים תנועה וחניה, מכינים נספחים להיתר והסדרי תנועה זמניים, ומלווים פיקוח וניהול של פרויקטים בצפון. באותו משרד פועל מכון העתקות לתוכניות.</p>
+<section class="cine" id="stage">
+<canvas id="studio" aria-label="מודל תלת־ממדי של מחלף, כיכר וגשר"></canvas>
+<div class="cine-shade"></div>
+<p class="hud hud-tl">32.77766° N · 35.38047° E</p>
+<p class="hud hud-bl">SCALE 1:500 · HRAM ENGINEERING</p>
+<p class="hud hud-br">0+000 · 0+150 · R=35m · גרור לסיבוב</p>
+<div class="cine-copy">
+<p class="kicker">הרם הנדסה ותחבורה בע״מ</p>
+<h1>משרד הנדסה<br>ותחבורה בטורעאן.</h1>
+<p class="sub">תכנון תנועה, נספחי חניה, הסדרי תנועה זמניים, ומכון העתקות עד A0. אותו משרד, רחוב אבן סינא 105.</p>
 <div class="ctas">
-<a class="btn" href="tel:0543489357">התקשרו למשרד</a>
-<a class="btn g" href="/plan-printing/">הזמנת הדפסה או סריקה</a>
-<a class="btn g" href="https://wa.me/972528790339?text=%D7%A9%D7%9C%D7%95%D7%9D%2C%20%D7%94%D7%92%D7%A2%D7%AA%D7%99%20%D7%9E%D7%94%D7%90%D7%AA%D7%A8%20hram.co.il" target="_blank" rel="noopener noreferrer">וואטסאפ 052-8790339</a>
-</div>
-</div>
-<div class="stage" id="stage">
-<canvas id="studio" aria-label="מודל תלת־ממדי של כיכר ומחלף"></canvas>
-<p class="stage-cap">מודל כיכר ומעבר עילי</p>
-</div>
-</div>
-<div class="pillars">
-<article class="pillar"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M4 26h24M8 26V12l8-6 8 6v14M14 26v-6h4v6"/></svg><h2>הנדסה ותכנון תחבורה</h2><p>נספחי תנועה וחניה, הסדרי תנועה זמניים, כבישים, צמתים וכיכרות.</p><a class="btn" href="/services/">לשירותי ההנדסה</a></article>
-<article class="pillar"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M6 10h20v14H6zM10 10V6h12v4M10 18h12M10 22h8"/></svg><h2>מכון העתקות והדפסות</h2><p>הדפסה וסריקה עד A0, קיפול גרמושקה, כריכה והדבקה על קאפה. מחשבון והעלאת קבצים.</p><a class="btn" href="/plan-printing/">למחשבון ולהעלאה</a></article>
-<article class="pillar"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M6 8h20v16H6zM6 13h20M12 8v5"/></svg><h2>תוכנות וכלים</h2><p>HRAM Pro Suite ל-AutoCAD. Parking Pro ₪1,349, Road &amp; Roundabout ₪3,130, החבילה ₪3,799. כולל מע״מ.</p><a class="btn" href="/products/">לחנות התוכנות</a></article>
+<a class="btn" href="/plan-printing/">שליחת תוכניות</a>
+<a class="btn g" href="/services/">שירותי הנדסה</a>
+<a class="btn g" href="tel:0543489357">054-3489357</a>
 </div>
 </div>
 </section>
-<section class="trust" aria-label="פרטי המשרד">
+<section class="plates">
+<div class="c" style="display:contents;max-width:none;padding:0">
+<a class="plate tall" href="/services/">
+<div class="num">01</div>
+<h2>הנדסה ותכנון תחבורה</h2>
+<p>נספחי תנועה וחניה, הסדרי תנועה זמניים, צמתים, כיכרות וכבישים בצפון.</p>
+<svg class="draw" viewBox="0 0 280 140" aria-hidden="true"><path d="M20 110h240M40 110V40h70v70M150 110c30-70 80-70 90 0M70 70h40"/><circle cx="188" cy="78" r="18"/></svg>
+<span class="btn">לשירותי ההנדסה</span>
+</a>
+<a class="plate stone" href="/plan-printing/">
+<div class="num">02</div>
+<h2>מכון העתקות, A0</h2>
+<p>הדפסה, סריקה, קיפול גרמושקה, כריכה וקאפה. מחשבון והעלאת PDF או DWF.</p>
+<svg class="draw" viewBox="0 0 280 90" aria-hidden="true"><path d="M30 20h180v50H30zM210 35c20 0 36 8 40 20M30 45h180"/></svg>
+<span class="btn">למחשבון ולהעלאה</span>
+</a>
+<a class="plate obs" href="/products/">
+<div class="num">03</div>
+<h2>תוכנות HRAM Pro Suite</h2>
+<p>Parking Pro ₪1,349. Road &amp; Roundabout ₪3,130. החבילה ₪3,799. למחשב לשנה, כולל מע״מ.</p>
+<svg class="draw" viewBox="0 0 280 90" aria-hidden="true"><path d="M24 70h232M40 70V28h36v42M100 70c18-40 48-40 66 0M168 48h70M168 58h50"/></svg>
+<span class="btn">לחנות התוכנות</span>
+</a>
+</div>
+</section>
+<section class="sheet" aria-label="טבלת כותרת">
 <div class="c">
-<div class="facts">
-<div><small>כתובת</small><b>רחוב אבן סינא 105, טורעאן</b></div>
-<div><small>משרד ההנדסה</small><b>א׳–ה׳, 09:00 עד 17:00</b></div>
-<div><small>מכון העתקות</small><b>כל השבוע, 08:00 עד 19:00</b></div>
-<div><small>דוא״ל</small><b><a href="mailto:office@hram.co.il">office@hram.co.il</a></b></div>
-</div>
+<table class="titleblock">
+<tr><th>משרד</th><td>הרם הנדסה ותחבורה בע״מ</td><th>ח.פ.</th><td dir="ltr">516561032</td></tr>
+<tr><th>מיקום</th><td>רחוב אבן סינא 105, טורעאן</td><th>דוא״ל</th><td><a href="mailto:office@hram.co.il">office@hram.co.il</a></td></tr>
+<tr><th>שעות משרד</th><td>א׳–ה׳, 09:00 עד 17:00</td><th>טלפון</th><td><a href="tel:0543489357" dir="ltr">054-3489357</a></td></tr>
+<tr><th>מכון העתקות</th><td>כל השבוע, כולל שישי ושבת, 08:00 עד 19:00</td><th>וואטסאפ</th><td><a href="https://wa.me/972528790339" dir="ltr">052-8790339</a></td></tr>
+</table>
 </div>
 </section>
-<section id="video">
+<section class="screen" id="video">
 <div class="c">
 <h2>סרטון על המשרד</h2>
 <p class="intro">תכנון, פיקוח וניהול. הסרטון לא מתנגן לבד.</p>
@@ -471,6 +544,8 @@ body{background:#F4F6F8;background-image:linear-gradient(rgba(13,33,63,.05) 1px,
 <script type="module" src="/js/studio-model.js"></script>
 <script src="/js/motion.js" defer></script>
 <script>
+var hd=document.getElementById('hd');
+addEventListener('scroll',function(){hd.classList.toggle('over',scrollY<40)},{passive:true});
 var burger=document.querySelector('.burger'),nv=document.getElementById('nv');
 burger.addEventListener('click',function(){var open=nv.classList.toggle('open');burger.setAttribute('aria-expanded',open?'true':'false')});
 nv.querySelectorAll('a').forEach(function(a){a.addEventListener('click',function(){nv.classList.remove('open');burger.setAttribute('aria-expanded','false')})});

@@ -200,4 +200,16 @@ nav a.on{color:#00915A}
 @media print{.dock{display:none}}
 .bureau-photo{overflow:hidden}
 .fold{left:12px;filter:none}
-@media(max-width:760px){.head-cta{display:none}.logo img{height:44px}.dock{height:52px}}
+@media(max-width:760px){.head-cta{display:none}.logo img{height:44px}.dock{height:52px;top:auto}}
+main > section.hero{background:#07111F;color:#F4F3EF;padding:56px 0 42px}
+main > section.hero h1,main > section.hero .tag,main > section.hero .crumb{color:#F4F3EF}
+main > section.hero .lead{color:#c5d0db}
+main > section.hero .crumb a{color:#00C47D}
+.flagship{background:#07111F;color:#F4F3EF;padding:28px 22px 8px;margin:0 0 36px;border:1px solid rgba(255,255,255,.12)}
+.flagship h2,.flagship p{color:#F4F3EF}
+.flagship .compare{border-color:rgba(255,255,255,.16)}
+.flagship .compare article{background:#0D213F;color:#F4F3EF;border-color:rgba(255,255,255,.14)}
+.flagship .price,.flagship a{color:#F4F3EF}
+.flagship .mark{background:#F59E0B;color:#07111F;border-radius:2px}
+.po .hero .bureau-photo{border:1px solid rgba(0,196,125,.55)}
+.po .hero figcaption{color:#c5d0db}
