@@ -1,1 +1,6 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32"><path d="M0 0h32v24l-8 8H0z" fill="#f0a81c"/><text x="16" y="21" font-family="Arial" font-weight="900" font-size="14" text-anchor="middle" fill="#0b1724">HR</text></svg>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32">
+  <rect width="32" height="32" fill="#12304f"/>
+  <path fill="#fff" d="M6 5h20v5h-6.2v3.2H26v4.6h-7.4L16 27l-2.6-9.2H6v-4.6h6.2V10H6V5z"/>
+  <path fill="#12304f" d="M13.2 18.2h5.6L21 27h-10l2.2-8.8z"/>
+  <path fill="#2f9d57" d="M15.15 19.2h1.7L17.6 26h-3.2l.75-6.8z"/>
+</svg>
