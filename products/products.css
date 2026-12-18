@@ -205,6 +205,9 @@ main > section.hero{background:#07111F;color:#F4F3EF;padding:56px 0 42px}
 main > section.hero h1,main > section.hero .tag,main > section.hero .crumb{color:#F4F3EF}
 main > section.hero .lead{color:#c5d0db}
 main > section.hero .crumb a{color:#00C47D}
+main > section.hero.shot{position:relative;isolation:isolate;background:#07111F var(--shot) center/cover no-repeat}
+main > section.hero.shot:before{content:"";position:absolute;inset:0;background:rgba(7,17,31,.55);z-index:0}
+main > section.hero.shot > .c{position:relative;z-index:1}
 .flagship{background:#07111F;color:#F4F3EF;padding:28px 22px 8px;margin:0 0 36px;border:1px solid rgba(255,255,255,.12)}
 .flagship h2,.flagship p{color:#F4F3EF}
 .flagship .compare{border-color:rgba(255,255,255,.16)}

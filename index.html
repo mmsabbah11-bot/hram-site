@@ -193,11 +193,16 @@ h1{font-size:clamp(28px,3.2vw,42px)}
 header{background:#fff;backdrop-filter:none;box-shadow:none;border-bottom:1px solid #D9E0E8}
 body{background:#F4F6F8;background-image:linear-gradient(rgba(13,33,63,.05) 1px,transparent 1px),linear-gradient(90deg,rgba(13,33,63,.05) 1px,transparent 1px);background-size:28px 28px}
 .dock{display:none}
-.cine{position:relative;height:100vh;min-height:640px;margin-top:-78px;background:#07111F;overflow:hidden;color:#F4F3EF}
-.cine canvas{position:absolute;inset:0;width:100%;height:100%;display:block;cursor:grab}
-.cine.dragging canvas{cursor:grabbing}
-.cine.no-gl{background:#07111F url(/img/copy-bureau.jpg) center/cover}
-.cine-shade{position:absolute;inset:0;pointer-events:none;background:linear-gradient(90deg,rgba(7,17,31,.15) 20%,rgba(7,17,31,.55) 58%,rgba(7,17,31,.88) 100%)}
+.cine{position:relative;height:100vh;min-height:640px;margin-top:-78px;background:#07111F url(/img/stills/hero-poster.jpg) center/cover no-repeat;overflow:hidden;color:#F4F3EF}
+.cine-video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:0;background:#07111F url(/img/stills/hero-poster.jpg) center/cover no-repeat}
+.cine-shade{position:absolute;inset:0;z-index:1;pointer-events:none;background:linear-gradient(90deg,rgba(7,17,31,.34) 0%,rgba(7,17,31,.48) 42%,rgba(7,17,31,.78) 100%)}
+.bg-toggle{margin-top:14px;background:transparent;color:#F4F3EF;border:1px solid rgba(244,243,239,.55);border-radius:2px;padding:7px 12px;font:600 13px Heebo,Arial,sans-serif;cursor:pointer}
+.bg-toggle:hover{border-color:#F4F3EF}
+#soundDlg{position:fixed;top:50%;left:50%;transform:translate(-50%,-50%);margin:0;border:1px solid rgba(255,255,255,.2);border-radius:2px;padding:0;background:#07111F;color:#F4F3EF;width:min(960px,94vw);max-width:960px;max-height:90vh}
+#soundDlg::backdrop{background:rgba(7,17,31,.86)}
+#soundDlg video{width:100%;display:block;background:#07111F}
+#soundDlg .bar{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:10px 12px}
+#soundDlg .bar button{background:transparent;color:#F4F3EF;border:1px solid rgba(244,243,239,.55);border-radius:2px;padding:6px 12px;font:600 14px Heebo,Arial,sans-serif;cursor:pointer}
 .cine-copy{position:absolute;z-index:3;inset-inline-end:6vw;top:18vh;max-width:34rem;text-align:right}
 .cine-copy h1{font-weight:900;font-size:clamp(46px,5.6vw,84px);line-height:1.02;color:#F7F4EE;margin:0 0 16px}
 .cine-copy .sub{color:#d5dde6;font-size:18px;max-width:28rem;margin-inline-start:auto}
@@ -207,19 +212,17 @@ body{background:#F4F6F8;background-image:linear-gradient(rgba(13,33,63,.05) 1px,
 .hud-bl{bottom:22px;left:22px}
 .hud-br{bottom:22px;right:22px}
 .plates{display:grid;grid-template-columns:1.35fr .9fr;grid-template-rows:1fr 1fr;gap:14px;background:#07111F;padding:28px max(20px,calc((100% - 1160px)/2)) 56px}
-.plate{position:relative;border:1px solid rgba(255,255,255,.14);padding:28px 26px 24px;min-height:240px;overflow:hidden;display:flex;flex-direction:column;text-decoration:none;color:inherit}
-.plate.tall{grid-row:span 2;background:#0D213F;color:#F4F3EF;min-height:520px}
-.plate.stone{background:#F4F3EF;color:#0D213F}
-.plate.obs{background:#07111F;color:#F4F3EF}
-.plate .num{font-weight:900;font-size:64px;line-height:.8;color:rgba(245,158,11,.85);margin-bottom:18px}
-.plate.stone .num{color:#0D213F}
-.plate h2{font-size:clamp(26px,2.4vw,36px);font-weight:800;margin:0 0 10px}
-.plate p{margin:0 0 18px;max-width:28rem}
+.plate{position:relative;border:1px solid rgba(255,255,255,.14);padding:28px 26px 24px;min-height:240px;overflow:hidden;display:flex;flex-direction:column;text-decoration:none;color:#F4F3EF;background:#07111F}
+.plate.tall{grid-row:span 2;min-height:520px}
+.plate-bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:0;transform:scale(1.02);transition:transform .7s ease}
+.plate:hover .plate-bg{transform:scale(1.08)}
+.plate .veil{position:absolute;inset:0;z-index:1;background:rgba(7,17,31,.58)}
+.plate.tall .veil{background:linear-gradient(180deg,rgba(7,17,31,.42),rgba(7,17,31,.72))}
+.plate > :not(.plate-bg):not(.veil){position:relative;z-index:2}
+.plate .num{font-weight:900;font-size:64px;line-height:.8;color:rgba(245,158,11,.92);margin-bottom:18px}
+.plate h2{font-size:clamp(26px,2.4vw,36px);font-weight:800;margin:0 0 10px;color:#F7F4EE}
+.plate p{margin:0 0 18px;max-width:28rem;color:#e6edf4}
 .plate .btn{margin-top:auto;align-self:flex-start}
-.plate svg.draw{width:100%;height:140px;margin-top:12px}
-.plate svg.draw path{fill:none;stroke:#00C47D;stroke-width:1.4;stroke-dasharray:240;stroke-dashoffset:240;animation:draw 2.8s ease forwards}
-.plate.stone svg.draw path{stroke:#0D213F}
-@keyframes draw{to{stroke-dashoffset:0}}
 .sheet{background:#F4F3EF;color:#0D213F;padding:28px 0 56px}
 .titleblock{width:100%;border-collapse:collapse;background:#fff;border:1px solid #0D213F}
 .titleblock th,.titleblock td{border:1px solid #0D213F;padding:10px 12px;text-align:right;font-size:15px}
@@ -235,7 +238,10 @@ header.over nav a:hover{color:#00C47D}
 header.over .burger{color:#F4F3EF;border-color:#F4F3EF;background:transparent}
 header.over nav.open{background:#fff}
 header.over nav.open a{color:#0D213F}
-@media (prefers-reduced-motion:reduce){.plate svg.draw path{animation:none;stroke-dashoffset:0}}
+@media (prefers-reduced-motion:reduce){
+  .cine-video{display:none}
+  .plate-bg,.plate:hover .plate-bg{transform:none;transition:none}
+}
 @media(max-width:760px){
   .hero-stack{display:flex}
   .cine{height:auto;min-height:100svh}
@@ -246,8 +252,7 @@ header.over nav.open a{color:#0D213F}
   .cine{margin-top:-64px}
   .cine-copy{position:relative;inset:auto;padding:108px 18px 28px;max-width:100%;box-sizing:border-box}
   .cine-copy h1{font-size:clamp(34px,11vw,52px)}
-  .cine-shade{background:linear-gradient(180deg,rgba(7,17,31,.2),rgba(7,17,31,.88))}
-  .cine canvas{position:absolute}
+  .cine-shade{background:linear-gradient(180deg,rgba(7,17,31,.45),rgba(7,17,31,.78))}
   .plates{grid-template-columns:1fr;padding-top:18px}
   .plate.tall{grid-row:auto;min-height:0}
   .hud-tl{top:74px}
@@ -290,11 +295,11 @@ header.over nav.open a{color:#0D213F}
 </header>
 <main id="top">
 <section class="cine" id="stage">
-<canvas id="studio" aria-label="מודל תלת־ממדי של מחלף, כיכר וגשר"></canvas>
+<video id="bgv" class="cine-video" autoplay muted loop playsinline poster="/img/stills/hero-poster.jpg" aria-hidden="true"></video>
 <div class="cine-shade"></div>
 <p class="hud hud-tl">32.77766° N · 35.38047° E</p>
-<p class="hud hud-bl">SCALE 1:500 · HRAM ENGINEERING</p>
-<p class="hud hud-br">0+000 · 0+150 · R=35m · גרור לסיבוב</p>
+<p class="hud hud-bl">אבן סינא 105 · טורעאן</p>
+<p class="hud hud-br">סרטון התדמית של המשרד</p>
 <div class="cine-copy">
 <p class="kicker">הרם הנדסה ותחבורה בע״מ</p>
 <h1>משרד הנדסה<br>ותחבורה בטורעאן.</h1>
@@ -303,30 +308,39 @@ header.over nav.open a{color:#0D213F}
 <a class="btn" href="/plan-printing/">שליחת תוכניות</a>
 <a class="btn g" href="/services/">שירותי הנדסה</a>
 <a class="btn g" href="tel:0543489357">054-3489357</a>
+<button class="btn g" type="button" id="watchSound">צפה בסרטון עם שמע</button>
 </div>
+<button class="bg-toggle" type="button" id="bgToggle" aria-pressed="false">עצירת הרקע</button>
 </div>
 </section>
+<dialog id="soundDlg" aria-label="סרטון התדמית עם שמע" style="position:fixed;inset:auto;top:50%;left:50%;right:auto;bottom:auto;transform:translate(-50%,-50%);margin:0;width:min(960px,94vw)">
+<div class="bar"><span>סרטון התדמית של הרם</span><button type="button" id="closeSound">סגירה</button></div>
+<video id="soundV" controls playsinline preload="none" poster="/img/stills/hero-poster.jpg"></video>
+</dialog>
 <section class="plates">
 <div class="c" style="display:contents;max-width:none;padding:0">
 <a class="plate tall" href="/services/">
+<img class="plate-bg" src="/img/stills/road-paving.jpg" alt="">
+<div class="veil"></div>
 <div class="num">01</div>
 <h2>הנדסה ותכנון תחבורה</h2>
 <p>נספחי תנועה וחניה, הסדרי תנועה זמניים, צמתים, כיכרות וכבישים בצפון.</p>
-<svg class="draw" viewBox="0 0 280 140" aria-hidden="true"><path d="M20 110h240M40 110V40h70v70M150 110c30-70 80-70 90 0M70 70h40"/><circle cx="188" cy="78" r="18"/></svg>
 <span class="btn">לשירותי ההנדסה</span>
 </a>
 <a class="plate stone" href="/plan-printing/">
+<img class="plate-bg" src="/img/copy-bureau.jpg" alt="">
+<div class="veil"></div>
 <div class="num">02</div>
 <h2>מכון העתקות, A0</h2>
 <p>הדפסה, סריקה, קיפול גרמושקה, כריכה וקאפה. מחשבון והעלאת PDF או DWF.</p>
-<svg class="draw" viewBox="0 0 280 90" aria-hidden="true"><path d="M30 20h180v50H30zM210 35c20 0 36 8 40 20M30 45h180"/></svg>
 <span class="btn">למחשבון ולהעלאה</span>
 </a>
 <a class="plate obs" href="/products/">
+<img class="plate-bg" src="/products/img/parking_ribbon.webp" alt="">
+<div class="veil"></div>
 <div class="num">03</div>
 <h2>תוכנות HRAM Pro Suite</h2>
 <p>Parking Pro ₪1,349. Road &amp; Roundabout ₪3,130. החבילה ₪3,799. למחשב לשנה, כולל מע״מ.</p>
-<svg class="draw" viewBox="0 0 280 90" aria-hidden="true"><path d="M24 70h232M40 70V28h36v42M100 70c18-40 48-40 66 0M168 48h70M168 58h50"/></svg>
 <span class="btn">לחנות התוכנות</span>
 </a>
 </div>
@@ -341,18 +355,6 @@ header.over nav.open a{color:#0D213F}
 </table>
 </div>
 </section>
-<section class="screen" id="video">
-<div class="c">
-<h2>סרטון על המשרד</h2>
-<p class="intro">תכנון, פיקוח וניהול. הסרטון לא מתנגן לבד.</p>
-<div class="video-wrap vbox" id="vbox" role="button" tabindex="0" aria-label="הפעלת הסרטון">
-<img src="video/hram_promo_poster.jpg" alt="תמונת פתיחה של סרטון הרם הנדסה ותחבורה">
-<div class="pb"><span>הפעלה</span></div>
-<video id="pv" controls playsinline preload="none" poster="video/hram_promo_poster.jpg"></video>
-</div>
-</div>
-</section>
-
 <section id="services">
 <div class="c">
 <h2>שירותי המשרד</h2>
@@ -540,8 +542,6 @@ header.over nav.open a{color:#0D213F}
 <a href="https://wa.me/972528790339?text=%D7%A9%D7%9C%D7%95%D7%9D%2C%20%D7%A9%D7%9C%D7%99%D7%97%D7%AA%20%D7%A7%D7%95%D7%91%D7%A5" target="_blank" rel="noopener noreferrer">וואטסאפ</a>
 <a href="https://waze.com/ul?ll=32.77766,35.38047&navigate=yes" target="_blank" rel="noopener noreferrer">Waze</a>
 </nav>
-<script type="importmap">{"imports":{"three":"/vendor/three.module.js"}}</script>
-<script type="module" src="/js/studio-model.js"></script>
 <script src="/js/motion.js" defer></script>
 <script>
 var hd=document.getElementById('hd');
@@ -555,10 +555,42 @@ document.getElementById('fm').onsubmit=function(e){
   var b='שם: '+f.get('n')+'\nטלפון: '+f.get('p')+'\nנושא: '+f.get('t')+'\n\n'+f.get('m');
   location.href='mailto:office@hram.co.il?subject='+encodeURIComponent('פנייה מהאתר – '+f.get('t'))+'&body='+encodeURIComponent(b);
 };
-var vb=document.getElementById('vbox'),pv=document.getElementById('pv');
-function playV(){if(vb.classList.contains('play'))return;pv.src=matchMedia('(max-width:900px)').matches?'video/hram_promo_720p.mp4':'video/hram_promo_1080p.mp4';vb.classList.add('play');pv.play()}
-vb.addEventListener('click',playV);
-vb.addEventListener('keydown',function(e){if(e.key==='Enter'||e.key===' '){e.preventDefault();playV()}});
+(function(){
+  var bg=document.getElementById('bgv');
+  var toggle=document.getElementById('bgToggle');
+  var watch=document.getElementById('watchSound');
+  var dlg=document.getElementById('soundDlg');
+  var sv=document.getElementById('soundV');
+  var reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var src=matchMedia('(max-width:900px)').matches?'/video/hram_promo_720p.mp4':'/video/hram_promo_1080p.mp4';
+  function resumeBg(){if(!reduce && toggle.getAttribute('aria-pressed')!=='true'){var p=bg.play();if(p)p.catch(function(){})}}
+  if(reduce){
+    bg.removeAttribute('autoplay');
+    bg.pause();
+    toggle.hidden=true;
+  }else{
+    bg.src=src;
+    bg.muted=true;
+    var p=bg.play();
+    if(p)p.catch(function(){});
+    toggle.addEventListener('click',function(){
+      if(bg.paused){bg.play();toggle.textContent='עצירת הרקע';toggle.setAttribute('aria-pressed','false')}
+      else{bg.pause();toggle.textContent='ניגון הרקע';toggle.setAttribute('aria-pressed','true')}
+    });
+  }
+  watch.addEventListener('click',function(){
+    bg.pause();
+    if(!sv.getAttribute('src')) sv.src='/video/hram_promo_1080p.mp4';
+    sv.muted=false;
+    dlg.showModal();
+    var p=sv.play();
+    if(p)p.catch(function(){});
+  });
+  function shut(){sv.pause();if(dlg.open)dlg.close();resumeBg()}
+  document.getElementById('closeSound').addEventListener('click',shut);
+  dlg.addEventListener('cancel',function(){sv.pause();resumeBg()});
+  dlg.addEventListener('close',function(){sv.pause()});
+})();
 </script>
 </body>
 </html>
