@@ -138,8 +138,8 @@ footer .logo img{height:52px;margin-bottom:10px}
 footer a{color:var(--n)}
 footer li{list-style:none;line-height:1.9}
 .cp{padding-top:14px;display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;font-size:13.5px}
-.hram-wa{position:fixed;left:18px;bottom:18px;z-index:50;display:flex;align-items:center;gap:8px;background:#1ebe5d;color:#fff;font:700 15px Heebo,Arial,sans-serif;padding:11px 14px;box-shadow:0 2px 8px rgba(18,48,79,.2)}
-.hram-wa svg{width:22px;height:22px;fill:#fff}
+.hram-wa{position:fixed;left:16px;bottom:16px;z-index:40;display:inline-flex;align-items:center;gap:6px;background:#128C7E;color:#fff;font:600 13px Heebo,Arial,sans-serif;padding:8px 10px;border-radius:2px;box-shadow:none}
+.hram-wa svg{width:18px;height:18px;fill:#fff}
 .ink{background:#1a2333;color:#f4efe6;position:relative}
 .ink:before{content:"";position:absolute;inset:0;pointer-events:none;background-image:linear-gradient(rgba(255,255,255,.04) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.04) 1px,transparent 1px);background-size:56px 56px;mask-image:linear-gradient(#000,transparent)}
 .ink h2,.ink .intro,.ink .checks li,.ink .hours{color:#f4efe6;position:relative}
@@ -191,47 +191,33 @@ h1{font-size:clamp(28px,3.2vw,42px)}
 .head-cta{background:#00915A;color:#fff;border:1px solid #00915A;border-radius:2px;padding:10px 14px;font-weight:700;white-space:nowrap}
 .head-cta:hover{background:#007A4C}
 header{background:#fff;backdrop-filter:none;box-shadow:none;border-bottom:1px solid #D9E0E8}
-body{background:#F4F6F8;background-image:linear-gradient(rgba(13,33,63,.05) 1px,transparent 1px),linear-gradient(90deg,rgba(13,33,63,.05) 1px,transparent 1px);background-size:28px 28px}
+nav a{color:#0D213F}
+nav a:hover{color:#00915A}
+body{background:#F5F7FA;background-image:none;color:#0D213F}
 .dock{display:none}
-.cine{position:relative;height:100vh;min-height:640px;margin-top:-78px;background:#07111F url(/img/stills/hero-poster.jpg) center/cover no-repeat;overflow:hidden;color:#F4F3EF}
-.cine-video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:0;background:#07111F url(/img/stills/hero-poster.jpg) center/cover no-repeat}
-.cine-shade{position:absolute;inset:0;z-index:1;pointer-events:none;background:linear-gradient(90deg,rgba(7,17,31,.34) 0%,rgba(7,17,31,.48) 42%,rgba(7,17,31,.78) 100%)}
-.bg-toggle{margin-top:14px;background:transparent;color:#F4F3EF;border:1px solid rgba(244,243,239,.55);border-radius:2px;padding:7px 12px;font:600 13px Heebo,Arial,sans-serif;cursor:pointer}
-.bg-toggle:hover{border-color:#F4F3EF}
-#soundDlg{position:fixed;top:50%;left:50%;transform:translate(-50%,-50%);margin:0;border:1px solid rgba(255,255,255,.2);border-radius:2px;padding:0;background:#07111F;color:#F4F3EF;width:min(960px,94vw);max-width:960px;max-height:90vh}
-#soundDlg::backdrop{background:rgba(7,17,31,.86)}
-#soundDlg video{width:100%;display:block;background:#07111F}
-#soundDlg .bar{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:10px 12px}
-#soundDlg .bar button{background:transparent;color:#F4F3EF;border:1px solid rgba(244,243,239,.55);border-radius:2px;padding:6px 12px;font:600 14px Heebo,Arial,sans-serif;cursor:pointer}
-.cine-copy{position:absolute;z-index:3;inset-inline-end:6vw;top:18vh;max-width:34rem;text-align:right}
-.cine-copy h1{font-weight:900;font-size:clamp(46px,5.6vw,84px);line-height:1.02;color:#F7F4EE;margin:0 0 16px}
-.cine-copy .sub{color:#d5dde6;font-size:18px;max-width:28rem;margin-inline-start:auto}
-.cine .kicker{color:#00C47D;letter-spacing:.08em;font-size:13px}
-.hud{position:absolute;z-index:3;font:500 11px ui-monospace,monospace;letter-spacing:.08em;color:rgba(247,244,238,.72);direction:ltr}
-.hud-tl{top:96px;left:22px}
-.hud-bl{bottom:22px;left:22px}
-.hud-br{bottom:22px;right:22px}
-.plates{display:grid;grid-template-columns:1.35fr .9fr;grid-template-rows:1fr 1fr;gap:14px;background:#07111F;padding:28px max(20px,calc((100% - 1160px)/2)) 56px}
-.plate{position:relative;border:1px solid rgba(255,255,255,.14);padding:28px 26px 24px;min-height:240px;overflow:hidden;display:flex;flex-direction:column;text-decoration:none;color:#F4F3EF;background:#07111F}
-.plate.tall{grid-row:span 2;min-height:520px}
-.plate-bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:0;transform:scale(1.02);transition:transform .7s ease}
-.plate:hover .plate-bg{transform:scale(1.08)}
-.plate .veil{position:absolute;inset:0;z-index:1;background:rgba(7,17,31,.58)}
-.plate.tall .veil{background:linear-gradient(180deg,rgba(7,17,31,.42),rgba(7,17,31,.72))}
-.plate > :not(.plate-bg):not(.veil){position:relative;z-index:2}
-.plate .num{font-weight:900;font-size:64px;line-height:.8;color:rgba(245,158,11,.92);margin-bottom:18px}
-.plate h2{font-size:clamp(26px,2.4vw,36px);font-weight:800;margin:0 0 10px;color:#F7F4EE}
-.plate p{margin:0 0 18px;max-width:28rem;color:#e6edf4}
-.plate .btn{margin-top:auto;align-self:flex-start}
-.work{background:#F4F3EF;color:#0D213F;padding:40px 0 20px}
-.work h2{margin-bottom:16px}
-.work-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;align-items:start}
-.work figure{margin:0;background:#fff;border:1px solid #D9E0E8;border-radius:2px;overflow:hidden;display:flex;flex-direction:column}
-.work img{width:100%;aspect-ratio:3/2;object-fit:cover;display:block}
-.work figure.plan img{aspect-ratio:3/4;object-fit:contain;background:#F4F3EF}
-.work figure.wide{grid-column:span 2}
-.work figure.wide img{aspect-ratio:16/9;object-fit:contain;background:#F4F3EF}
-.work figcaption{padding:8px 10px 10px;font-size:14px;font-weight:600;line-height:1.4;border-top:1px solid #D9E0E8}
+.split{background:#fff;border-bottom:1px solid #D9E0E8;padding:36px 0 40px}
+.split-grid{display:grid;grid-template-columns:1fr 1.05fr;gap:36px;align-items:center}
+.eyebrow{font-size:14px;font-weight:600;color:#475569;margin:0 0 10px}
+.split h1{font-size:clamp(32px,3.4vw,46px);font-weight:800;line-height:1.2;color:#0D213F;margin:0 0 12px}
+.split .lead{color:#334155;font-size:17px;margin:0 0 18px;max-width:38rem}
+.split .phone{margin:12px 0 0;color:#0D213F;font-weight:600}
+.split .phone a{color:#0D213F}
+.frame-video{border:1px solid #D9E0E8;border-radius:4px;overflow:hidden;background:#111}
+.frame-video video{display:block;width:100%;aspect-ratio:16/9;background:#111}
+.cards{background:#F5F7FA;padding:32px 0 44px}
+.card3{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.scard{display:flex;flex-direction:column;background:#fff;border:1px solid #D9E0E8;border-radius:3px;overflow:hidden;min-height:100%;color:#0D213F}
+.scard img{width:100%;aspect-ratio:16/10;object-fit:cover;display:block}
+.scard .b{padding:16px 16px 18px;display:flex;flex-direction:column;gap:8px;flex:1}
+.scard h2{font-size:20px;margin:0;color:#0D213F}
+.scard p{margin:0;color:#334155;font-size:15px;line-height:1.55;flex:1}
+.scard .go{color:#00915A;font-weight:700;margin-top:6px}
+.work{background:#F5F7FA;color:#0D213F;padding:8px 0 40px}
+.work h2{margin-bottom:16px;color:#0D213F}
+.work-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;align-items:stretch}
+.work figure{margin:0;background:#fff;border:1px solid #D9E0E8;border-radius:3px;overflow:hidden;display:flex;flex-direction:column}
+.work img{width:100%;aspect-ratio:4/3;object-fit:cover;display:block}
+.work figcaption{padding:8px 10px 10px;font-size:14px;font-weight:600;line-height:1.4;color:#0D213F;background:#fff;border-top:1px solid #D9E0E8}
 .sheet{background:#F4F3EF;color:#0D213F;padding:28px 0 56px}
 .titleblock{width:100%;border-collapse:collapse;background:#fff;border:1px solid #0D213F}
 .titleblock th,.titleblock td{border:1px solid #0D213F;padding:10px 12px;text-align:right;font-size:15px}
@@ -240,33 +226,17 @@ body{background:#F4F6F8;background-image:linear-gradient(rgba(13,33,63,.05) 1px,
 .screen h2,.screen .intro{color:#F4F3EF}
 .screen .intro{color:#c9d4df}
 .screen .pb span{background:#00915A;border-radius:2px;padding:14px 22px;font-weight:800}
-header.over{background:transparent;border-color:transparent}
-header.over .logo img{filter:brightness(0) invert(1)}
-header.over nav a{color:#F4F3EF}
-header.over nav a:hover{color:#00C47D}
-header.over .burger{color:#F4F3EF;border-color:#F4F3EF;background:transparent}
-header.over nav.open{background:#fff}
-header.over nav.open a{color:#0D213F}
 @media (prefers-reduced-motion:reduce){
-  .cine-video{display:none}
-  .plate-bg,.plate:hover .plate-bg{transform:none;transition:none}
+  .frame-video video{display:block}
 }
 @media(max-width:760px){
   .hero-stack{display:flex}
-  .cine{height:auto;min-height:100svh}
   html,body{overflow-x:hidden}
   .ctas{flex-wrap:wrap}
   .fold{display:none}
   .titleblock{table-layout:fixed;width:100%}
-  .cine{margin-top:-64px}
-  .cine-copy{position:relative;inset:auto;padding:108px 18px 28px;max-width:100%;box-sizing:border-box}
-  .cine-copy h1{font-size:clamp(34px,11vw,52px)}
-  .cine-shade{background:linear-gradient(180deg,rgba(7,17,31,.45),rgba(7,17,31,.78))}
-  .plates{grid-template-columns:1fr;padding-top:18px}
-  .work-grid{grid-template-columns:1fr}
-  .work figure.wide{grid-column:auto}
-  .plate.tall{grid-row:auto;min-height:0}
-  .hud-tl{top:74px}
+  .split-grid,.card3,.work-grid{grid-template-columns:1fr}
+  .split{padding:24px 0 28px}
   .pillars{order:-1;grid-template-columns:1fr}
   .head-cta{display:none}
   .logo img{height:44px}
@@ -288,7 +258,7 @@ header.over nav.open a{color:#0D213F}
 </style>
 </head>
 <body>
-<header id="hd" class="over">
+<header id="hd">
 <div class="c nav">
 <a href="#top" class="logo"><img src="/img/logo.png" alt="הרם הנדסה ותחבורה"></a>
 <nav id="nv">
@@ -305,54 +275,36 @@ header.over nav.open a{color:#0D213F}
 </div>
 </header>
 <main id="top">
-<section class="cine" id="stage">
-<video id="bgv" class="cine-video" autoplay muted loop playsinline poster="/img/stills/hero-poster.jpg" aria-hidden="true"></video>
-<div class="cine-shade"></div>
-<p class="hud hud-tl">32.77766° N · 35.38047° E</p>
-<p class="hud hud-bl">אבן סינא 105 · טורעאן</p>
-<p class="hud hud-br">סרטון התדמית של המשרד</p>
-<div class="cine-copy">
-<p class="kicker">הרם הנדסה ותחבורה בע״מ</p>
-<h1>משרד הנדסה<br>ותחבורה בטורעאן.</h1>
-<p class="sub">תכנון תנועה, נספחי חניה, הסדרי תנועה זמניים, ומכון העתקות עד A0. אותו משרד, רחוב אבן סינא 105.</p>
+<section class="split">
+<div class="c split-grid">
+<div>
+<p class="eyebrow">הרם הנדסה ותחבורה בע״מ · טורעאן</p>
+<h1>תכנון תחבורה, כבישים ומכון העתקות</h1>
+<p class="lead">תכנון תנועה וכבישים, נספחי חניה, הסדרי תנועה זמניים ופיקוח הנדסי בצפון, לצד מכון העתקות והדפסות A0–A4 במשרד ברחוב אבן סינא 105.</p>
 <div class="ctas">
-<a class="btn" href="/plan-printing/">שליחת תוכניות</a>
+<a class="btn" href="/plan-printing/">שליחת תוכניות להדפסה</a>
 <a class="btn g" href="/services/">שירותי הנדסה</a>
-<a class="btn g" href="tel:0543489357">054-3489357</a>
-<button class="btn g" type="button" id="watchSound">צפה בסרטון עם שמע</button>
 </div>
-<button class="bg-toggle" type="button" id="bgToggle" aria-pressed="false">עצירת הרקע</button>
+<p class="phone">טלפון: <a href="tel:0543489357" dir="ltr">054-3489357</a></p>
+</div>
+<div class="frame-video">
+<video id="promo" controls autoplay muted loop playsinline preload="metadata" poster="/img/stills/hero-poster.jpg" src="/video/hram_promo_1080p.mp4"></video>
+</div>
 </div>
 </section>
-<dialog id="soundDlg" aria-label="סרטון התדמית עם שמע" style="position:fixed;inset:auto;top:50%;left:50%;right:auto;bottom:auto;transform:translate(-50%,-50%);margin:0;width:min(960px,94vw)">
-<div class="bar"><span>סרטון התדמית של הרם</span><button type="button" id="closeSound">סגירה</button></div>
-<video id="soundV" controls playsinline preload="none" poster="/img/stills/hero-poster.jpg"></video>
-</dialog>
-<section class="plates">
-<div class="c" style="display:contents;max-width:none;padding:0">
-<a class="plate tall" href="/services/">
-<img class="plate-bg" src="/img/work/under-bridge.jpg" alt="">
-<div class="veil"></div>
-<div class="num">01</div>
-<h2>הנדסה ותכנון תחבורה</h2>
-<p>נספחי תנועה וחניה, הסדרי תנועה זמניים, צמתים, כיכרות וכבישים בצפון.</p>
-<span class="btn">לשירותי ההנדסה</span>
+<section class="cards" aria-label="שלושת תחומי המשרד">
+<div class="c card3">
+<a class="scard" href="/services/">
+<img src="/img/work/under-bridge.jpg" alt="אתר עבודות והסדרי תנועה מתחת לגשר" width="901" height="1600">
+<div class="b"><h2>הנדסה ותכנון תחבורה</h2><p>נספחי תנועה וחניה, הסדרי תנועה זמניים, צמתים, כיכרות וכבישים בצפון.</p><span class="go">לשירותי ההנדסה ←</span></div>
 </a>
-<a class="plate stone" href="/plan-printing/">
-<img class="plate-bg" src="/img/copy-bureau.jpg" alt="">
-<div class="veil"></div>
-<div class="num">02</div>
-<h2>מכון העתקות, A0</h2>
-<p>הדפסה, סריקה, קיפול גרמושקה, כריכה וקאפה. מחשבון והעלאת PDF או DWF.</p>
-<span class="btn">למחשבון ולהעלאה</span>
+<a class="scard" href="/plan-printing/">
+<img src="/img/copy-bureau.jpg" alt="פלוטר וסורק במכון ההעתקות" width="1370" height="615">
+<div class="b"><h2>מכון העתקות והדפסות A0–A4</h2><p>הדפסה, סריקה, קיפול גרמושקה, כריכה וקאפה. מחשבון והעלאת PDF או DWF.</p><span class="go">למחשבון והעלאת קבצים ←</span></div>
 </a>
-<a class="plate obs" href="/products/">
-<img class="plate-bg" src="/products/img/parking_ribbon.webp" alt="">
-<div class="veil"></div>
-<div class="num">03</div>
-<h2>תוכנות HRAM Pro Suite</h2>
-<p>Parking Pro ₪1,349. Road &amp; Roundabout ₪3,130. החבילה ₪3,799. למחשב לשנה, כולל מע״מ.</p>
-<span class="btn">לחנות התוכנות</span>
+<a class="scard" href="/products/">
+<img src="/products/img/parking_ribbon.webp" alt="צילום מסך של HRAM Parking ב-AutoCAD">
+<div class="b"><h2>תוכנות HRAM Pro Suite</h2><p>Parking Pro ₪1,349. Road &amp; Roundabout ₪3,130. החבילה ₪3,799. למחשב לשנה, כולל מע״מ.</p><span class="go">לחנות התוכנות ←</span></div>
 </a>
 </div>
 </section>
@@ -360,8 +312,7 @@ header.over nav.open a{color:#0D213F}
 <div class="c">
 <h2 id="work-title">מפרויקטים ותוכניות המשרד</h2>
 <div class="work-grid">
-<figure class="plan"><img src="/img/work/bus-bay.webp" alt="תצלום אוויר עם תכנון מפרץ אוטובוס" width="1131" height="1600"><figcaption>תכנון תחבורה ומפרצי אוטובוס על תצ״א</figcaption></figure>
-<figure class="wide"><img src="/img/work/gesher-tal.jpg" alt="גיליון פרטי מעקות, גשר תל 3011–3014" width="1600" height="893"><figcaption>פרטי הנדסה ומעקות – גשר תל</figcaption></figure>
+<figure><img src="/img/work/bus-bay.webp" alt="תצלום אוויר עם תכנון מפרץ אוטובוס" width="1131" height="1600"><figcaption>תכנון תחבורה ומפרצי אוטובוס על תצ״א</figcaption></figure>
 <figure><img src="/img/work/under-bridge.jpg" alt="אתר עבודות והסדרי תנועה מתחת לגשר" width="901" height="1600"><figcaption>ביצוע והסדרי תנועה בשטח</figcaption></figure>
 <figure><img src="/img/work/sidewalk-lighting.jpg" alt="מדרכה משתלבת עקולה ותאורת רחוב" width="739" height="1600"><figcaption>תשתיות, מדרכות ותאורה</figcaption></figure>
 <figure><img src="/img/work/fence-wall.jpg" alt="קיר בטון, גדר ותאורת תשתית" width="739" height="1600"><figcaption>קיר בטון, גדר ותאורה</figcaption></figure>
@@ -572,8 +523,6 @@ header.over nav.open a{color:#0D213F}
 </nav>
 <script src="/js/motion.js" defer></script>
 <script>
-var hd=document.getElementById('hd');
-addEventListener('scroll',function(){hd.classList.toggle('over',scrollY<40)},{passive:true});
 var burger=document.querySelector('.burger'),nv=document.getElementById('nv');
 burger.addEventListener('click',function(){var open=nv.classList.toggle('open');burger.setAttribute('aria-expanded',open?'true':'false')});
 nv.querySelectorAll('a').forEach(function(a){a.addEventListener('click',function(){nv.classList.remove('open');burger.setAttribute('aria-expanded','false')})});
@@ -584,40 +533,8 @@ document.getElementById('fm').onsubmit=function(e){
   location.href='mailto:office@hram.co.il?subject='+encodeURIComponent('פנייה מהאתר – '+f.get('t'))+'&body='+encodeURIComponent(b);
 };
 (function(){
-  var bg=document.getElementById('bgv');
-  var toggle=document.getElementById('bgToggle');
-  var watch=document.getElementById('watchSound');
-  var dlg=document.getElementById('soundDlg');
-  var sv=document.getElementById('soundV');
-  var reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
-  var src='/video/hram_promo_1080p.mp4';
-  function resumeBg(){if(!reduce && toggle.getAttribute('aria-pressed')!=='true'){var p=bg.play();if(p)p.catch(function(){})}}
-  if(reduce){
-    bg.removeAttribute('autoplay');
-    bg.pause();
-    toggle.hidden=true;
-  }else{
-    bg.src=src;
-    bg.muted=true;
-    var p=bg.play();
-    if(p)p.catch(function(){});
-    toggle.addEventListener('click',function(){
-      if(bg.paused){bg.play();toggle.textContent='עצירת הרקע';toggle.setAttribute('aria-pressed','false')}
-      else{bg.pause();toggle.textContent='ניגון הרקע';toggle.setAttribute('aria-pressed','true')}
-    });
-  }
-  watch.addEventListener('click',function(){
-    bg.pause();
-    if(!sv.getAttribute('src')) sv.src='/video/hram_promo_1080p.mp4';
-    sv.muted=false;
-    dlg.showModal();
-    var p=sv.play();
-    if(p)p.catch(function(){});
-  });
-  function shut(){sv.pause();if(dlg.open)dlg.close();resumeBg()}
-  document.getElementById('closeSound').addEventListener('click',shut);
-  dlg.addEventListener('cancel',function(){sv.pause();resumeBg()});
-  dlg.addEventListener('close',function(){sv.pause()});
+  var v=document.getElementById('promo');
+  if(matchMedia('(prefers-reduced-motion: reduce)').matches){v.removeAttribute('autoplay');v.pause()}
 })();
 </script>
 </body>
