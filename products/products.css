@@ -221,7 +221,8 @@ main > section.hero.shot > .c{position:relative;z-index:1}
 .bureau-pair .bureau-photo{margin:0;max-width:none}
 .bureau-poster{margin:0;background:#fff;border:1px solid #D9E0E8;border-radius:2px;overflow:hidden}
 .bureau-poster img{display:block;width:100%;height:auto}
-.bureau-poster figcaption{padding:8px 10px 10px;font-size:13.5px;border-top:1px solid #D9E0E8}
+.bureau-poster figcaption{padding:8px 10px 10px;font-size:13.5px;border-top:1px solid #D9E0E8;color:#0D213F}
+.po .hero .bureau-poster figcaption,.po .hero .bureau-photo figcaption{color:#0D213F}
 @media(max-width:760px){.work-grid,.bureau-pair{grid-template-columns:1fr}.work figure.wide{grid-column:auto}}
 .flagship{background:#07111F;color:#F4F3EF;padding:28px 22px 8px;margin:0 0 36px;border:1px solid rgba(255,255,255,.12)}
 .flagship h2,.flagship p{color:#F4F3EF}
