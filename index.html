@@ -35,15 +35,15 @@
 ]}
 </script>
 <style>
-:root{--n:#12304f;--ink:#1c2430;--mut:#5c6773;--a:#1f7a45;--paper:#f3f1ec;--line:#e3e0d8;--w:1120px}
+:root{--n:#1a2744;--ink:#1c2430;--mut:#5c6773;--a:#1f7a45;--bronze:#8d6b45;--paper:#efeae2;--line:#e0d6c8;--w:1160px}
 *{box-sizing:border-box;margin:0;padding:0}
 html{scroll-behavior:smooth;background:var(--paper)}
-body{font-family:Heebo,Arial,sans-serif;color:var(--ink);background:var(--paper);line-height:1.7;-webkit-font-smoothing:antialiased}
+body{font-family:Heebo,Arial,sans-serif;color:var(--ink);background:var(--paper);background-image:radial-gradient(circle at 12% 0%,rgba(255,255,255,.7),transparent 36%),linear-gradient(180deg,rgba(255,255,255,.35),transparent 220px);line-height:1.7;-webkit-font-smoothing:antialiased}
 a{color:inherit;text-decoration:none}
 a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:2px solid var(--a);outline-offset:2px}
 img{max-width:100%;height:auto}
 .c{max-width:var(--w);margin:auto;padding:0 28px}
-header{position:sticky;top:0;z-index:40;background:#fff;border-bottom:1px solid var(--line)}
+header{position:sticky;top:0;z-index:40;background:rgba(255,252,247,.92);backdrop-filter:blur(10px);border-bottom:2px solid var(--bronze);box-shadow:0 10px 30px -24px rgba(26,39,68,.6)}
 .nav{display:flex;align-items:center;justify-content:space-between;gap:18px;min-height:78px}
 .logo img{height:56px;width:auto;display:block}
 nav ul{display:flex;flex-wrap:wrap;justify-content:flex-end;gap:8px 18px;list-style:none;font-size:15.5px;font-weight:500}
@@ -52,19 +52,24 @@ nav a:hover{color:var(--a)}
 .head-phone:hover{background:var(--n);color:#fff}
 .burger{display:none;background:#fff;border:1px solid var(--n);color:var(--n);font:600 15px Heebo;padding:7px 12px;cursor:pointer}
 .hero{padding:48px 0 20px}
-.hero-grid{display:grid;grid-template-columns:1.05fr .95fr;gap:40px;align-items:center}
+.hero-grid{display:grid;grid-template-columns:.82fr 1.18fr;gap:32px;align-items:stretch}
 .kicker{font-size:14px;font-weight:600;color:var(--n);margin-bottom:10px}
 h1{font-size:clamp(32px,4vw,46px);font-weight:700;line-height:1.25;letter-spacing:0}
 .sub{font-size:18px;color:#3e4a56;margin:14px 0 22px;max-width:38em}
 .ctas{display:flex;gap:10px;flex-wrap:wrap}
-.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:12px 18px;background:var(--n);color:#fff;border:1px solid var(--n);font:600 15.5px Heebo;cursor:pointer}
-.btn:hover{background:#1a4066}
-.btn.g{background:#fff;color:var(--n)}
-.btn.g:hover{background:#fff;border-color:var(--n)}
-.hero-photo{margin:0;background:#fff;border:1px solid var(--line)}
-.hero-photo img{display:block;width:100%;aspect-ratio:16/9;object-fit:cover}
-.hero-photo figcaption{padding:8px 12px;font-size:13.5px;color:var(--mut)}
-.facts{display:grid;grid-template-columns:repeat(4,1fr);border:1px solid var(--line);background:#fff;margin:28px 0 8px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:12px 18px;background:var(--n);color:#fff;border:1px solid var(--n);font:600 15.5px Heebo;cursor:pointer;box-shadow:0 10px 24px -16px rgba(26,39,68,.8);transition:transform .25s,box-shadow .25s,background .25s}
+.btn:hover{background:#243656;transform:translateY(-2px);box-shadow:0 16px 28px -14px rgba(26,39,68,.7)}
+.btn.g{background:#fff;color:var(--n);box-shadow:none}
+.btn.g:hover{background:#fff;border-color:var(--bronze);color:var(--bronze)}
+h1{font-size:clamp(40px,4.8vw,62px);line-height:1.12}
+.stage{position:relative;min-height:560px;background:linear-gradient(165deg,#f7f3ec 0%,#e7dfd2 100%);border:1px solid #d9d0c2;box-shadow:0 1px 0 rgba(255,255,255,.8) inset,0 30px 50px -28px rgba(26,39,68,.55),0 8px 16px -12px rgba(26,39,68,.35);overflow:hidden}
+.stage canvas{width:100%;height:100%;display:block;position:absolute;inset:0}
+.stage.no-gl{background:#e7dfd2 url(/img/copy-bureau.jpg) center/cover}
+.stage-cap{position:absolute;right:14px;bottom:12px;z-index:2;background:rgba(255,252,247,.9);border:1px solid #e0d6c8;padding:6px 10px;font-size:13px;color:var(--n)}
+.stage:before,.stage:after{content:"";position:absolute;width:18px;height:18px;border-color:var(--bronze);border-style:solid;z-index:2;pointer-events:none}
+.stage:before{top:10px;right:10px;border-width:1.5px 1.5px 0 0}
+.stage:after{left:10px;bottom:10px;border-width:0 0 1.5px 1.5px}
+.facts{display:grid;grid-template-columns:repeat(4,1fr);border:1px solid var(--line);background:#fff;margin:28px 0 8px;box-shadow:0 18px 40px -32px rgba(26,39,68,.7)}
 .facts div{padding:16px 18px;border-inline-start:1px solid var(--line)}
 .facts div:first-child{border-inline-start:0}
 .facts small{display:block;color:var(--mut);font-size:13px}
@@ -74,9 +79,9 @@ section{padding:48px 0}
 .band{background:#fff;border-block:1px solid var(--line)}
 h2{font-size:clamp(24px,2.6vw,32px);font-weight:700;line-height:1.3;letter-spacing:0;margin-bottom:8px}
 .intro{color:#3e4a56;max-width:40em;margin-bottom:22px}
-.svc{display:grid;grid-template-columns:1fr 1fr;gap:0;border-top:1px solid var(--line);margin-top:8px}
-.svc a,.svc .item{display:block;padding:20px 8px 20px 18px;border-bottom:1px solid var(--line);color:inherit}
-.svc a:hover h3{color:var(--a)}
+.svc{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:8px}
+.svc a,.svc .item{display:block;padding:22px 22px 24px;color:inherit;background:#fff;border:1px solid var(--line);border-top:2px solid var(--bronze);box-shadow:0 1px 0 #fff inset,0 18px 36px -28px rgba(26,39,68,.65);transition:box-shadow .3s}
+.svc a:hover h3{color:var(--bronze)}
 .svc h3{font-size:18px;font-weight:700;margin-bottom:4px}
 .svc p{color:#3e4a56;font-size:15.5px}
 .two{display:grid;grid-template-columns:1fr 1fr;gap:36px}
@@ -89,7 +94,7 @@ h2{font-size:clamp(24px,2.6vw,32px);font-weight:700;line-height:1.3;letter-spaci
 .checks li:before{content:"";position:absolute;inset-inline-start:0;top:16px;width:8px;height:8px;background:var(--a)}
 .hours{margin-top:16px;padding:14px 16px;background:var(--paper);border:1px solid var(--line);font-size:15.5px}
 .steps{display:grid;grid-template-columns:repeat(4,1fr);gap:18px;margin-top:18px}
-.steps div{background:#fff;border:1px solid var(--line);padding:16px}
+.steps div{background:#fff;border:1px solid var(--line);border-top:2px solid var(--n);padding:18px;box-shadow:0 16px 32px -26px rgba(26,39,68,.7)}
 .steps b{display:block;color:var(--n);font-size:14px;margin-bottom:6px}
 .steps h3{font-size:17px;margin-bottom:4px}
 .steps p{color:#3e4a56;font-size:15px}
@@ -102,8 +107,9 @@ h2{font-size:clamp(24px,2.6vw,32px);font-weight:700;line-height:1.3;letter-spaci
 .pb{position:absolute;inset:0;display:grid;place-items:center}
 .pb span{background:var(--n);color:#fff;padding:12px 18px;font-weight:600}
 .products{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:18px}
-.pcd{display:flex;flex-direction:column;background:#fff;border:1px solid var(--line);color:inherit}
-.pcd:hover{border-color:var(--n)}
+.pcd{display:flex;flex-direction:column;background:#fff;border:1px solid var(--line);border-top:2px solid var(--bronze);color:inherit;box-shadow:0 18px 36px -28px rgba(26,39,68,.65);position:relative}
+.pcd:after{content:"";position:absolute;inset:0;pointer-events:none;background:radial-gradient(circle at var(--gx,50%) var(--gy,0%),rgba(255,255,255,.45),transparent 46%);opacity:0;transition:opacity .3s}
+.pcd:hover:after{opacity:1}
 .pcd img{width:100%;aspect-ratio:16/9;object-fit:cover;border-bottom:1px solid var(--line)}
 .pcd .b{padding:16px 16px 18px;display:flex;flex-direction:column;gap:6px;flex:1}
 .pcd h3{font-size:18px}
@@ -134,13 +140,69 @@ footer li{list-style:none;line-height:1.9}
 .cp{padding-top:14px;display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;font-size:13.5px}
 .hram-wa{position:fixed;left:18px;bottom:18px;z-index:50;display:flex;align-items:center;gap:8px;background:#1ebe5d;color:#fff;font:700 15px Heebo,Arial,sans-serif;padding:11px 14px;box-shadow:0 2px 8px rgba(18,48,79,.2)}
 .hram-wa svg{width:22px;height:22px;fill:#fff}
+.ink{background:#1a2333;color:#f4efe6;position:relative}
+.ink:before{content:"";position:absolute;inset:0;pointer-events:none;background-image:linear-gradient(rgba(255,255,255,.04) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.04) 1px,transparent 1px);background-size:56px 56px;mask-image:linear-gradient(#000,transparent)}
+.ink h2,.ink .intro,.ink .checks li,.ink .hours{color:#f4efe6;position:relative}
+.ink .intro{color:#d9d0c3}
+.ink .checks li{border-color:rgba(255,255,255,.12)}
+.ink .checks li:before{background:var(--bronze)}
+.ink .hours{background:rgba(255,255,255,.04);border-color:rgba(255,255,255,.12)}
+.ink .btn.g{background:transparent;color:#f4efe6;border-color:rgba(244,239,230,.45)}
+.exhibit{position:relative;display:grid;grid-template-columns:.9fr 1.1fr;gap:36px;align-items:center}
+.frame{position:relative;background:#f7f3ec;padding:14px 14px 42px;box-shadow:0 1px 0 #fff inset,0 28px 50px -24px rgba(0,0,0,.55),12px 16px 0 #8d6b45;transform-style:preserve-3d;perspective:900px}
+.frame img{display:block;width:100%;aspect-ratio:16/9;object-fit:cover}
+.frame figcaption{position:absolute;right:14px;bottom:10px;left:14px;font-size:13px;color:#5c6773}
+.fold{position:absolute;width:132px;height:186px;left:-28px;bottom:18px;transform:rotateX(58deg) rotateZ(-22deg);transform-style:preserve-3d;filter:drop-shadow(0 16px 10px rgba(0,0,0,.28));pointer-events:none}
+.fold span{position:absolute;left:0;right:0;height:34%;background:#fbf8f2;border:1px solid #d5cbbd;background-image:linear-gradient(#e4d9c8 1px,transparent 1px),linear-gradient(90deg,#e4d9c8 1px,transparent 1px);background-size:14px 14px}
+.fold span:nth-child(1){top:0}
+.fold span:nth-child(2){top:33%;transform:rotateX(18deg);transform-origin:top}
+.fold span:nth-child(3){top:66%;transform:rotateX(32deg);transform-origin:top}
+.rise{opacity:0;transform:translateY(26px)}
+.rise.in{opacity:1;transform:none;transition:opacity .7s ease,transform .7s ease}
+@media (prefers-reduced-motion:reduce){.rise{opacity:1;transform:none}.btn:hover{transform:none}}
 @media(max-width:980px){
-  .hero-grid,.two,.contact,.steps,.products,.facts,.ft{grid-template-columns:1fr}
+  .hero-grid,.two,.contact,.steps,.products,.facts,.ft,.exhibit{grid-template-columns:1fr}
+  .stage{min-height:380px;order:-1}
   .facts div{border-inline-start:0;border-top:1px solid var(--line)}
   .facts div:first-child{border-top:0}
   .svc{grid-template-columns:1fr}
+  .pillars{grid-template-columns:1fr}
 }
+.pillars{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:18px}
+.pillar{background:#fff;border:1px solid #D9E0E8;border-radius:2px;padding:16px 16px 18px;display:flex;flex-direction:column;gap:8px;min-height:100%}
+.pillar svg{width:28px;height:28px;stroke:#0D213F;fill:none;stroke-width:1.4}
+.pillar h2{font-size:18px;margin:0}
+.pillar p{font-size:14.5px;color:#3e4a56;margin:0;flex:1}
+.pillar .btn{align-self:flex-start}
+.hero-stack{display:flex;flex-direction:column}
+.hero{padding:12px 0 8px}
+h1{font-size:clamp(28px,3.2vw,42px)}
+.stage{min-height:220px;background:#F4F6F8;border:1px solid #D9E0E8;border-radius:2px;box-shadow:none}
+.facts,.svc a,.svc .item,.steps div,.pcd,.frame{box-shadow:none;border-radius:2px;border:1px solid #D9E0E8}
+.ink{background:#fff;color:#0D213F}
+.ink:before{display:none}
+.ink h2,.ink .intro,.ink .checks li,.ink .hours{color:#0D213F}
+.ink .intro{color:#3e4a56}
+.frame{box-shadow:none;background:#fff;padding:0;border:1px solid #D9E0E8}
+.fold{filter:none}
+.btn{background:#00915A;border-color:#00915A;border-radius:2px;box-shadow:none}
+.btn:hover{background:#007A4C;border-color:#007A4C;transform:none;box-shadow:none}
+.btn.g{background:#fff;color:#0D213F;border-color:#0D213F}
+.head-cta{background:#00915A;color:#fff;border:1px solid #00915A;border-radius:2px;padding:10px 14px;font-weight:700;white-space:nowrap}
+.head-cta:hover{background:#007A4C}
+header{background:#fff;backdrop-filter:none;box-shadow:none;border-bottom:1px solid #D9E0E8}
+body{background:#F4F6F8;background-image:linear-gradient(rgba(13,33,63,.05) 1px,transparent 1px),linear-gradient(90deg,rgba(13,33,63,.05) 1px,transparent 1px);background-size:28px 28px}
+.dock{display:none}
 @media(max-width:760px){
+  .hero-stack{display:flex}
+  .pillars{order:-1;grid-template-columns:1fr}
+  .head-cta{display:none}
+  .logo img{height:44px}
+  .dock{display:grid;grid-template-columns:1fr 1fr 1fr;position:fixed;left:0;right:0;top:auto;bottom:0;z-index:90;height:52px;background:#0D213F}
+  .dock a{color:#fff;text-align:center;padding:16px 6px;font-weight:700;font-size:14px;border-inline-start:1px solid rgba(255,255,255,.22)}
+  .dock a:first-child{border-inline-start:0}
+  body{padding-bottom:56px}
+  .hram-wa{display:none}
   .c{padding:0 16px}
   .burger{display:block}
   nav{display:none;position:absolute;top:100%;inset-inline:0;background:#fff;border-bottom:1px solid var(--line);padding:8px 16px 16px}
@@ -159,22 +221,20 @@ footer li{list-style:none;line-height:1.9}
 <a href="#top" class="logo"><img src="/img/logo.png" alt="הרם הנדסה ותחבורה"></a>
 <nav id="nv">
 <ul>
-<li><a href="#services">שירותים</a></li>
-<li><a href="/services/">תכנון תנועה</a></li>
-<li><a href="#copy">מכון העתקות</a></li>
-<li><a href="/products/">מוצרים</a></li>
+<li><a href="/services/">שירותי הנדסה</a></li>
+<li><a href="/plan-printing/">מכון העתקות</a></li>
+<li><a href="/products/">תוכנות וכלים</a></li>
+<li><a href="/help/">מאמרים ועזרה</a></li>
 <li><a href="/about/">אודות</a></li>
-<li><a href="/help/">עזרה</a></li>
-<li><a href="#contact">צור קשר</a></li>
 </ul>
 </nav>
-<a class="head-phone" href="tel:0543489357">054-3489357</a>
+<a class="head-cta" href="/plan-printing/">שליחת תוכניות / צור קשר</a>
 <button class="burger" type="button" aria-expanded="false" aria-controls="nv">תפריט</button>
 </div>
 </header>
 <main id="top">
 <section class="hero">
-<div class="c">
+<div class="c hero-stack">
 <div class="hero-grid">
 <div>
 <p class="kicker">הרם הנדסה ותחבורה בע״מ · ח.פ. 516561032</p>
@@ -186,16 +246,36 @@ footer li{list-style:none;line-height:1.9}
 <a class="btn g" href="https://wa.me/972528790339?text=%D7%A9%D7%9C%D7%95%D7%9D%2C%20%D7%94%D7%92%D7%A2%D7%AA%D7%99%20%D7%9E%D7%94%D7%90%D7%AA%D7%A8%20hram.co.il" target="_blank" rel="noopener noreferrer">וואטסאפ 052-8790339</a>
 </div>
 </div>
-<figure class="hero-photo">
-<img src="/img/copy-bureau.jpg" alt="מכון ההעתקות בטורעאן: סורק ROWE, פלוטר ומסך עם תוכנית הנדסית" width="1370" height="615">
-<figcaption>מכון ההעתקות, רחוב אבן סינא 105, טורעאן.</figcaption>
-</figure>
+<div class="stage" id="stage">
+<canvas id="studio" aria-label="מודל תלת־ממדי של כיכר ומחלף"></canvas>
+<p class="stage-cap">מודל כיכר ומעבר עילי</p>
 </div>
+</div>
+<div class="pillars">
+<article class="pillar"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M4 26h24M8 26V12l8-6 8 6v14M14 26v-6h4v6"/></svg><h2>הנדסה ותכנון תחבורה</h2><p>נספחי תנועה וחניה, הסדרי תנועה זמניים, כבישים, צמתים וכיכרות.</p><a class="btn" href="/services/">לשירותי ההנדסה</a></article>
+<article class="pillar"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M6 10h20v14H6zM10 10V6h12v4M10 18h12M10 22h8"/></svg><h2>מכון העתקות והדפסות</h2><p>הדפסה וסריקה עד A0, קיפול גרמושקה, כריכה והדבקה על קאפה. מחשבון והעלאת קבצים.</p><a class="btn" href="/plan-printing/">למחשבון ולהעלאה</a></article>
+<article class="pillar"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M6 8h20v16H6zM6 13h20M12 8v5"/></svg><h2>תוכנות וכלים</h2><p>HRAM Pro Suite ל-AutoCAD. Parking Pro ₪1,349, Road &amp; Roundabout ₪3,130, החבילה ₪3,799. כולל מע״מ.</p><a class="btn" href="/products/">לחנות התוכנות</a></article>
+</div>
+</div>
+</section>
+<section class="trust" aria-label="פרטי המשרד">
+<div class="c">
 <div class="facts">
 <div><small>כתובת</small><b>רחוב אבן סינא 105, טורעאן</b></div>
 <div><small>משרד ההנדסה</small><b>א׳–ה׳, 09:00 עד 17:00</b></div>
 <div><small>מכון העתקות</small><b>כל השבוע, 08:00 עד 19:00</b></div>
 <div><small>דוא״ל</small><b><a href="mailto:office@hram.co.il">office@hram.co.il</a></b></div>
+</div>
+</div>
+</section>
+<section id="video">
+<div class="c">
+<h2>סרטון על המשרד</h2>
+<p class="intro">תכנון, פיקוח וניהול. הסרטון לא מתנגן לבד.</p>
+<div class="video-wrap vbox" id="vbox" role="button" tabindex="0" aria-label="הפעלת הסרטון">
+<img src="video/hram_promo_poster.jpg" alt="תמונת פתיחה של סרטון הרם הנדסה ותחבורה">
+<div class="pb"><span>הפעלה</span></div>
+<video id="pv" controls playsinline preload="none" poster="video/hram_promo_poster.jpg"></video>
 </div>
 </div>
 </section>
@@ -234,8 +314,8 @@ footer li{list-style:none;line-height:1.9}
 </div>
 </section>
 
-<section id="copy">
-<div class="c two">
+<section id="copy" class="ink">
+<div class="c exhibit">
 <div>
 <h2>מכון העתקות</h2>
 <p class="intro">שולחים תוכנית בוואטסאפ או במייל, ובאים לאסוף. למשרדים ולקבלנים אפשר לפתוח חשבון חודשי.</p>
@@ -253,29 +333,25 @@ footer li{list-style:none;line-height:1.9}
 <a class="btn g" href="https://wa.me/972528790339" target="_blank" rel="noopener noreferrer">שליחת קובץ בוואטסאפ</a>
 </div>
 </div>
-<div>
-<h2 id="process">מהלך עבודה על פרויקט</h2>
-<div class="steps" style="grid-template-columns:1fr 1fr">
-<div><b>1</b><h3>שיחה</h3><p>מבינים את המגרש, השלב, ומה הרשות מבקשת.</p></div>
-<div><b>2</b><h3>תכנון והגשה</h3><p>תוכניות לפי התקן, והגשה עד קבלת האישור.</p></div>
-<div><b>3</b><h3>ליווי הביצוע</h3><p>פיקוח ותיאום מול הקבלן בזמן העבודה.</p></div>
-<div><b>4</b><h3>מסירה</h3><p>השלמות ומסירת החומר בסוף התיק.</p></div>
+<div class="frame tilt">
+<img src="/img/copy-bureau.jpg" alt="מכון ההעתקות בטורעאן: סורק ROWE, פלוטר ומסך עם תוכנית" width="1370" height="615">
+<div class="fold" aria-hidden="true"><span></span><span></span><span></span></div>
+<p class="stage-cap" style="position:static;margin-top:8px;background:transparent;border:0;padding:0">הציוד במכון, רחוב אבן סינא 105.</p>
 </div>
+</div>
+</section>
+<section id="process">
+<div class="c">
+<h2>מהלך עבודה על פרויקט</h2>
+<div class="steps">
+<div><h3>שיחה</h3><p>מבינים את המגרש, השלב, ומה הרשות מבקשת.</p></div>
+<div><h3>תכנון והגשה</h3><p>תוכניות לפי התקן, והגשה עד קבלת האישור.</p></div>
+<div><h3>ליווי הביצוע</h3><p>פיקוח ותיאום מול הקבלן בזמן העבודה.</p></div>
+<div><h3>מסירה</h3><p>השלמות ומסירת החומר בסוף התיק.</p></div>
 </div>
 </div>
 </section>
 
-<section id="video" class="band">
-<div class="c">
-<h2>סרטון על המשרד</h2>
-<p class="intro">דקה על העבודה: תכנון, פיקוח וניהול.</p>
-<div class="video-wrap vbox" id="vbox" role="button" tabindex="0" aria-label="הפעלת הסרטון">
-<img src="video/hram_promo_poster.jpg" alt="תמונת פתיחה של סרטון הרם הנדסה ותחבורה">
-<div class="pb"><span>הפעלת הסרטון</span></div>
-<video id="pv" controls playsinline preload="none" poster="video/hram_promo_poster.jpg"></video>
-</div>
-</div>
-</section>
 
 <section id="traffic-services">
 <div class="c">
@@ -319,7 +395,7 @@ footer li{list-style:none;line-height:1.9}
 <div><small>נייד / וואטסאפ, גם לשליחת קבצים</small><a href="https://wa.me/972528790339?text=%D7%A9%D7%9C%D7%95%D7%9D%2C%20%D7%94%D7%92%D7%A2%D7%AA%D7%99%20%D7%9E%D7%94%D7%90%D7%AA%D7%A8%20hram.co.il" dir="ltr" target="_blank" rel="noopener noreferrer">052-8790339</a></div>
 <div><small>דוא״ל</small><a href="mailto:office@hram.co.il">office@hram.co.il</a></div>
 <div><small>כתובת</small>רחוב אבן סינא 105, טורעאן</div>
-<div><small>משרד ההנדסה</small>משרד ההנדסה: א׳–ה׳ 09:00 עד 17:00. מכון ההעתקות: כל השבוע, כולל שישי ושבת, 08:00 עד 19:00</div>
+<div><small>משרד ההנדסה</small>א׳–ה׳, 09:00 עד 17:00</div>
 <div><small>מכון העתקות</small>כל השבוע, כולל שישי ושבת, 08:00 עד 19:00</div>
 </div>
 </div>
@@ -377,7 +453,7 @@ footer li{list-style:none;line-height:1.9}
 </div>
 </div>
 <div class="cp">
-<span>© 2026 הרם הנדסה ותחבורה בע״מ, מוחמד סבאח. כל הזכויות שמורות. ח.פ. 516561032.</span>
+<span>© 2026 הרם הנדסה ותחבורה בע״מ, מוחמד סבאח. כל הזכויות שמורות. ח.פ. 516561032. · <a href="/tasks/">HRAM Tasks</a></span>
 <span><a href="/help/">עזרה</a> · <a href="/legal/terms/">תקנון</a> · <a href="/legal/refund/">ביטולים והחזרים</a> · <a href="/legal/privacy/">פרטיות</a> · <a href="/legal/accessibility/">נגישות</a></span>
 </div>
 </div>
@@ -386,6 +462,14 @@ footer li{list-style:none;line-height:1.9}
 <svg viewBox="0 0 32 32" aria-hidden="true"><path d="M16.04 3C9.4 3 4 8.4 4 15.03c0 2.12.55 4.18 1.6 6L4 29l8.17-1.57a12.03 12.03 0 0 0 5.87 1.5h.01C24.68 28.93 30 23.6 30 16.97 30 10.4 24.67 3 16.04 3zm0 22.9h-.01a10 10 0 0 1-5.1-1.4l-.37-.22-4.85.93.98-4.73-.24-.38a9.97 9.97 0 0 1-1.53-5.3C4.92 9.4 9.56 5 16.04 5 22.6 5 27.1 9.6 27.1 16.1c0 5.5-4.54 9.8-11.06 9.8zm5.5-7.46c-.3-.15-1.78-.88-2.05-.98-.28-.1-.48-.15-.68.15-.2.3-.78.98-.95 1.18-.18.2-.35.22-.65.07-.3-.15-1.27-.47-2.42-1.5-.9-.8-1.5-1.78-1.67-2.08-.18-.3-.02-.46.13-.6.13-.14.3-.35.45-.52.15-.18.2-.3.3-.5.1-.2.05-.38-.02-.53-.08-.15-.68-1.64-.93-2.25-.25-.58-.5-.5-.68-.5h-.58c-.2 0-.53.08-.8.38-.28.3-1.05 1.03-1.05 2.5s1.08 2.9 1.23 3.1c.15.2 2.1 3.2 5.1 4.5.72.3 1.28.5 1.7.63.72.23 1.37.2 1.88.12.58-.08 1.78-.73 2.03-1.43.25-.7.25-1.3.18-1.43-.08-.13-.28-.2-.58-.35z"/></svg>
 <span>וואטסאפ</span>
 </a>
+<nav class="dock" aria-label="פעולות מהירות">
+<a href="tel:0543489357">חיוג מהיר</a>
+<a href="https://wa.me/972528790339?text=%D7%A9%D7%9C%D7%95%D7%9D%2C%20%D7%A9%D7%9C%D7%99%D7%97%D7%AA%20%D7%A7%D7%95%D7%91%D7%A5" target="_blank" rel="noopener noreferrer">וואטסאפ</a>
+<a href="https://waze.com/ul?ll=32.77766,35.38047&navigate=yes" target="_blank" rel="noopener noreferrer">Waze</a>
+</nav>
+<script type="importmap">{"imports":{"three":"/vendor/three.module.js"}}</script>
+<script type="module" src="/js/studio-model.js"></script>
+<script src="/js/motion.js" defer></script>
 <script>
 var burger=document.querySelector('.burger'),nv=document.getElementById('nv');
 burger.addEventListener('click',function(){var open=nv.classList.toggle('open');burger.setAttribute('aria-expanded',open?'true':'false')});
