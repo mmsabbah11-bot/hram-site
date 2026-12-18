@@ -223,6 +223,15 @@ body{background:#F4F6F8;background-image:linear-gradient(rgba(13,33,63,.05) 1px,
 .plate h2{font-size:clamp(26px,2.4vw,36px);font-weight:800;margin:0 0 10px;color:#F7F4EE}
 .plate p{margin:0 0 18px;max-width:28rem;color:#e6edf4}
 .plate .btn{margin-top:auto;align-self:flex-start}
+.work{background:#F4F3EF;color:#0D213F;padding:40px 0 20px}
+.work h2{margin-bottom:16px}
+.work-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;align-items:start}
+.work figure{margin:0;background:#fff;border:1px solid #D9E0E8;border-radius:2px;overflow:hidden;display:flex;flex-direction:column}
+.work img{width:100%;aspect-ratio:3/2;object-fit:cover;display:block}
+.work figure.plan img{aspect-ratio:3/4;object-fit:contain;background:#F4F3EF}
+.work figure.wide{grid-column:span 2}
+.work figure.wide img{aspect-ratio:16/9;object-fit:contain;background:#F4F3EF}
+.work figcaption{padding:8px 10px 10px;font-size:14px;font-weight:600;line-height:1.4;border-top:1px solid #D9E0E8}
 .sheet{background:#F4F3EF;color:#0D213F;padding:28px 0 56px}
 .titleblock{width:100%;border-collapse:collapse;background:#fff;border:1px solid #0D213F}
 .titleblock th,.titleblock td{border:1px solid #0D213F;padding:10px 12px;text-align:right;font-size:15px}
@@ -254,6 +263,8 @@ header.over nav.open a{color:#0D213F}
   .cine-copy h1{font-size:clamp(34px,11vw,52px)}
   .cine-shade{background:linear-gradient(180deg,rgba(7,17,31,.45),rgba(7,17,31,.78))}
   .plates{grid-template-columns:1fr;padding-top:18px}
+  .work-grid{grid-template-columns:1fr}
+  .work figure.wide{grid-column:auto}
   .plate.tall{grid-row:auto;min-height:0}
   .hud-tl{top:74px}
   .pillars{order:-1;grid-template-columns:1fr}
@@ -320,7 +331,7 @@ header.over nav.open a{color:#0D213F}
 <section class="plates">
 <div class="c" style="display:contents;max-width:none;padding:0">
 <a class="plate tall" href="/services/">
-<img class="plate-bg" src="/img/stills/road-paving.jpg" alt="">
+<img class="plate-bg" src="/img/work/under-bridge.jpg" alt="">
 <div class="veil"></div>
 <div class="num">01</div>
 <h2>הנדסה ותכנון תחבורה</h2>
@@ -343,6 +354,23 @@ header.over nav.open a{color:#0D213F}
 <p>Parking Pro ₪1,349. Road &amp; Roundabout ₪3,130. החבילה ₪3,799. למחשב לשנה, כולל מע״מ.</p>
 <span class="btn">לחנות התוכנות</span>
 </a>
+</div>
+</section>
+<section class="work" aria-labelledby="work-title">
+<div class="c">
+<h2 id="work-title">מפרויקטים ותוכניות המשרד</h2>
+<div class="work-grid">
+<figure class="plan"><img src="/img/work/bus-bay.webp" alt="תצלום אוויר עם תכנון מפרץ אוטובוס" width="1131" height="1600"><figcaption>תכנון תחבורה ומפרצי אוטובוס על תצ״א</figcaption></figure>
+<figure class="wide"><img src="/img/work/gesher-tal.jpg" alt="גיליון פרטי מעקות, גשר תל 3011–3014" width="1600" height="893"><figcaption>פרטי הנדסה ומעקות – גשר תל</figcaption></figure>
+<figure><img src="/img/work/under-bridge.jpg" alt="אתר עבודות והסדרי תנועה מתחת לגשר" width="1600" height="901"><figcaption>ביצוע והסדרי תנועה בשטח</figcaption></figure>
+<figure><img src="/img/work/sidewalk-lighting.jpg" alt="מדרכה משתלבת עקולה ותאורת רחוב" width="1600" height="739"><figcaption>תשתיות, מדרכות ותאורה</figcaption></figure>
+<figure><img src="/img/work/fence-wall.jpg" alt="קיר בטון, גדר ותאורת תשתית" width="1600" height="739"><figcaption>קיר בטון, גדר ותאורה</figcaption></figure>
+<figure><img src="/img/work/retaining-wall.jpg" alt="יסוד בטון וברזל זיון לקיר תומך" width="1600" height="739"><figcaption>קירות תומכים ועבודות בטון</figcaption></figure>
+<figure><img src="/img/work/foundation-rebar.jpg" alt="ברזל זיון ביסוד בטון" width="1420" height="1600"><figcaption>ברזל זיון ביסוד בטון</figcaption></figure>
+<figure><img src="/img/work/public-stairs.jpg" alt="מדרגות ציבוריות עם מעקות וקירות אבן" width="1600" height="901"><figcaption>פיתוח ציבורי ונגישות</figcaption></figure>
+<figure><img src="/img/work/pavers.jpg" alt="ביצוע ריצוף באבנים משתלבות" width="1200" height="1600"><figcaption>ביצוע ריצוף משתלבות</figcaption></figure>
+<figure><img src="/img/work/wheelstops.jpg" alt="מדרכה ומעצורי גלגל" width="1600" height="739"><figcaption>מדרכה ומעצורי גלגל</figcaption></figure>
+</div>
 </div>
 </section>
 <section class="sheet" aria-label="טבלת כותרת">
@@ -562,7 +590,7 @@ document.getElementById('fm').onsubmit=function(e){
   var dlg=document.getElementById('soundDlg');
   var sv=document.getElementById('soundV');
   var reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
-  var src=matchMedia('(max-width:900px)').matches?'/video/hram_promo_720p.mp4':'/video/hram_promo_1080p.mp4';
+  var src='/video/hram_promo_1080p.mp4';
   function resumeBg(){if(!reduce && toggle.getAttribute('aria-pressed')!=='true'){var p=bg.play();if(p)p.catch(function(){})}}
   if(reduce){
     bg.removeAttribute('autoplay');
