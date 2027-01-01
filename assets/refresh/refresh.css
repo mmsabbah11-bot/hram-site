@@ -293,3 +293,43 @@ footer.rf .cp{border-top:1px solid rgba(255,255,255,.12);margin-top:28px;padding
   .feat-body,.panel,.calc-inputs,.calc-out,.band{padding:24px 20px}
   .page-hero h1{font-size:30px}
 }
+
+
+/* Real photographs and project plans */
+.real-gallery{display:grid;grid-template-columns:1.25fr 1fr 1fr;grid-template-rows:220px 220px;gap:14px}
+.real-fig{margin:0;background:#fff;border:1px solid var(--line);overflow:hidden;min-width:0;border-radius:4px;display:flex;flex-direction:column}
+.real-fig img{width:100%;height:100%;min-height:0;object-fit:cover;display:block;flex:1}
+.real-fig figcaption{padding:9px 12px;font-size:14px;color:var(--navy);background:#fff}
+.real-gallery .big{grid-row:span 2}
+.real-plans{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:14px}
+.real-plans .real-fig{height:270px}
+.real-fig.plan img{object-fit:contain;background:#fff}
+.service-plans{margin-top:0}
+.split2 .panel-img img[src*="/plan-"]{object-fit:contain;background:#fff}
+.copy-real{display:grid;grid-template-columns:.8fr 1.2fr;gap:36px;align-items:center}
+.copy-real h2{font-size:34px;line-height:1.2;color:var(--navy);margin:0 0 14px}
+.copy-real p{color:var(--muted);font-size:17px;margin:0 0 24px}
+.copy-pair{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.copy-pair .real-fig{height:270px}
+.store-copy{height:auto}
+.store-copy .real-fig{height:190px}
+.works-fix{display:block}
+@media(max-width:900px){
+ .real-gallery{grid-template-columns:1fr 1fr;grid-template-rows:auto}
+ .real-gallery .big{grid-column:1/-1;grid-row:auto;height:300px}
+ .real-gallery .real-fig:not(.big){height:200px}
+ .copy-real{grid-template-columns:1fr}
+ .real-plans{grid-template-columns:1fr 1fr}
+}
+@media(max-width:600px){
+ .real-plans{grid-template-columns:1fr}
+ .real-plans .real-fig{height:250px}
+ .real-gallery{grid-template-columns:1fr 1fr;gap:8px}
+ .real-gallery .big{height:230px}
+ .real-gallery .real-fig:not(.big){height:170px}
+ .real-gallery .real-fig:last-child{grid-column:1/-1;height:220px}
+ .real-fig figcaption{font-size:12.5px;padding:7px 9px}
+ .copy-pair{grid-template-columns:1fr}
+ .copy-pair .real-fig{height:230px}
+ .copy-real h2{font-size:28px}
+}
