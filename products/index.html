@@ -1,5 +1,5 @@
 <!doctype html><html lang="he" dir="rtl"><head><meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com data:; img-src 'self' data: blob:; media-src 'self' blob:; connect-src 'self' https://script.google.com https://script.googleusercontent.com; worker-src 'self' blob:; object-src 'none'; base-uri 'self'; form-action 'self' mailto: https://script.google.com; upgrade-insecure-requests"><meta name="referrer" content="strict-origin-when-cross-origin"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>חנות הרם – שירותי תכנון במחיר קבוע, הדפסות ותוכנה | הרם הנדסה ותחבורה</title><meta name="description" content="הסדר תנועה זמני, נספח תנועה וחניה, הדפסת תוכניות וסריקה, ותוכנת HRAM Pro Suite. הזמנה מהירה בוואטסאפ או בתשלום מאובטח.">
+<title>חנות הרם – שירותי תכנון, הדפסת תוכניות ותוכנת HRAM Pro Suite | הרם הנדסה ותחבורה</title><meta name="description" content="הזמנה מקוונת של הסדרי תנועה זמניים, נספחי תנועה וחניה, הדפסה וסריקה של תוכניות עד A0, ותוכנת HRAM Pro Suite ל־AutoCAD.">
 <meta name="robots" content="noindex,nofollow">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="/assets/brand/hram-symbol-180.png"><meta name="theme-color" content="#0D213F">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -9,77 +9,103 @@
 <body>
 <header class="rh"><div class="c nav">
 <a href="/" class="rlogo" aria-label="הרם הנדסה ותחבורה – דף הבית"><img src="/assets/brand/hram-logo.png" alt="הרם הנדסה ותחבורה בע״מ – תכנון תחבורה ומבנים" width="1000" height="287"></a>
-<button class="menu-btn" aria-label="תפריט" aria-expanded="false" onclick="var n=document.getElementById('rnv');n.classList.toggle('open');this.setAttribute('aria-expanded',n.classList.contains('open'))">☰</button>
+<button class="menu-btn" id="menuBtn" aria-label="תפריט" aria-expanded="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square"><path d="M3 7h18M3 12h18M8 17h13"/></svg></button>
 <nav id="rnv"><ul>
 <li><a href="/services/">שירותים</a></li>
 <li><a href="/services/temp-traffic-48h/">הסדר תנועה זמני</a></li>
 <li><a href="/services/parking-appendix-packages/">נספח חניה</a></li>
 <li><a href="/plan-printing/">הדפסות וסריקות</a></li>
 <li><a href="/products/" class="on">חנות</a></li>
-<li><a href="/works/">עבודות לדוגמה</a></li>
+<li><a href="/works/">עבודות</a></li>
 <li><a href="/about/">אודות</a></li>
 <li><a href="/#contact">צור קשר</a></li>
 </ul></nav>
-<a class="btn g sm hcta-top" href="https://wa.me/972543489357?text=%D7%A9%D7%9C%D7%95%D7%9D%2C%20%D7%94%D7%92%D7%A2%D7%AA%D7%99%20%D7%9E%D7%94%D7%90%D7%AA%D7%A8%20hram.co.il%20%D7%95%D7%90%D7%A9%D7%9E%D7%97%20%D7%9C%D7%94%D7%A6%D7%A2%D7%AA%20%D7%9E%D7%97%D7%99%D7%A8">וואטסאפ למשרד</a>
+<a class="btn g sm hcta-top" href="https://wa.me/972543489357?text=%D7%A9%D7%9C%D7%95%D7%9D%2C%20%D7%94%D7%92%D7%A2%D7%AA%D7%99%20%D7%9E%D7%94%D7%90%D7%AA%D7%A8%20hram.co.il%20%D7%95%D7%90%D7%A9%D7%9E%D7%97%20%D7%9C%D7%94%D7%A6%D7%A2%D7%AA%20%D7%9E%D7%97%D7%99%D7%A8" target="_blank" rel="noopener noreferrer">וואטסאפ למשרד</a>
 </div></header>
 <main>
-<div class="c crumb"><a href="/">דף הבית</a> / חנות</div>
-<section class="hero" style="margin-top:14px"><div class="c">
-<h1>חנות הרם – <em>מזמינים אונליין</em></h1>
-<p>שירותי תכנון במחיר קבוע, הדפסה וסריקה של תוכניות, ותוכנה למתכנני תנועה. בוחרים, שולחים נתונים, ומקבלים הצעה ומקדמה לתחילת עבודה.</p>
-<div class="ctas"><a class="btn g" href="#services-shop">שירותי תכנון</a><a class="btn o" href="#print-shop">הדפסות וסריקות</a><a class="btn o" href="#software">תוכנה</a></div>
+<section class="page-hero"><div class="c">
+  <div class="eyebrow">חנות הרם הנדסה ותחבורה</div>
+  <h1>שירותי תכנון, <em>מכון העתקות</em> ותוכנה</h1>
+  <p>בוחרים שירות או תוכנה, שולחים נתונים או משלמים ישירות. כל החשבוניות מופקות על שם הרם הנדסה ותחבורה בע״מ.</p>
+  <div class="ctas"><a class="btn g" href="#services-shop">שירותי תכנון</a><a class="btn ow" href="#print-shop">הדפסות וסריקות</a><a class="btn ow" href="#software">HRAM Pro Suite</a></div>
 </div></section>
 
-<section class="s" id="services-shop"><div class="c">
-<span class="tag">שירותי תכנון</span><h2>מחיר קבוע, מסירה מהירה</h2>
-<div class="grid g3">
-<article class="card hot"><span class="badge">תוך 48 שעות</span><h3>הסדר תנועה זמני</h3><p>לקבלנים, לחברות תשתית ולעבודות בדרך.</p><ul><li>תרשים גנרי: ₪950–1,500</li><li>רחוב מפורט: ₪2,500–4,500</li><li>דחוף: תוספת 30%–50%</li></ul><div class="acts"><a class="btn g" href="/services/temp-traffic-48h/">הזמינו עכשיו</a></div></article>
-<article class="card hot"><span class="badge">להיתר בנייה</span><h3>נספח תנועה וחניה</h3><p>לבית פרטי, למסחר ולמבני ציבור.</p><ul><li>בית פרטי: החל מ־₪1,500</li><li>מסחר עם מאזן חניה וכופר: החל מ־₪4,000</li><li>בחינת השפעה תחבורתית: לפי הצעה</li></ul><div class="acts"><a class="btn g" href="/services/parking-appendix-packages/">הזמינו עכשיו</a></div></article>
-<article class="card"><span class="badge o">לפי הצעה</span><h3>נספח וחוות דעת נגישות</h3><p>נספח נגישות להיתר, וחוות דעת נגישות לרישוי עסק.</p><div class="acts"><a class="btn g" href="https://wa.me/972543489357?text=%D7%A9%D7%9C%D7%95%D7%9D%2C%20%D7%90%D7%A9%D7%9E%D7%97%20%D7%9C%D7%94%D7%A6%D7%A2%D7%AA%20%D7%9E%D7%97%D7%99%D7%A8%20%D7%9C%D7%A0%D7%A1%D7%A4%D7%97%20%2F%20%D7%97%D7%95%D7%95%D7%AA%20%D7%93%D7%A2%D7%AA%20%D7%A0%D7%92%D7%99%D7%A9%D7%95%D7%AA">הזמינו עכשיו</a></div></article>
-<article class="card"><span class="badge o">מנוי חודשי</span><h3>ליווי חודשי לקבלנים ולרשויות</h3><p>הסדרים זמניים, עדכונים ותיאום מול הרשות לאורך החודש.</p><div class="acts"><a class="btn o" href="/services/contractor-retainer/">השאירו פרטים</a></div></article>
-<article class="card"><span class="badge o">בדיקה מקוונת</span><h3>בדיקת כתב כמויות וחשבון חלקי</h3><p>בדיקה מול שיטות המדידה ומחירון דקל, עם דוח ממצאים.</p><div class="acts"><a class="btn o" href="/services/boq-review/">השאירו פרטים</a></div></article>
-<article class="card"><span class="badge o">לפי הצעה</span><h3>קונסטרוקציה, ממ״ד וחישובי כמויות</h3><p>תוכניות קונסטרוקציה וממ״ד, וחישובי כמויות לפרויקטים.</p><div class="acts"><a class="btn g" href="https://wa.me/972543489357?text=%D7%A9%D7%9C%D7%95%D7%9D%2C%20%D7%90%D7%A9%D7%9E%D7%97%20%D7%9C%D7%94%D7%A6%D7%A2%D7%AA%20%D7%9E%D7%97%D7%99%D7%A8%20%D7%9C%D7%A7%D7%95%D7%A0%D7%A1%D7%98%D7%A8%D7%95%D7%A7%D7%A6%D7%99%D7%94%20%2F%20%D7%9E%D7%9E%D7%B4%D7%93%20%2F%20%D7%97%D7%99%D7%A9%D7%95%D7%91%D7%99%20%D7%9B%D7%9E%D7%95%D7%99%D7%95%D7%AA">הזמינו עכשיו</a></div></article>
-</div></div></section>
-
-<section class="s alt" id="print-shop"><div class="c">
-<span class="tag">מכון העתקות · טורעאן</span><h2>הדפסת תוכניות וסריקה עד A0</h2>
-<p class="lead">מחיר מיידי לפי הקבצים שמעלים. איסוף מהמשרד בטורעאן או משלוח. כל המחירים כוללים מע״מ.</p>
-<div class="grid g2">
-<div><table class="pt"><tr><th>פלוטר, למטר אורך</th><th>מחיר</th></tr><tr><td>שחור-לבן</td><td>₪18</td></tr><tr><td>קווי צבע</td><td>₪35</td></tr><tr><td>צבע מלא</td><td>₪53</td></tr><tr><th>סריקה, לגיליון</th><th>שחור-לבן / צבע</th></tr><tr><td>A4</td><td>₪12 / ₪17</td></tr><tr><td>A3</td><td>₪14 / ₪20</td></tr><tr><td>A2</td><td>₪17 / ₪22</td></tr><tr><td>A1</td><td>₪20 / ₪28</td></tr><tr><td>A0</td><td>₪21 / ₪42</td></tr></table></div>
-<div class="grid" style="gap:16px">
-<article class="card"><h3>הזמנת הדפסה אונליין</h3><p>מעלים PDF או DWF, בוחרים סוג הדפסה, ומקבלים מחיר מיידי.</p><div class="acts"><a class="btn g" href="/plan-printing/">להזמנה ולמחשבון</a></div></article>
-<article class="card"><h3>סט להגשה לוועדה</h3><p>בדיקת קבצים, קנ״מ ו-CTB, הדפסה, קיפול וסידור סטים לפי דרישות הוועדה.</p><div class="acts"><a class="btn o" href="https://wa.me/972543489357?text=%D7%A9%D7%9C%D7%95%D7%9D%2C%20%D7%90%D7%A9%D7%9E%D7%97%20%D7%9C%D7%94%D7%96%D7%9E%D7%99%D7%9F%20%D7%A1%D7%98%20%D7%AA%D7%95%D7%9B%D7%A0%D7%99%D7%95%D7%AA%20%D7%9C%D7%94%D7%92%D7%A9%D7%94%20%D7%9C%D7%95%D7%95%D7%A2%D7%93%D7%94">הזמינו עכשיו</a></div></article>
-<article class="card"><h3>חבילת סטודנטים</h3><p>הדפסת גיליונות להגשות ולסטודיו, עם איסוף בטורעאן.</p><div class="acts"><a class="btn o" href="https://wa.me/972543489357?text=%D7%A9%D7%9C%D7%95%D7%9D%2C%20%D7%90%D7%A9%D7%9E%D7%97%20%D7%9C%D7%A4%D7%A8%D7%98%D7%99%D7%9D%20%D7%A2%D7%9C%20%D7%97%D7%91%D7%99%D7%9C%D7%AA%20%D7%94%D7%93%D7%A4%D7%A1%D7%94%20%D7%9C%D7%A1%D7%98%D7%95%D7%93%D7%A0%D7%98%D7%99%D7%9D">הזמינו עכשיו</a></div></article>
-</div></div></div></section>
-
-<section class="s" id="software"><div class="c">
-<span class="tag">תוכנה למתכננים</span><h2>HRAM Pro Suite</h2>
-<p class="lead">תוספים ל-AutoCAD לתכנון חניות ומעגלי תנועה. רישיון שנתי למחשב, ניסיון חינם ל־14 יום. המחירים כוללים מע״מ.</p>
-<div class="grid g3">
-<article class="card"><h3><a href="/products/hram-parking-pro/">HRAM Parking Pro</a></h3><p>פריסת חניות, חניות נגישות, בדיקת תמרון ודוח כמויות.</p><div class="price">₪1,349<small>למחשב לשנה · כולל מע״מ</small></div><div class="acts"><a class="btn g" href="https://mrng.to/wAd5mjPDQx" target="_blank" rel="noopener">הזמנה – מחשב אחד</a><a class="btn o sm" href="/products/hram-parking-pro/">פרטים</a></div></article>
-<article class="card"><h3><a href="/products/hram-road-roundabout/">HRAM Road &amp; Roundabout</a></h3><p>תכנון מעגלי תנועה, קיבולת, ראות ותמרורים.</p><div class="price">₪3,130<small>למחשב לשנה · כולל מע״מ</small></div><div class="acts"><a class="btn g" href="https://mrng.to/baNu1YjOsj" target="_blank" rel="noopener">הזמנה – מחשב אחד</a><a class="btn o sm" href="/products/hram-road-roundabout/">פרטים</a></div></article>
-<article class="card hot"><span class="badge">הכי משתלם</span><h3><a href="/products/suite-4/">HRAM Pro Suite</a></h3><p>Parking Pro ו-Road &amp; Roundabout במפתח רישיון אחד.</p><div class="price">₪3,799<small>למחשב לשנה · כולל מע״מ · במקום ₪4,479</small></div><div class="acts"><a class="btn g" href="https://mrng.to/YkY2PLpopk" target="_blank" rel="noopener">הזמנה – מחשב אחד</a><a class="btn o sm" href="/products/suite-4/">פרטים</a></div></article>
-</div>
-<p class="small" style="margin-top:14px">לפני התשלום יש לאשר את <a href="/legal/terms/">התקנון ותנאי הרכישה</a> ואת <a href="/legal/refund/">מדיניות הביטולים</a>. רישיון לכמה מחשבים – בעמודי המוצרים.</p>
+<section class="s bp-grid" id="services-shop"><div class="c">
+  <div class="sec-head">
+    <div class="sec-num num">01 / תכנון</div>
+    <div><h2>שירותי תכנון במחיר קבוע ובליווי חודשי</h2></div>
+  </div>
+  <div class="grid g3">
+    <article class="card hot"><span class="kicker">מסירה תוך 48 שעות</span><h3>הסדר תנועה זמני</h3><p>לקבלנים, לחברות תשתית ולעבודות בדרך.</p><ul class="num"><li>תרשים גנרי: ₪950–1,500</li><li>רחוב מפורט: ₪2,500–4,500</li><li>דחוף: תוספת 30%–50%</li></ul><div class="acts"><a class="btn g" href="/services/temp-traffic-48h/">להזמנה</a></div></article>
+    <article class="card hot"><span class="kicker">להיתר בנייה</span><h3>נספח תנועה וחניה</h3><p>לבית פרטי, למסחר ולמבני ציבור.</p><ul class="num"><li>בית פרטי: החל מ־₪1,500</li><li>מסחר עם מאזן חניה וכופר: החל מ־₪4,000</li><li>בחינת השפעה תחבורתית: לפי הצעה</li></ul><div class="acts"><a class="btn g" href="/services/parking-appendix-packages/">להזמנה</a></div></article>
+    <article class="card"><span class="kicker">היתר ורישוי עסק</span><h3>נספח וחוות דעת נגישות</h3><p>נספח נגישות מוטמע בתוכנית ההיתר, וחוות דעת נגישות לרישוי עסק.</p><div class="acts"><a class="btn o" href="https://wa.me/972543489357?text=%D7%A9%D7%9C%D7%95%D7%9D%2C%20%D7%90%D7%A9%D7%9E%D7%97%20%D7%9C%D7%94%D7%A6%D7%A2%D7%AA%20%D7%9E%D7%97%D7%99%D7%A8%20%D7%9C%D7%A0%D7%A1%D7%A4%D7%97%20%2F%20%D7%97%D7%95%D7%95%D7%AA%20%D7%93%D7%A2%D7%AA%20%D7%A0%D7%92%D7%99%D7%A9%D7%95%D7%AA" target="_blank" rel="noopener noreferrer">בקשו הצעה</a></div></article>
+    <article class="card"><span class="kicker">מנוי חודשי</span><h3>ליווי חודשי לקבלנים ולרשויות</h3><p>הסדרים זמניים, עדכונים ותיאום שוטף מול הרשות והמשטרה לאורך החודש.</p><div class="acts"><a class="btn o" href="/services/contractor-retainer/">השאירו פרטים</a></div></article>
+    <article class="card"><span class="kicker">בדיקה מקוונת</span><h3>בדיקת כתב כמויות וחשבון חלקי</h3><p>בדיקה מול שיטות המדידה ומחירון דקל, כולל דוח ממצאים.</p><div class="acts"><a class="btn o" href="/services/boq-review/">השאירו פרטים</a></div></article>
+    <article class="card"><span class="kicker">הנדסת מבנים</span><h3>קונסטרוקציה, ממ״ד וחישובי כמויות</h3><p>תוכניות קונסטרוקציה וממ״ד וחישובי כמויות לפרויקטים.</p><div class="acts"><a class="btn o" href="https://wa.me/972543489357?text=%D7%A9%D7%9C%D7%95%D7%9D%2C%20%D7%90%D7%A9%D7%9E%D7%97%20%D7%9C%D7%94%D7%A6%D7%A2%D7%AA%20%D7%9E%D7%97%D7%99%D7%A8%20%D7%9C%D7%A7%D7%95%D7%A0%D7%A1%D7%98%D7%A8%D7%95%D7%A7%D7%A6%D7%99%D7%94%20%2F%20%D7%9E%D7%9E%D7%B4%D7%93%20%2F%20%D7%97%D7%99%D7%A9%D7%95%D7%91%D7%99%20%D7%9B%D7%9E%D7%95%D7%99%D7%95%D7%AA" target="_blank" rel="noopener noreferrer">בקשו הצעה</a></div></article>
+  </div>
 </div></section>
 
-<section class="s alt"><div class="c">
-<span class="tag">להורדה</span><h2>תבניות וקבצים למתכנני תנועה</h2>
-<div class="grid g3">
-<article class="card"><h3><a href="/products/traffic-toolkit/">HRAM Traffic Toolkit</a></h3><p>פקודות LISP, מחשבון חניה ואומדן כמויות לכבישים.</p><div class="price">₪299<small>רישיון שנתי · כולל מע״מ</small></div><div class="acts"><a class="btn o sm" href="/products/traffic-toolkit/">לפרטים</a></div></article>
-<article class="card"><h3><a href="/products/parking-standard-calculator/">מחשבון תקן חניה ארצי</a></h3><p>הערכת מקומות חניה לפי התקנות.</p><div class="price">₪199<small>רישיון שנתי · כולל מע״מ</small></div><div class="acts"><a class="btn o sm" href="/products/parking-standard-calculator/">לפרטים</a></div></article>
-<article class="card"><h3><a href="/products/temp-traffic-estimate/">אומדן הסדרי תנועה זמניים</a></h3><p>תבנית Excel לאומדן עלויות.</p><div class="price">₪179<small>רישיון שנתי · כולל מע״מ</small></div><div class="acts"><a class="btn o sm" href="/products/temp-traffic-estimate/">לפרטים</a></div></article>
-<article class="card"><h3><a href="/products/traffic-parking-appendix-template/">תבנית נספח תנועה וחניה</a></h3><p>תבנית Word לנספח להיתר.</p><div class="price">₪149<small>רישיון שנתי · כולל מע״מ</small></div><div class="acts"><a class="btn o sm" href="/products/traffic-parking-appendix-template/">לפרטים</a></div></article>
-<article class="card"><h3><a href="/products/temp-traffic-plan-checklist/">רשימת בדיקה להסדר זמני</a></h3><p>רשימת בדיקה עם הפניה לסעיפים.</p><div class="price">₪79<small>רישיון שנתי · כולל מע״מ</small></div><div class="acts"><a class="btn o sm" href="/products/temp-traffic-plan-checklist/">לפרטים</a></div></article>
-<article class="card"><h3>ספריית בלוקים של תמרורים ותבניות DWG</h3><p>בלוקים של תמרורים, תבניות גיליון ופרטים סטנדרטיים לשרטוט.</p><div class="price">₪149–390<small>בהכנה</small></div><div class="acts"><a class="btn o sm" href="https://wa.me/972543489357?text=%D7%A9%D7%9C%D7%95%D7%9D%2C%20%D7%90%D7%A9%D7%9E%D7%97%20%D7%9C%D7%A4%D7%A8%D7%98%D7%99%D7%9D%20%D7%A2%D7%9C%20%D7%A1%D7%A4%D7%A8%D7%99%D7%99%D7%AA%20%D7%91%D7%9C%D7%95%D7%A7%D7%99%D7%9D%20%D7%95%D7%AA%D7%91%D7%A0%D7%99%D7%95%D7%AA%20DWG">עדכנו אותי</a></div></article>
-</div></div></section>
+<section class="s white" id="print-shop"><div class="c">
+  <div class="sec-head">
+    <div class="sec-num num">02 / מכון העתקות</div>
+    <div><h2>הדפסת תוכניות וסריקה עד A0</h2><p>איסוף מהמשרד בטורעאן או משלוח. כל המחירים כוללים מע״מ (18%).</p></div>
+  </div>
+  <div class="split2">
+    <div><table class="pt num">
+      <tr><th>פלוטר, למטר אורך (רוחב עד 914 מ״מ)</th><th>מחיר כולל מע״מ</th></tr>
+      <tr><td>שחור־לבן</td><td>₪18</td></tr>
+      <tr><td>קווי צבע</td><td>₪35</td></tr>
+      <tr><td>צבע מלא</td><td>₪53</td></tr>
+      <tr><th>סריקה, לגיליון (הנחת כמות 15%–30%)</th><th>שחור־לבן / צבע</th></tr>
+      <tr><td>A4</td><td>₪12 / ₪17</td></tr>
+      <tr><td>A3</td><td>₪14 / ₪20</td></tr>
+      <tr><td>A2</td><td>₪17 / ₪22</td></tr>
+      <tr><td>A1</td><td>₪20 / ₪28</td></tr>
+      <tr><td>A0 / תוכנית ארוכה למטר</td><td>₪21 / ₪42</td></tr>
+    </table></div>
+    <div class="grid" style="gap:16px">
+      <article class="card hot"><h3>הזמנת הדפסה אונליין</h3><p>מעלים PDF או DWF ומקבלים מחיר מיידי לפי מטר.</p><div class="acts"><a class="btn g" href="/plan-printing/">למחשבון ההדפסה <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M19 12H5M11 6l-6 6 6 6"/></svg></a></div></article>
+      <article class="card"><h3>סט להגשה לוועדה</h3><p>בדיקת קבצים, קנ״מ ו־CTB, הדפסה וסידור סטים לפי דרישות הוועדה.</p><div class="acts"><a class="btn o" href="https://wa.me/972543489357?text=%D7%A9%D7%9C%D7%95%D7%9D%2C%20%D7%90%D7%A9%D7%9E%D7%97%20%D7%9C%D7%94%D7%96%D7%9E%D7%99%D7%9F%20%D7%A1%D7%98%20%D7%AA%D7%95%D7%9B%D7%A0%D7%99%D7%95%D7%AA%20%D7%9C%D7%94%D7%92%D7%A9%D7%94%20%D7%9C%D7%95%D7%95%D7%A2%D7%93%D7%94" target="_blank" rel="noopener noreferrer">הזמינו עכשיו</a></div></article>
+      <article class="card"><h3>חבילת סטודנטים</h3><p>הדפסת גיליונות להגשות ולסטודיו עם איסוף מהמשרד בטורעאן.</p><div class="acts"><a class="btn o" href="https://wa.me/972543489357?text=%D7%A9%D7%9C%D7%95%D7%9D%2C%20%D7%90%D7%A9%D7%9E%D7%97%20%D7%9C%D7%A4%D7%A8%D7%98%D7%99%D7%9D%20%D7%A2%D7%9C%20%D7%97%D7%91%D7%99%D7%9C%D7%AA%20%D7%94%D7%93%D7%A4%D7%A1%D7%94%20%D7%9C%D7%A1%D7%98%D7%95%D7%93%D7%A0%D7%98%D7%99%D7%9D" target="_blank" rel="noopener noreferrer">הזמינו עכשיו</a></div></article>
+    </div>
+  </div>
+</div></section>
 
-<section class="s"><div class="c"><div class="band"><div><h2>לא בטוחים מה מתאים?</h2><p>שלחו לנו את התוכנית או תארו את העבודה, ונחזור עם הצעה.</p></div><div style="display:flex;gap:10px;flex-wrap:wrap"><a class="btn n" href="https://wa.me/972543489357?text=%D7%A9%D7%9C%D7%95%D7%9D%2C%20%D7%90%D7%A9%D7%9E%D7%97%20%D7%9C%D7%94%D7%A6%D7%A2%D7%AA%20%D7%9E%D7%97%D7%99%D7%A8">וואטסאפ</a><a class="btn o" href="mailto:office@hram.co.il?subject=בקשה%20להצעת%20מחיר">מייל</a></div></div></div></section>
+<section class="s dark" id="software"><div class="c">
+  <div class="sec-head">
+    <div class="sec-num num">03 / תוכנה</div>
+    <div><h2>HRAM Pro Suite ל־AutoCAD</h2><p>רישיון שנתי למחשב, כולל ניסיון חינם ל־14 יום. רישיונות משרדיים ל־3 עד 10 מחשבים זמינים בעמודי המוצרים.</p></div>
+  </div>
+  <div class="sw-grid">
+    <article class="sw-card">
+      <div class="k">תכנון חניות</div>
+      <h3><a href="/products/hram-parking-pro/">HRAM Parking Pro</a></h3>
+      <p>פריסת חניות, חניות נגישות, בדיקת תמרון ודוח כמויות.</p>
+      <div class="pr num">₪1,349<small>למחשב לשנה · כולל מע״מ</small></div>
+      <div class="acts"><a class="btn g sm" href="https://mrng.to/wAd5mjPDQx" target="_blank" rel="noopener">הזמנה – מחשב אחד</a><a class="btn ow sm" href="/products/hram-parking-pro/">פרטים</a></div>
+    </article>
+    <article class="sw-card">
+      <div class="k">מעגלי תנועה</div>
+      <h3><a href="/products/hram-road-roundabout/">HRAM Road &amp; Roundabout</a></h3>
+      <p>תכנון מעגלי תנועה, קיבולת, ראות ותמרורים.</p>
+      <div class="pr num">₪3,130<small>למחשב לשנה · כולל מע״מ</small></div>
+      <div class="acts"><a class="btn g sm" href="https://mrng.to/baNu1YjOsj" target="_blank" rel="noopener">הזמנה – מחשב אחד</a><a class="btn ow sm" href="/products/hram-road-roundabout/">פרטים</a></div>
+    </article>
+    <article class="sw-card best">
+      <div class="k">חבילה מלאה</div>
+      <h3><a href="/products/suite-4/">HRAM Pro Suite</a></h3>
+      <p>Parking Pro ו־Road &amp; Roundabout במפתח רישיון אחד.</p>
+      <div class="pr num">₪3,799<small>למחשב לשנה · כולל מע״מ (במקום ₪4,479)</small></div>
+      <div class="acts"><a class="btn g sm" href="https://mrng.to/YkY2PLpopk" target="_blank" rel="noopener">הזמנה – מחשב אחד</a><a class="btn ow sm" href="/products/suite-4/">פרטים</a></div>
+    </article>
+  </div>
+  <p style="margin-top:18px;font-size:13.5px;color:#b8c8dc">לפני התשלום יש לקרוא ולאשר את <a href="/legal/terms/" style="color:#fff">התקנון ותנאי הרכישה</a> ואת <a href="/legal/refund/" style="color:#fff">מדיניות הביטולים</a>.</p>
+</div></section>
 </main>
 <footer class="rf"><div class="c">
 <div class="cols">
 <div><span class="fl"><img src="/assets/brand/hram-logo.png" alt="הרם הנדסה ותחבורה בע״מ" width="1000" height="287"></span>
-<p>משרד הנדסה ותחבורה בטורעאן: נספחי תנועה וחניה, הסדרי תנועה זמניים, נגישות, קונסטרוקציה ומכון העתקות.</p></div>
+<p>משרד מהנדס תנועה ותחבורה בטורעאן. נספחי תנועה וחניה, הסדרי תנועה זמניים, נגישות, קונסטרוקציה ומכון העתקות.</p></div>
 <div><b>הזמנה מהירה</b><ul>
 <li><a href="/services/temp-traffic-48h/">הסדר תנועה זמני תוך 48 שעות</a></li>
 <li><a href="/services/parking-appendix-packages/">נספח תנועה וחניה להיתר</a></li>
@@ -92,13 +118,16 @@
 <li>אבן סינא 105, טורעאן</li>
 <li>טלפון משרד <a href="tel:0543489357" dir="ltr">054-348-9357</a></li>
 <li><a href="mailto:office@hram.co.il">office@hram.co.il</a></li>
-<li><a href="https://wa.me/972543489357?text=%D7%A9%D7%9C%D7%95%D7%9D%2C%20%D7%94%D7%92%D7%A2%D7%AA%D7%99%20%D7%9E%D7%94%D7%90%D7%AA%D7%A8%20hram.co.il">וואטסאפ</a></li>
+<li><a href="https://wa.me/972543489357?text=%D7%A9%D7%9C%D7%95%D7%9D%2C%20%D7%94%D7%92%D7%A2%D7%AA%D7%99%20%D7%9E%D7%94%D7%90%D7%AA%D7%A8%20hram.co.il" target="_blank" rel="noopener noreferrer">וואטסאפ</a></li>
 <li>א׳–ה׳ 09:00–17:00</li>
 </ul></div>
 </div>
-<div class="cp"><a href="/legal/terms/">תקנון ותנאי רכישה</a> · <a href="/legal/refund/">מדיניות ביטולים והחזרים</a> · <a href="/legal/privacy/">מדיניות פרטיות</a> · <a href="/legal/accessibility/">הצהרת נגישות</a><br>
-🔒 התשלום מתבצע בעמוד מאובטח של Grow by Morning. חשבונית מופקת ב-Morning על שם הרם הנדסה ותחבורה בע״מ.<br>
-© 2027 הרם הנדסה ותחבורה בע״מ, מוחמד סבאח. כל הזכויות שמורות · ח.פ. 516561032</div>
+<div class="cp">
+<div><a href="/legal/terms/">תקנון ותנאי רכישה</a> · <a href="/legal/refund/">מדיניות ביטולים והחזרים</a> · <a href="/legal/privacy/">מדיניות פרטיות</a> · <a href="/legal/accessibility/">הצהרת נגישות</a></div>
+<div class="lock-note"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg><span>תשלום מאובטח ב־Grow by Morning. חשבונית מס מופקת ב־Morning על שם הרם הנדסה ותחבורה בע״מ.</span></div>
+<div>© 2027 הרם הנדסה ותחבורה בע״מ, מוחמד סבאח. כל הזכויות שמורות · ח.פ. 516561032</div>
+</div>
 </div></footer>
-<a class="wa-float" href="https://wa.me/972543489357?text=%D7%A9%D7%9C%D7%95%D7%9D%2C%20%D7%94%D7%92%D7%A2%D7%AA%D7%99%20%D7%9E%D7%94%D7%90%D7%AA%D7%A8%20hram.co.il" target="_blank" rel="noopener noreferrer" aria-label="שלחו לנו הודעה בוואטסאפ">וואטסאפ</a>
+<a class="wa-float" href="https://wa.me/972543489357?text=%D7%A9%D7%9C%D7%95%D7%9D%2C%20%D7%94%D7%92%D7%A2%D7%AA%D7%99%20%D7%9E%D7%94%D7%90%D7%AA%D7%A8%20hram.co.il" target="_blank" rel="noopener noreferrer" aria-label="שלחו לנו הודעה בוואטסאפ"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M20.52 3.48A11.82 11.82 0 0 0 12.06 0C5.49 0 .14 5.35.14 11.92c0 2.1.55 4.15 1.6 5.96L0 24l6.3-1.65a11.87 11.87 0 0 0 5.75 1.47h.01c6.57 0 11.92-5.35 11.92-11.92 0-3.18-1.24-6.17-3.46-8.42Zm-8.46 18.33h-.01a9.87 9.87 0 0 1-5.04-1.38l-.36-.21-3.74.98 1-3.65-.24-.37a9.85 9.85 0 0 1-1.51-5.26c0-5.45 4.44-9.89 9.9-9.89 2.64 0 5.13 1.03 7 2.9a9.83 9.83 0 0 1 2.9 7c0 5.45-4.44 9.88-9.9 9.88Zm5.42-7.41c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.16-.17.2-.35.22-.64.08-.3-.15-1.26-.46-2.4-1.48-.89-.79-1.49-1.77-1.66-2.07-.17-.3-.02-.46.13-.6.13-.13.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.02-.52-.08-.15-.67-1.62-.92-2.22-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.08-.8.37-.27.3-1.04 1.02-1.04 2.48 0 1.46 1.07 2.88 1.22 3.08.15.2 2.1 3.2 5.08 4.49.71.31 1.26.49 1.69.63.71.23 1.36.2 1.87.12.57-.09 1.76-.72 2.01-1.41.25-.7.25-1.29.17-1.41-.07-.12-.27-.2-.57-.35Z"/></svg><span>וואטסאפ</span></a>
+<script src="/assets/refresh/ui.js" defer></script>
 </body></html>
