@@ -23,40 +23,50 @@
 <a class="btn g sm hcta-top" href="https://wa.me/972543489357?text=%D7%A9%D7%9C%D7%95%D7%9D%2C%20%D7%94%D7%92%D7%A2%D7%AA%D7%99%20%D7%9E%D7%94%D7%90%D7%AA%D7%A8%20hram.co.il%20%D7%95%D7%90%D7%A9%D7%9E%D7%97%20%D7%9C%D7%94%D7%A6%D7%A2%D7%AA%20%D7%9E%D7%97%D7%99%D7%A8" target="_blank" rel="noopener noreferrer">וואטסאפ למשרד</a>
 </div></header>
 <main>
-<section class="hero3d" id="hero3d">
-  <img class="hero-fallback" src="/assets/refresh/hero-3d-fallback.webp" alt="הדמיית מעגל תנועה, כבישים וחניון – הרם הנדסה ותחבורה" width="1440" height="900">
-  <canvas id="hero-gl" aria-hidden="true"></canvas>
-  <div class="scrim"></div>
-  <div class="c hero-in">
-    <div class="hero-copy">
-      <div class="eyebrow">הרם הנדסה ותחבורה · טורעאן</div>
-      <h1>הנדסת תנועה, <em>הסדרים זמניים</em> ונספחי חניה — במחיר ברור ובלו״ז מהיר.</h1>
-      <p class="sub">מזמינים תוכנית הסדר תנועה זמני תוך 48 שעות, נספח חניה להיתר בנייה, או הדפסת תוכניות וסריקה עד A0. שולחים נתונים היום ומתחילים לעבוד.</p>
-      <div class="ctas">
-        <a class="btn g" href="#calc">מחשבון הצעת מחיר <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M19 12H5M11 6l-6 6 6 6"/></svg></a>
-        <a class="btn ow" href="https://wa.me/972543489357?text=%D7%A9%D7%9C%D7%95%D7%9D%2C%20%D7%90%D7%A9%D7%9E%D7%97%20%D7%9C%D7%94%D7%A6%D7%A2%D7%AA%20%D7%9E%D7%97%D7%99%D7%A8" target="_blank" rel="noopener noreferrer">שלחו תוכנית בוואטסאפ</a>
-        <a class="btn ow" href="tel:0543489357">054-348-9357</a>
+<section class="cine" id="cine">
+  <div class="cine-pin plan-surface">
+    <img class="cine-photo" src="/img/hero/aerial-1400.webp" srcset="/img/hero/aerial-780.webp 780w, /img/hero/aerial-1400.webp 1400w, /img/hero/aerial-2000.webp 2000w" sizes="100vw" data-photo="/img/hero/aerial-1400.webp" data-cad="/img/cad/aerial-line.webp" alt="צילום אווירי של צמתים ומעגלי תנועה" width="1400" height="1074" fetchpriority="high">
+    <img class="cine-end" src="/img/hero/built-1400.webp" srcset="/img/hero/built-780.webp 780w, /img/hero/built-1400.webp 1400w, /img/hero/built-2000.webp 2000w" sizes="100vw" data-photo="/img/hero/built-1400.webp" data-cad="/img/cad/built-line.webp" alt="כביש סלול עם סימון ומעקה" width="1400" height="1050" loading="lazy">
+    <canvas id="cine-gl" aria-hidden="true"></canvas>
+    <canvas id="cine-2d" aria-hidden="true"></canvas>
+    <div class="cine-shade"></div>
+    <div class="cine-frame" aria-hidden="true"></div>
+    <div class="c cine-copy">
+      <div class="sheet-no">גיליון 01 · דף הבית</div>
+      <h1>תכנון הסדרי תנועה זמניים, נספחי תנועה וחניה ומעגלי תנועה</h1>
+      <p class="cred">מהנדס רשום · הרם הנדסה ותחבורה בע״מ · ח.פ. 516561032 · טורעאן</p>
+      <div class="ctas" style="margin-top:18px">
+        <a class="btn g" href="/services/temp-traffic-48h/">להזמנת הסדר תנועה זמני</a>
+        <a class="btn ow" href="/works/">לגיליונות העבודה</a>
       </div>
     </div>
+    <ol class="cine-steps">
+      <li data-step class="on">01 צילום אווירי</li>
+      <li data-step>02 קווי תכנון</li>
+      <li data-step>03 סימון</li>
+      <li data-step>04 תמרור ואביזרים</li>
+      <li data-step>05 מידות</li>
+      <li data-step>06 הכביש בביצוע</li>
+    </ol>
+    <div class="cine-titleblock" aria-hidden="true">
+      <div>הרם הנדסה ותחבורה בע״מ</div>
+      <div>הסדר תנועה זמני · שכבות תכנון</div>
+      <div>קנ״מ משתנה · גיליון 01</div>
+    </div>
+    <div class="cine-hud"><span id="cine-layer">צילום אווירי</span><span id="cine-coord">X 209550.00&nbsp;&nbsp;Y 727805.00</span></div>
   </div>
-  <div class="cam-hud" role="group" aria-label="זוויות תצוגה במודל התלת־ממדי">
-    <button type="button" class="active" data-cam-preset="roundabout">מעגל תנועה</button>
-    <button type="button" data-cam-preset="parking">חניון ותמרון</button>
-    <button type="button" data-cam-preset="aerial">מבט על</button>
-  </div>
-  <div class="hero-meta num">32.776°N · 35.371°E · HRAM</div>
 </section>
 
-<div class="spec-strip"><div class="c">
-  <div class="spec-item"><strong>מחיר קבוע מראש</strong>לפני תחילת העבודה, בלי הפתעות</div>
-  <div class="spec-item"><strong>תשלום מקדמה ב־Grow</strong>קישור תשלום מאובטח לכל הזמנה</div>
-  <div class="spec-item"><strong>חשבונית מס מ־Morning</strong>על שם הרם הנדסה ותחבורה בע״מ</div>
-  <div class="spec-item"><strong>פריסה בצפון ובכל הארץ</strong>טורעאן, נצרת, חיפה, הגליל והמרכז</div>
+<div class="spec-strip trust-strip"><div class="c">
+  <div class="spec-item"><strong>מהנדס רשום</strong>תכנון תנועה, חניה והסדרים זמניים</div>
+  <div class="spec-item"><strong>ח.פ. 516561032</strong>הרם הנדסה ותחבורה בע״מ</div>
+  <div class="spec-item"><strong>טורעאן</strong>אבן סינא 105, משרד ומכון העתקות</div>
+  <div class="spec-item"><strong>גיליונות מהמשרד</strong>תוכניות אמיתיות וצילומי שטח</div>
 </div></div>
 
 <section class="s bp-grid"><div class="c">
   <div class="sec-head rv">
-    <div class="sec-num num">01 / שירותים</div>
+    <div class="sec-num num">גיליון 02 · שירותים</div>
     <div><h2>שירותים במחיר קבוע להזמנה מיידית</h2><p>שולחים מיקום, סוג עבודה או תוכנית אדריכלית, ומקבלים הצעה וקישור למקדמה באותו יום עבודה.</p></div>
   </div>
 
@@ -78,14 +88,14 @@
       </div>
     </div>
     <div class="feat-media">
-      <img src="/img/real/road-barriers-1200.webp" srcset="/img/real/road-barriers-640.webp 640w, /img/real/road-barriers-1200.webp 1200w, /img/real/road-barriers-1800.webp 1800w" sizes="(max-width:760px) 100vw, 50vw" alt="הפרדה ותיחום עבודות לאורך הכביש" loading="lazy" decoding="async" width="4000" height="2715">
+      <img src="/img/real/road-barriers-1200.webp" srcset="/img/real/road-barriers-640.webp 640w, /img/real/road-barriers-1200.webp 1200w, /img/real/road-barriers-1800.webp 1800w" sizes="(max-width:760px) 100vw, 50vw" alt="הפרדה ותיחום עבודות לאורך הכביש" loading="lazy" decoding="async" width="4000" height="2715" data-photo="/img/real/road-barriers-1200.webp" data-cad="/img/cad/road-barriers-line.webp">
       <div class="cap">תיחום עבודות בדרך – צילום מהשטח</div>
     </div>
   </article>
 
   <div class="split2 rv">
     <article class="panel">
-      <div class="panel-img"><img src="/img/real/plan-parking-1200.webp" srcset="/img/real/plan-parking-640.webp 640w, /img/real/plan-parking-1200.webp 1200w, /img/real/plan-parking-1800.webp 1800w" sizes="(max-width:760px) 100vw, 50vw" alt="תוכנית תנועה וחניה ברמות" loading="lazy" decoding="async" width="2800" height="1264"></div>
+      <div class="panel-img"><img src="/img/real/plan-parking-1200.webp" srcset="/img/real/plan-parking-640.webp 640w, /img/real/plan-parking-1200.webp 1200w, /img/real/plan-parking-1800.webp 1800w" sizes="(max-width:760px) 100vw, 50vw" alt="תוכנית תנועה וחניה ברמות" loading="lazy" decoding="async" width="2800" height="1264" data-photo="/img/real/plan-parking-1200.webp" data-cad="/img/cad/plan-parking-line.webp"></div>
       <div class="feat-kicker"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" width="18" height="18"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M9 17V7h4a3 3 0 0 1 0 6H9"/></svg> לבקשה להיתר בנייה</div>
       <h3>נספח תנועה וחניה</h3>
       <p>שולחים תב״ע, גוש וחלקה ותוכנית אדריכלית. כולל בדיקת תמרון ומאזן חניה לפי התקן.</p>
@@ -113,10 +123,25 @@
   </div>
 </div></section>
 
+<section class="s white" id="roundabout-sim"><div class="c sheet-frame" data-sheet="גיליון 03">
+  <div class="sec-head">
+    <div class="sec-num num">03 / מעגל תנועה</div>
+    <div><h2>תנועה על גאומטריה של מעגל תנועה מהמשרד</h2><p>סמנים מופשטים נעים לאורך הנתיבים בתוכנית מעגל תנועה שהוכנה במשרד. כפתור שעת עומס מגדיל את כמות הרכבים.</p></div>
+  </div>
+  <div class="rb-wrap">
+    <canvas id="rb-sim" class="rb-stage plan-surface" aria-label="הדמיית תנועה על תוכנית מעגל תנועה"></canvas>
+    <div class="rb-side">
+      <div class="sheet-no">RB · סימולציה</div>
+      <h3>זרימה בנתיבים</h3>
+      <p>הסמנים הם מלבנים נקיים, לא דגמי רכב. המסלולים נלקחו מקווי הנתיבים בשרטוט.</p>
+      <button type="button" id="rb-peak" aria-pressed="false">שעת עומס</button>
+    </div>
+  </div>
+</div></section>
 <section class="s white" id="from-the-field"><div class="c">
 <div class="sec-head rv"><div class="sec-num num">מהשטח</div><div><h2>מהתוכנית שלנו אל הכביש</h2><p>צילומים מאתרי עבודה ותוכניות שהוכנו במשרד.</p></div></div>
-<div class="real-gallery"><figure class="real-fig big"><img src="/img/real/road-works-1200.webp" srcset="/img/real/road-works-640.webp 640w, /img/real/road-works-1200.webp 1200w, /img/real/road-works-1800.webp 1800w" sizes="(max-width:760px) 100vw, 33vw" alt="כביש בעבודות פיתוח עם סימון ומחסומים" loading="lazy" decoding="async" width="2730" height="1536"><figcaption>כביש בעבודות פיתוח עם סימון ומחסומים</figcaption></figure><figure class="real-fig "><img src="/img/real/road-barriers-1200.webp" srcset="/img/real/road-barriers-640.webp 640w, /img/real/road-barriers-1200.webp 1200w, /img/real/road-barriers-1800.webp 1800w" sizes="(max-width:760px) 100vw, 33vw" alt="הפרדה ותיחום עבודות לאורך הכביש" loading="lazy" decoding="async" width="4000" height="2715"><figcaption>הפרדה ותיחום עבודות לאורך הכביש</figcaption></figure><figure class="real-fig "><img src="/img/real/road-junction-1200.webp" srcset="/img/real/road-junction-640.webp 640w, /img/real/road-junction-1200.webp 1200w, /img/real/road-junction-1800.webp 1800w" sizes="(max-width:760px) 100vw, 33vw" alt="צומת ותיחום עבודות בשטח" loading="lazy" decoding="async" width="4000" height="2715"><figcaption>צומת ותיחום עבודות בשטח</figcaption></figure><figure class="real-fig "><img src="/img/real/drainage-1200.webp" srcset="/img/real/drainage-640.webp 640w, /img/real/drainage-1200.webp 1200w, /img/real/drainage-1800.webp 1800w" sizes="(max-width:760px) 100vw, 33vw" alt="צנרת ניקוז באתר עבודות תשתית" loading="lazy" decoding="async" width="4000" height="2715"><figcaption>צנרת ניקוז באתר עבודות תשתית</figcaption></figure></div>
-<div class="real-plans"><figure class="real-fig plan "><img src="/img/real/plan-roundabout-1200.webp" srcset="/img/real/plan-roundabout-640.webp 640w, /img/real/plan-roundabout-1200.webp 1200w, /img/real/plan-roundabout-1800.webp 1800w" sizes="(max-width:760px) 100vw, 33vw" alt="תוכנית מעגל תנועה בנאות אפק" loading="lazy" decoding="async" width="2800" height="856"><figcaption>תוכנית מעגל תנועה בנאות אפק</figcaption></figure><figure class="real-fig plan "><img src="/img/real/plan-road60-1200.webp" srcset="/img/real/plan-road60-640.webp 640w, /img/real/plan-road60-1200.webp 1200w, /img/real/plan-road60-1800.webp 1800w" sizes="(max-width:760px) 100vw, 33vw" alt="תוכנית צומת בכביש 60" loading="lazy" decoding="async" width="2800" height="1219"><figcaption>תוכנית צומת בכביש 60</figcaption></figure><figure class="real-fig plan "><img src="/img/real/plan-temp-1200.webp" srcset="/img/real/plan-temp-640.webp 640w, /img/real/plan-temp-1200.webp 1200w, /img/real/plan-temp-1800.webp 1800w" sizes="(max-width:760px) 100vw, 33vw" alt="תוכנית תנועה לחניון מסחרי" loading="lazy" decoding="async" width="2347" height="1800"><figcaption>תוכנית תנועה לחניון מסחרי</figcaption></figure></div>
+<div class="real-gallery"><figure class="real-fig big"><img src="/img/real/road-works-1200.webp" srcset="/img/real/road-works-640.webp 640w, /img/real/road-works-1200.webp 1200w, /img/real/road-works-1800.webp 1800w" sizes="(max-width:760px) 100vw, 33vw" alt="כביש בעבודות פיתוח עם סימון ומחסומים" loading="lazy" decoding="async" width="2730" height="1536" data-photo="/img/real/road-works-1200.webp" data-cad="/img/cad/road-works-line.webp"><figcaption>כביש בעבודות פיתוח עם סימון ומחסומים</figcaption></figure><figure class="real-fig "><img src="/img/real/road-barriers-1200.webp" srcset="/img/real/road-barriers-640.webp 640w, /img/real/road-barriers-1200.webp 1200w, /img/real/road-barriers-1800.webp 1800w" sizes="(max-width:760px) 100vw, 33vw" alt="הפרדה ותיחום עבודות לאורך הכביש" loading="lazy" decoding="async" width="4000" height="2715" data-photo="/img/real/road-barriers-1200.webp" data-cad="/img/cad/road-barriers-line.webp"><figcaption>הפרדה ותיחום עבודות לאורך הכביש</figcaption></figure><figure class="real-fig "><img src="/img/real/road-junction-1200.webp" srcset="/img/real/road-junction-640.webp 640w, /img/real/road-junction-1200.webp 1200w, /img/real/road-junction-1800.webp 1800w" sizes="(max-width:760px) 100vw, 33vw" alt="צומת ותיחום עבודות בשטח" loading="lazy" decoding="async" width="4000" height="2715" data-photo="/img/real/road-junction-1200.webp" data-cad="/img/cad/road-junction-line.webp"><figcaption>צומת ותיחום עבודות בשטח</figcaption></figure><figure class="real-fig "><img src="/img/real/drainage-1200.webp" srcset="/img/real/drainage-640.webp 640w, /img/real/drainage-1200.webp 1200w, /img/real/drainage-1800.webp 1800w" sizes="(max-width:760px) 100vw, 33vw" alt="צנרת ניקוז באתר עבודות תשתית" loading="lazy" decoding="async" width="4000" height="2715" data-photo="/img/real/drainage-1200.webp" data-cad="/img/cad/drainage-line.webp"><figcaption>צנרת ניקוז באתר עבודות תשתית</figcaption></figure></div>
+<div class="real-plans"><figure class="real-fig plan "><img src="/img/real/plan-roundabout-1200.webp" srcset="/img/real/plan-roundabout-640.webp 640w, /img/real/plan-roundabout-1200.webp 1200w, /img/real/plan-roundabout-1800.webp 1800w" sizes="(max-width:760px) 100vw, 33vw" alt="תוכנית מעגל תנועה בנאות אפק" loading="lazy" decoding="async" width="2800" height="856" data-photo="/img/real/plan-roundabout-1200.webp" data-cad="/img/cad/plan-roundabout-line.webp"><figcaption>תוכנית מעגל תנועה בנאות אפק</figcaption></figure><figure class="real-fig plan "><img src="/img/real/plan-road60-1200.webp" srcset="/img/real/plan-road60-640.webp 640w, /img/real/plan-road60-1200.webp 1200w, /img/real/plan-road60-1800.webp 1800w" sizes="(max-width:760px) 100vw, 33vw" alt="תוכנית צומת בכביש 60" loading="lazy" decoding="async" width="2800" height="1219" data-photo="/img/real/plan-road60-1200.webp" data-cad="/img/cad/plan-road60-line.webp"><figcaption>תוכנית צומת בכביש 60</figcaption></figure><figure class="real-fig plan "><img src="/img/real/plan-temp-1200.webp" srcset="/img/real/plan-temp-640.webp 640w, /img/real/plan-temp-1200.webp 1200w, /img/real/plan-temp-1800.webp 1800w" sizes="(max-width:760px) 100vw, 33vw" alt="תוכנית תנועה לחניון מסחרי" loading="lazy" decoding="async" width="2347" height="1800" data-photo="/img/real/plan-temp-1200.webp" data-cad="/img/cad/plan-temp-line.webp"><figcaption>תוכנית תנועה לחניון מסחרי</figcaption></figure></div>
 <p style="margin:24px 0 0"><a class="btn o" href="/works/">לכל העבודות לדוגמה</a></p>
 </div></section>
 <section class="s white" id="calc"><div class="c">
@@ -194,13 +219,16 @@
 
 <section class="s bp-grid" id="copy-bureau"><div class="c"><div class="copy-real">
 <div><div class="feat-kicker">מכון ההעתקות · טורעאן</div><h2>מדפיסים וסורקים אצלנו במשרד</h2><p>במשרד באבן סינא 105 בטורעאן פועל מכון ההעתקות של הרם. סורקים תוכניות עד A0, מדפיסים בפלוטר ומכינים סטים להגשה.</p><a class="btn g" href="/plan-printing/">להזמנת הדפסה או סריקה</a></div>
-<div class="copy-pair"><figure class="real-fig "><img src="/img/real/copy-office-1200.webp" srcset="/img/real/copy-office-640.webp 640w, /img/real/copy-office-1200.webp 1200w, /img/real/copy-office-1800.webp 1800w" sizes="(max-width:760px) 100vw, 33vw" alt="ציוד ההדפסה והסריקה במכון ההעתקות בטורעאן" loading="lazy" decoding="async" width="2638" height="1530"><figcaption>ציוד ההדפסה והסריקה במכון ההעתקות בטורעאן</figcaption></figure><figure class="real-fig "><img src="/img/real/scanner-1200.webp" srcset="/img/real/scanner-640.webp 640w, /img/real/scanner-1200.webp 1200w, /img/real/scanner-1800.webp 1800w" sizes="(max-width:760px) 100vw, 33vw" alt="סורק רחב פורמט במכון ההעתקות של הרם" loading="lazy" decoding="async" width="2048" height="946"><figcaption>סורק רחב פורמט במכון ההעתקות של הרם</figcaption></figure></div>
+<div class="copy-pair"><figure class="real-fig "><img src="/img/real/copy-office-1200.webp" srcset="/img/real/copy-office-640.webp 640w, /img/real/copy-office-1200.webp 1200w, /img/real/copy-office-1800.webp 1800w" sizes="(max-width:760px) 100vw, 33vw" alt="ציוד ההדפסה והסריקה במכון ההעתקות בטורעאן" loading="lazy" decoding="async" width="2638" height="1530" data-photo="/img/real/copy-office-1200.webp" data-cad="/img/cad/copy-office-line.webp"><figcaption>ציוד ההדפסה והסריקה במכון ההעתקות בטורעאן</figcaption></figure><figure class="real-fig "><img src="/img/real/scanner-1200.webp" srcset="/img/real/scanner-640.webp 640w, /img/real/scanner-1200.webp 1200w, /img/real/scanner-1800.webp 1800w" sizes="(max-width:760px) 100vw, 33vw" alt="סורק רחב פורמט במכון ההעתקות של הרם" loading="lazy" decoding="async" width="2048" height="946" data-photo="/img/real/scanner-1200.webp" data-cad="/img/cad/scanner-line.webp"><figcaption>סורק רחב פורמט במכון ההעתקות של הרם</figcaption></figure></div>
 </div></div></section><section class="s dark"><div class="c">
   <div class="sec-head rv">
     <div class="sec-num num">05 / תוכנה</div>
-    <div><h2>HRAM Pro Suite ל־AutoCAD</h2><p>תוספים בעברית לתכנון חניות ומעגלי תנועה. רישיון שנתי למחשב, כולל ניסיון חינם ל־14 יום.</p></div>
+    <div><h2>HRAM Pro Suite ל־AutoCAD</h2><p>תוספים בעברית לתכנון חניות ומעגלי תנועה. רישיון שנתי למחשב, רישיון שנתי למחשב.</p></div>
   </div>
-  <div class="sw-grid rv">
+  <video class="promo-video" controls preload="none" poster="/video/pro-suite-promo-poster.webp" width="1280" height="720">
+  <source src="/video/pro-suite-promo.mp4" type="video/mp4">
+</video>
+<div class="sw-grid rv">
     <article class="sw-card">
       <div class="k">תכנון חניות ותמרון</div>
       <h3><a href="/products/hram-parking-pro/">HRAM Parking Pro</a></h3>
@@ -238,7 +266,7 @@
       </div>
       <a class="btn o" href="/works/">לעבודות לדוגמה <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M19 12H5M11 6l-6 6 6 6"/></svg></a>
     </div>
-    <div class="geo-img"><img src="/img/real/highway-barrier-1200.webp" srcset="/img/real/highway-barrier-640.webp 640w, /img/real/highway-barrier-1200.webp 1200w, /img/real/highway-barrier-1800.webp 1800w" sizes="(max-width:760px) 100vw, 50vw" alt="מעקות ותנועת רכבים בכביש" loading="lazy" decoding="async" width="2048" height="1536"></div>
+    <div class="geo-img"><img src="/img/real/highway-barrier-1200.webp" srcset="/img/real/highway-barrier-640.webp 640w, /img/real/highway-barrier-1200.webp 1200w, /img/real/highway-barrier-1800.webp 1800w" sizes="(max-width:760px) 100vw, 50vw" alt="מעקות ותנועת רכבים בכביש" loading="lazy" decoding="async" width="2048" height="1536" data-photo="/img/real/highway-barrier-1200.webp" data-cad="/img/cad/highway-barrier-line.webp"></div>
   </div>
 </div></section>
 
@@ -275,10 +303,11 @@
 <div class="cp">
 <div><a href="/legal/terms/">תקנון ותנאי רכישה</a> · <a href="/legal/refund/">מדיניות ביטולים והחזרים</a> · <a href="/legal/privacy/">מדיניות פרטיות</a> · <a href="/legal/accessibility/">הצהרת נגישות</a></div>
 <div class="lock-note"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg><span>תשלום מאובטח ב־Grow by Morning. חשבונית מס מופקת ב־Morning על שם הרם הנדסה ותחבורה בע״מ.</span></div>
-<div>© 2027 הרם הנדסה ותחבורה בע״מ, מוחמד סבאח. כל הזכויות שמורות · ח.פ. 516561032</div>
+<div>© 2027 הרם הנדסה ותחבורה בע״מ · ח.פ. 516561032 · <a href="mailto:office@hram.co.il">office@hram.co.il</a></div>
 </div>
 </div></footer>
 <a class="wa-float" href="https://wa.me/972543489357?text=%D7%A9%D7%9C%D7%95%D7%9D%2C%20%D7%94%D7%92%D7%A2%D7%AA%D7%99%20%D7%9E%D7%94%D7%90%D7%AA%D7%A8%20hram.co.il" target="_blank" rel="noopener noreferrer" aria-label="שלחו לנו הודעה בוואטסאפ"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M20.52 3.48A11.82 11.82 0 0 0 12.06 0C5.49 0 .14 5.35.14 11.92c0 2.1.55 4.15 1.6 5.96L0 24l6.3-1.65a11.87 11.87 0 0 0 5.75 1.47h.01c6.57 0 11.92-5.35 11.92-11.92 0-3.18-1.24-6.17-3.46-8.42Zm-8.46 18.33h-.01a9.87 9.87 0 0 1-5.04-1.38l-.36-.21-3.74.98 1-3.65-.24-.37a9.85 9.85 0 0 1-1.51-5.26c0-5.45 4.44-9.89 9.9-9.89 2.64 0 5.13 1.03 7 2.9a9.83 9.83 0 0 1 2.9 7c0 5.45-4.44 9.88-9.9 9.88Zm5.42-7.41c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.16-.17.2-.35.22-.64.08-.3-.15-1.26-.46-2.4-1.48-.89-.79-1.49-1.77-1.66-2.07-.17-.3-.02-.46.13-.6.13-.13.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.02-.52-.08-.15-.67-1.62-.92-2.22-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.08-.8.37-.27.3-1.04 1.02-1.04 2.48 0 1.46 1.07 2.88 1.22 3.08.15.2 2.1 3.2 5.08 4.49.71.31 1.26.49 1.69.63.71.23 1.36.2 1.87.12.57-.09 1.76-.72 2.01-1.41.25-.7.25-1.29.17-1.41-.07-.12-.27-.2-.57-.35Z"/></svg><span>וואטסאפ</span></a>
 <script src="/assets/refresh/ui.js" defer></script>
-<script type="module" src="/assets/refresh/hero3d.js"></script>
+<script type="module" src="/assets/refresh/cine.js"></script>
+<script src="/assets/refresh/site.js" defer></script>
 </body></html>
