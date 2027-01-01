@@ -474,7 +474,7 @@
   }
 
   // ---- Export: Hebrew CSV, UTF-8 with BOM, opens in Excel right-to-left ----
-  function csvCell(v) { v = String(v); return /[",\n]/.test(v) ? '"' + v.replace(/"/g, '""') + '"' : v; }
+  function csvCell(v) { v = String(v); var Q = String.fromCharCode(34); var NL = String.fromCharCode(10); return (v.indexOf(Q) >= 0 || v.indexOf(",") >= 0 || v.indexOf(NL) >= 0) ? Q + v.split(Q).join(Q + Q) + Q : v; }
   btnExport.addEventListener('click', function () {
     var rs = rows();
     if (!rs.length) return;
