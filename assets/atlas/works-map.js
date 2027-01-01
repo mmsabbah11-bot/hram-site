@@ -5,6 +5,7 @@
   const abs = p => new URL(p, location.href).href.replaceAll('%7B', '{').replaceAll('%7D', '}');
   const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
   const statusEl = document.getElementById('works-map-status');
+  const TILE_BOUNDS = [33.7501, 31.3538, 36.5624, 33.7242];
 
   const pins = [
     { id: 'work-1', lon: 35.105, lat: 32.659, label: '01 · הסדרי תנועה זמניים — אזור יקנעם' },
@@ -24,7 +25,7 @@
     const pin = pins.find(p => p.id === id);
     if (pin && statusEl) statusEl.textContent = pin.label;
     if (pin && map) {
-      map.flyTo({ center: [pin.lon, pin.lat], zoom: 11.1, pitch: 44, duration: reduced ? 0 : 1200 });
+      map.flyTo({ center: [pin.lon, pin.lat], zoom: 10.6, pitch: 44, duration: reduced ? 0 : 1200 });
     }
     if (scrollToCard) {
       const card = document.getElementById(id);
@@ -39,20 +40,20 @@
       zoom: 9.6,
       pitch: 36,
       bearing: -8,
-      minZoom: 9.1,
+      minZoom: 8.8,
       maxZoom: 12.0,
-      maxBounds: [[34.72, 32.35], [35.72, 33.15]],
+      maxBounds: [[34.65, 32.30], [35.93, 33.30]],
       attributionControl: false,
       style: {
         version: 8,
         sources: {
-          dem: { type: 'raster-dem', tiles: [abs('/concept-b/tiles/dem/{z}/{x}/{y}.png')], tileSize: 256, encoding: 'terrarium', minzoom: 9, maxzoom: 11, bounds: [34.45, 32.10, 35.95, 33.42] },
-          sat: { type: 'raster', tiles: [abs('/concept-b/tiles/sat/{z}/{x}/{y}.jpg')], tileSize: 256, minzoom: 9, maxzoom: 11, bounds: [34.45, 32.10, 35.95, 33.42] }
+          dem: { type: 'raster-dem', tiles: [abs('/concept-b/tiles/dem/{z}/{x}/{y}.png')], bounds: TILE_BOUNDS, tileSize: 256, encoding: 'terrarium', minzoom: 9, maxzoom: 11 },
+          satellite: { type: 'raster', tiles: [abs('/concept-b/tiles/satellite/{z}/{x}/{y}.webp')], bounds: TILE_BOUNDS, tileSize: 256, minzoom: 9, maxzoom: 11 }
         },
-        terrain: { source: 'dem', exaggeration: 1.8 },
+        terrain: { source: 'dem', exaggeration: 1.6 },
         layers: [
           { id: 'bg', type: 'background', paint: { 'background-color': '#26332f' } },
-          { id: 'sat', type: 'raster', source: 'sat', paint: { 'raster-opacity': .92, 'raster-saturation': -.2 } }
+          { id: 'satellite', type: 'raster', source: 'satellite', paint: { 'raster-fade-duration': 0 } }
         ]
       }
     });

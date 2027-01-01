@@ -5,6 +5,7 @@
   const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
   const mobile = matchMedia('(max-width: 860px)').matches;
   const params = new URLSearchParams(location.search);
+  const TILE_BOUNDS = [33.7501, 31.3538, 36.5624, 33.7242];
 
   const stops = [
     {
@@ -24,8 +25,7 @@
       lon: 35.105, lat: 32.659,
       service: 'הסדרי תנועה זמניים · אזור יקנעם',
       short: 'הסדרים זמניים',
-      title: 'העבודה מתחילה.
-התנועה ממשיכה.',
+      title: 'העבודה מתחילה.<br>התנועה ממשיכה.',
       text: 'תכנון הסטות תנועה, סגירת נתיבים ושלבי ביצוע לפי ספר הסדרי תנועה זמניים, כולל תמרור 901/902 וליווי אישור רשות ומשטרה.',
       photo: '/img/real/road-barriers-1200-r2.webp',
       caption: 'תיחום עבודות בציר בין־עירוני',
@@ -38,8 +38,7 @@
       lon: 35.250, lat: 32.927,
       service: 'כבישים, צמתים וכיכרות · הגליל המערבי',
       short: 'כבישים וצמתים',
-      title: 'תוכנית שמתאימה
-לפני השטח.',
+      title: 'תוכנית שמתאימה<br>לפני השטח.',
       text: 'תכנון גיאומטרי של דרכים, צמתים ומעגלי תנועה בהתאם להנחיות משרד התחבורה, כולל חתכים, סימון ותמרור.',
       photo: '/img/real/road-works-1200-r2.webp',
       caption: 'כביש בעבודות פיתוח',
@@ -52,8 +51,7 @@
       lon: 35.289, lat: 32.609,
       service: 'נספחי תנועה וחניה · עמק יזרעאל',
       short: 'תנועה וחניה',
-      title: 'כל מקום חניה
-נבדק מראש.',
+      title: 'כל מקום חניה<br>נבדק מראש.',
       text: 'נספחי תנועה וחניה להיתר בנייה, מאזן חניה, בדיקת תמרון רכב תכן ורמפות בהתאמה לתוכנית האדריכלית ולתקנות.',
       photo: '/img/real/drainage-1200-r2.webp',
       caption: 'פיתוח ותשתית בשטח',
@@ -66,8 +64,7 @@
       lon: 35.000, lat: 32.805,
       service: 'הדפסת תוכניות וסריקה · מפרץ חיפה והצפון',
       short: 'הדפסות וסריקות',
-      title: 'מהקובץ
-אל שולחן העבודה.',
+      title: 'מהקובץ<br>אל שולחן העבודה.',
       text: 'הדפסת תוכניות בפלוטר רחב עד 914 מ״מ וסריקה רחבה עד A0. מעלים קובץ, מחשבים מחיר מיידי ובוחרים איסוף או משלוח.',
       photo: '/img/real/scanner-1200-r2.webp',
       caption: 'סורק רחב פורמט במשרד',
@@ -148,7 +145,7 @@
       $('#stop-label').textContent = 'תחנה 0' + (i + 1) + ' / 0' + stops.length;
       $('#sheet').textContent = 'HRAM · 00' + (i + 1);
       $('#service-name').textContent = s.service;
-      $('#stop-title').innerHTML = s.title.replace('\n', '<br>');
+      $('#stop-title').innerHTML = s.title;
       $('#stop-text').textContent = s.text;
       const img = $('#stop-photo');
       img.src = s.photo;
@@ -175,8 +172,8 @@
       const s = stops[index];
       const opts = {
         center: [s.lon, s.lat],
-        zoom: mobile ? 10.6 : 11.25,
-        pitch: mobile ? 44 : 55,
+        zoom: mobile ? 10.15 : 10.65,
+        pitch: mobile ? 48 : 59,
         bearing: s.bearing,
         padding: mobile ? { top: 0, bottom: 0, left: 0, right: 0 } : { top: 20, bottom: 130, left: 80, right: 240 }
       };
@@ -212,30 +209,40 @@
     status.classList.remove('hidden');
     status.textContent = 'טוען את נתוני השטח…';
 
+    const rasterSrc = tileUrl => ({
+      type: 'raster',
+      tiles: [abs(tileUrl)],
+      bounds: TILE_BOUNDS,
+      tileSize: 256,
+      minzoom: 9,
+      maxzoom: 11
+    });
+
     try {
       map = new maplibregl.Map({
         container: 'map',
         center: [stops[0].lon, stops[0].lat],
-        zoom: 11.25,
-        pitch: 55,
+        zoom: 10.65,
+        pitch: 59,
         bearing: stops[0].bearing,
-        minZoom: 9.2,
-        maxZoom: 12.2,
-        maxBounds: [[34.72, 32.35], [35.72, 33.15]],
+        maxPitch: 75,
+        minZoom: 8.8,
+        maxZoom: 12.5,
+        maxBounds: [[34.65, 32.30], [35.93, 33.30]],
         attributionControl: false,
         antialias: true,
         style: {
           version: 8,
           sources: {
-            dem: { type: 'raster-dem', tiles: [abs('/concept-b/tiles/dem/{z}/{x}/{y}.png')], tileSize: 256, encoding: 'terrarium', minzoom: 9, maxzoom: 11, bounds: [34.45, 32.10, 35.95, 33.42] },
-            sat: { type: 'raster', tiles: [abs('/concept-b/tiles/sat/{z}/{x}/{y}.jpg')], tileSize: 256, minzoom: 9, maxzoom: 11, bounds: [34.45, 32.10, 35.95, 33.42] },
-            hill: { type: 'raster-dem', tiles: [abs('/concept-b/tiles/dem/{z}/{x}/{y}.png')], tileSize: 256, encoding: 'terrarium', minzoom: 9, maxzoom: 11, bounds: [34.45, 32.10, 35.95, 33.42] }
+            dem: { type: 'raster-dem', tiles: [abs('/concept-b/tiles/dem/{z}/{x}/{y}.png')], bounds: TILE_BOUNDS, tileSize: 256, encoding: 'terrarium', minzoom: 9, maxzoom: 11 },
+            relief: rasterSrc('/concept-b/tiles/relief/{z}/{x}/{y}.webp'),
+            satellite: rasterSrc('/concept-b/tiles/satellite/{z}/{x}/{y}.webp')
           },
-          terrain: { source: 'dem', exaggeration: 2.3 },
+          terrain: { source: 'dem', exaggeration: 1.8 },
           layers: [
             { id: 'background', type: 'background', paint: { 'background-color': '#26332f' } },
-            { id: 'hillshade', type: 'hillshade', source: 'hill', paint: { 'hillshade-shadow-color': '#35485d', 'hillshade-highlight-color': '#fbf9ef', 'hillshade-accent-color': '#7f8c7a', 'hillshade-exaggeration': .82, 'hillshade-illumination-direction': 315 } },
-            { id: 'satellite', type: 'raster', source: 'sat', paint: { 'raster-opacity': .92, 'raster-saturation': -.18, 'raster-contrast': .06, 'raster-brightness-min': .04 } }
+            { id: 'relief', type: 'raster', source: 'relief', paint: { 'raster-fade-duration': 0 } },
+            { id: 'satellite', type: 'raster', source: 'satellite', layout: { visibility: 'visible' }, paint: { 'raster-fade-duration': 0 } }
           ]
         }
       });
