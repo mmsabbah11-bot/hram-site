@@ -333,3 +333,6 @@ footer.rf .cp{border-top:1px solid rgba(255,255,255,.12);margin-top:28px;padding
  .copy-pair .real-fig{height:230px}
  .copy-real h2{font-size:28px}
 }
+
+@media(min-width:901px){.real-gallery .real-fig:last-child{grid-column:span 2}}
+@media(max-width:600px){.real-plans .real-fig.plan{height:200px}}
