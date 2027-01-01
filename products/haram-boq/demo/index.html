@@ -1,0 +1,137 @@
+<!doctype html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data: blob:; media-src 'self' blob:; connect-src 'self' data: blob:; worker-src 'self' blob:; child-src blob:; object-src 'none'; base-uri 'self'; form-action 'self' mailto: https://wa.me">
+<title>הדגמה חיה — HARAM BOQ | הרם הנדסה ותחבורה</title>
+<meta name="description" content="הדגמה חיה בדפדפן של תהליך חישוב הכמויות בתוסף HARAM BOQ.">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/assets/brand/hram-symbol-180.png">
+<link rel="stylesheet" href="/concept-assets/fonts.css">
+<link rel="stylesheet" href="/assets/atlas/atlas.css">
+<link rel="stylesheet" href="/products/haram-boq/boq.css">
+
+<script src="/assets/atlas/atlas.js" defer></script>
+<script src="/products/haram-boq/demo.js" defer></script>
+</head>
+<body>
+<header class="top">
+  <a class="logo" href="/" aria-label="הרם הנדסה ותחבורה — דף הבית">
+    <img src="/assets/brand/hram-logo.png" alt="הרם הנדסה ותחבורה בע״מ" width="1000" height="287">
+  </a>
+  <nav class="top-nav" aria-label="ניווט ראשי"><a href="/works/">עבודות</a><a href="/services/">שירותים</a><a href="/products/" aria-current="page">חנות</a><a href="/plan-printing/">מכון העתקות</a><a href="/about/">אודות</a><a class="nav-cta" href="/contact/">צור קשר</a></nav>
+  <button type="button" class="menu-btn" id="menu-btn" aria-expanded="false" aria-controls="mobile-drawer">תפריט</button>
+</header>
+<nav class="mobile-drawer" id="mobile-drawer" aria-label="ניווט בנייד" hidden>
+  <a href="/works/"><span>עבודות</span><span aria-hidden="true">←</span></a><a href="/services/"><span>שירותים</span><span aria-hidden="true">←</span></a><a href="/products/" aria-current="page"><span>חנות</span><span aria-hidden="true">←</span></a><a href="/plan-printing/"><span>מכון העתקות</span><span aria-hidden="true">←</span></a><a href="/about/"><span>אודות</span><span aria-hidden="true">←</span></a><a href="/contact/"><span>צור קשר</span><span aria-hidden="true">←</span></a>
+</nav>
+<main class="page-main">
+<section class="page-hero" style="padding:36px 0 28px">
+  <div class="wrap">
+    <nav class="boq-crumb" aria-label="פירורי לחם"><a href="/products/">חנות</a> <span aria-hidden="true">/</span> <a href="/products/haram-boq/">HARAM BOQ</a> <span aria-hidden="true">/</span> <span>הדגמה</span></nav>
+    <div class="eyebrow"><span class="dot"></span> HARAM BOQ · הדגמה חיה</div>
+    <h1 style="font-size:clamp(32px,3.8vw,50px)">הדגמה חיה של חישוב כמויות.</h1>
+    <p class="lead">קטע כביש לדוגמה עם אבני שפה, מדרכות, עמודי תאורה ותמרורים. בחרו סעיף ומדדו.</p>
+  </div>
+</section>
+<section class="sec">
+  <div class="wrap">
+
+<div class="demo-note" role="note"><span aria-hidden="true">ℹ</span><div><b>הדגמה בדפדפן.</b> ההדגמה מדמה את תהליך העבודה של התוסף בתוך AutoCAD: בחירת סעיף, מדידה, תגית על האלמנט, טבלת כמויות וייצוא. היא אינה התוסף עצמו, ואינה דורשת התקנה.</div></div>
+<div class="demo" id="boq-demo">
+  <div class="demo-bar">
+    <button type="button" class="demo-btn" data-act="draw" aria-pressed="false">שרטוט פוליליין למדידה</button>
+    <button type="button" class="demo-btn" data-act="finish" disabled>סיום מדידה</button>
+    <span class="demo-title">חלון שרטוט לדוגמה · <b>HARAM BOQ</b> · קטע כביש עם מדרכות</span>
+  </div>
+  <div class="demo-items" role="group" aria-label="בחירת סעיף כתב כמויות"><span class="lbl">בחרו סעיף:</span></div>
+  <div class="demo-body">
+    <div class="demo-stage">
+      <svg xmlns="http://www.w3.org/2000/svg" role="img" aria-label="תוכנית לדוגמה של קטע כביש עם אבני שפה, מדרכות, עמודי תאורה ותמרורים"></svg>
+      <div class="demo-coords" aria-hidden="true">200000.000, 700000.000   |   רשת ישראל</div>
+    </div>
+    <aside class="demo-side">
+      <h3>איך מודדים בהדגמה</h3>
+      <ol>
+        <li>בוחרים סעיף מרשימת הסעיפים.</li>
+        <li>לוחצים על אלמנט מוכן בתוכנית, או מפעילים שרטוט ומסמנים נקודות.</li>
+        <li>בשרטוט לוחצים "סיום מדידה" כדי לסגור את המדידה.</li>
+        <li>התגית נכתבת על האלמנט שנמדד, והטבלה מתעדכנת.</li>
+        <li>בסיום מייצאים את הטבלה לקובץ שנפתח ב־Excel.</li>
+      </ol>
+      <div class="demo-status" role="status" aria-live="polite"></div>
+    </aside>
+  </div>
+  <div class="demo-table-wrap">
+    <table class="demo-table">
+      <caption>טבלת כמויות</caption>
+      <thead><tr><th scope="col">מספר סעיף</th><th scope="col">תיאור הסעיף</th><th scope="col">יחידה</th><th scope="col">כמות</th><th scope="col">נוסחת חישוב</th></tr></thead>
+      <tbody></tbody>
+    </table>
+  </div>
+  <div class="demo-actions">
+    <button type="button" class="demo-btn" data-act="undo" disabled>בטל פעולה אחרונה</button>
+    <button type="button" class="demo-btn" data-act="reset" disabled>איפוס</button>
+    <button type="button" class="demo-btn primary spacer" data-act="export" disabled>ייצוא לאקסל</button>
+  </div>
+</div>
+<p class="demo-foot">התוכנית בהדגמה היא קטע כביש לדוגמה ברשת ישראל, סביב 200000 / 700000. מספרי הסעיפים בהדגמה הם להמחשה בלבד.</p>
+
+    <div class="hero-actions"><a class="btn btn-outline" href="/products/haram-boq/">חזרה לדף HARAM BOQ</a><a class="btn" href="/products/haram-boq/#contact-boq">לפרטים ורכישה</a></div>
+  </div>
+</section>
+</main>
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="footer-grid">
+      <div>
+        <div class="footer-logo"><img src="/assets/brand/hram-logo.png" alt="הרם הנדסה ותחבורה בע״מ" width="1000" height="287"></div>
+        <p>משרד מהנדס תנועה, תחבורה ומבנים בטורעאן. נספחי תנועה וחניה, הסדרי תנועה זמניים, תכנון כבישים ומעגלי תנועה, קונסטרוקציה, נגישות ומכון העתקות.</p>
+        <p style="margin-top:10px">אבן סינא 105, טורעאן · א׳–ה׳ 09:00–17:00</p>
+      </div>
+      <div class="footer-col">
+        <h4>המשרד ושירותים</h4>
+        <ul>
+          <li><a href="/works/">עבודות לדוגמה</a></li>
+          <li><a href="/services/">שירותי הנדסה ותחבורה</a></li>
+          <li><a href="/services/temp-traffic-48h/">הסדרי תנועה זמניים</a></li>
+          <li><a href="/services/traffic-parking-appendix/">נספחי תנועה וחניה</a></li>
+          <li><a href="/about/">אודות המשרד</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>חנות ומכון העתקות</h4>
+        <ul>
+          <li><a href="/products/">החנות — 3 מסלולים</a></li>
+          <li><a href="/products/planning-services/">שירותי תכנון</a></li>
+          <li><a href="/products/copy-bureau/">מכון העתקות</a></li>
+          <li><a href="/plan-printing/">מחשבון הדפסת תוכניות</a></li>
+          <li><a href="/products/pro-suite/">HRAM Pro Suite</a></li>
+          <li><a href="/products/haram-boq/">HARAM BOQ — חישוב כמויות</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>יצירת קשר ומידע</h4>
+        <ul>
+          <li><a href="/contact/">צור קשר</a></li>
+          <li><a href="tel:+972543489357" dir="ltr">054-348-9357</a></li>
+          <li><a href="mailto:office@hram.co.il">office@hram.co.il</a></li>
+          <li><a href="/legal/terms/">תקנון ותנאי רכישה</a></li>
+          <li><a href="/legal/privacy/">מדיניות פרטיות</a> · <a href="/legal/accessibility/">נגישות</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2027 הרם הנדסה ותחבורה בע״מ · ח.פ. 516561032</span>
+      
+    </div>
+  </div>
+</footer>
+<div class="mobile-bar" aria-label="פעולות מהירות">
+  <a href="https://wa.me/972543489357?text=%D7%A9%D7%9C%D7%95%D7%9D%2C%20%D7%94%D7%92%D7%A2%D7%AA%D7%99%20%D7%9E%D7%94%D7%90%D7%AA%D7%A8%20hram.co.il" target="_blank" rel="noopener noreferrer">וואטסאפ</a>
+  <a href="tel:+972543489357">התקשר למשרד</a>
+</div>
+</body>
+</html>
