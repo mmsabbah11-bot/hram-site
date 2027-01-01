@@ -1,7 +1,7 @@
 :root{--n:#0b1724;--n2:#12233a;--mut:#b4c0cc;--a:#f0a81c;--a2:#ffbf3f;--glass:rgba(11,23,36,.6);--gb:rgba(255,255,255,.12);--w:1240px}
 *{box-sizing:border-box;margin:0;padding:0}html{background:var(--n)}body{font-family:Heebo,Arial,sans-serif;color:#fff;line-height:1.7;-webkit-font-smoothing:antialiased;overflow-x:hidden}
 a{color:inherit;text-decoration:none}
-.bg{position:fixed;inset:0;z-index:0;background:url(/img/real/road-works-1200.webp) center/cover}.bg:after{content:"";position:absolute;inset:0;background:radial-gradient(ellipse at 30% 40%,rgba(5,12,20,.55),rgba(5,12,20,.92)),linear-gradient(270deg,rgba(8,16,26,.85),rgba(8,16,26,.4))}
+.bg{position:fixed;inset:0;z-index:0;background:url(/img/real/road-works-1200-r2.webp) center/cover}.bg:after{content:"";position:absolute;inset:0;background:radial-gradient(ellipse at 30% 40%,rgba(5,12,20,.55),rgba(5,12,20,.92)),linear-gradient(270deg,rgba(8,16,26,.85),rgba(8,16,26,.4))}
 header,main,footer{position:relative;z-index:2}.c{max-width:var(--w);margin:auto;padding:0 32px}
 header{position:sticky;top:0;background:rgba(11,23,36,.75);backdrop-filter:blur(14px);border-bottom:1px solid var(--gb);z-index:50}
 .nav{display:flex;align-items:center;justify-content:space-between;height:74px;gap:20px}
