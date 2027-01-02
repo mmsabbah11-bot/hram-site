@@ -1,260 +1,541 @@
-<!doctype html><html lang="he" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>מהנדס תנועה בצפון – נספח תנועה, חניה והסדרי תנועה זמניים | הרם הנדסה, טורעאן</title>
-<meta name="description" content="הרם הנדסה ותחבורה בטורעאן – מהנדס תנועה ותחבורה לנספחי תנועה וחניה, הסדרי תנועה זמניים, תכנון כבישים, פיקוח וניהול פרויקטים בצפון. כלים דיגיטליים למתכנני תנועה.">
-<link rel="icon" href="favicon.svg" type="image/svg+xml"><meta name="theme-color" content="#0b1724">
-<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Heebo:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
-<script type="importmap">{"imports":{"three":"./vendor/three.module.js"}}</script>
-<style>
-:root{--n:#0b1724;--n2:#12233a;--mut:#b4c0cc;--a:#f0a81c;--a2:#ffbf3f;--glass:rgba(11,23,36,.55);--gb:rgba(255,255,255,.12);--w:1240px}
-*{box-sizing:border-box;margin:0;padding:0}html{scroll-behavior:smooth;background:var(--n)}
-body{font-family:Heebo,Arial,sans-serif;color:#fff;line-height:1.7;-webkit-font-smoothing:antialiased;overflow-x:hidden}
-a{color:inherit;text-decoration:none}
-#gl{position:fixed;inset:0;width:100vw;height:100vh;display:block;z-index:0}
-#fb{position:fixed;inset:0;z-index:0;background:url(img/hero.webp) center/cover;opacity:0;transition:opacity .6s}
-.nogl #fb{opacity:1}.nogl #gl{display:none}
-.vign{position:fixed;inset:0;z-index:1;pointer-events:none;background:radial-gradient(ellipse at 30% 50%,transparent 40%,rgba(5,12,20,.55)),linear-gradient(270deg,rgba(8,16,26,.75),rgba(8,16,26,.05) 55%)}
-main,header,footer{position:relative;z-index:2}
-.c{max-width:var(--w);width:100%;margin:auto;padding:0 32px}
-.tag{display:inline-flex;align-items:center;gap:12px;color:var(--a);font-weight:600;font-size:14px;margin-bottom:16px}.tag:before{content:"";width:36px;height:2px;background:var(--a)}
-h2{font-size:clamp(30px,3.6vw,50px);font-weight:800;line-height:1.12;letter-spacing:-.5px}h2 em{font-style:normal;color:var(--a)}
-.lead{font-size:18px;color:var(--mut);margin-top:16px}
-.glass{background:var(--glass);backdrop-filter:blur(18px) saturate(1.3);-webkit-backdrop-filter:blur(18px) saturate(1.3);border:1px solid var(--gb);box-shadow:0 30px 80px rgba(0,0,0,.35)}
-.btn{display:inline-flex;align-items:center;gap:10px;padding:16px 32px;font-weight:600;font-size:16.5px;transition:.25s;background:var(--a);color:var(--n);border:2px solid var(--a);cursor:pointer;font-family:inherit}
-.btn:hover{background:var(--a2);border-color:var(--a2);transform:translateY(-2px);box-shadow:0 12px 30px rgba(240,168,28,.4)}
-.btn svg{width:18px;height:18px;transform:scaleX(-1)}.btn.g{background:rgba(255,255,255,.04);color:#fff;border-color:rgba(255,255,255,.35)}.btn.g:hover{border-color:#fff;box-shadow:none}
-header{position:fixed;inset:0 0 auto;z-index:60;transition:.35s}header.s{background:rgba(11,23,36,.7);backdrop-filter:blur(14px);border-bottom:1px solid var(--gb)}
-.nav{display:flex;align-items:center;justify-content:space-between;height:88px;transition:.35s}header.s .nav{height:70px}
-.logo{display:flex;align-items:center;gap:13px;font-weight:800;font-size:20px;line-height:1.15}
-.logo .m{width:42px;height:42px;background:var(--a);color:var(--n);display:grid;place-items:center;font:800 16px Heebo;clip-path:polygon(0 0,100% 0,100% 75%,75% 100%,0 100%)}
-.logo small{display:block;font-weight:400;font-size:10.5px;opacity:.65;letter-spacing:2px}
-nav ul{display:flex;gap:32px;list-style:none;font-size:15px;font-weight:500}nav a{opacity:.85}nav a:hover{opacity:1;color:var(--a)}
-.hcta{padding:10px 20px;font-size:15px}.burger{display:none;background:none;border:0;cursor:pointer}
-section{min-height:100vh;display:flex;align-items:center;padding:120px 0}
-.panel{max-width:560px;padding:44px}
-/* hero */
-.hero{min-height:100vh}
-.hero h1{font-size:clamp(42px,6.2vw,92px);font-weight:900;line-height:1.02;letter-spacing:-2px;max-width:860px;margin-bottom:24px;text-shadow:0 4px 40px rgba(0,0,0,.4)}
-.hero h1 span{color:var(--a)}
-.hero .sub{font-size:clamp(18px,1.7vw,22px);font-weight:300;max-width:560px;color:#dde4ec;margin-bottom:38px;border-right:3px solid var(--a);padding-right:18px}
-.ctas{display:flex;gap:14px;flex-wrap:wrap}
-.trust{position:absolute;bottom:0;inset-inline:0;border-top:1px solid var(--gb);background:rgba(11,23,36,.45);backdrop-filter:blur(10px)}
-.trust .c{display:flex;align-items:center;gap:40px;height:78px}.trust b{color:var(--a);font-weight:600;font-size:14px;white-space:nowrap}
-.trust ul{display:flex;gap:36px;list-style:none;font-size:16px;flex-wrap:wrap}.trust li{display:flex;align-items:center;gap:10px}.trust li:before{content:"";width:7px;height:7px;background:var(--a);transform:rotate(45deg)}
-.scrollhint{position:absolute;bottom:100px;left:50%;transform:translateX(-50%);font-size:12px;color:var(--mut);display:flex;flex-direction:column;align-items:center;gap:8px}
-.scrollhint i{width:22px;height:36px;border:1.5px solid rgba(255,255,255,.5);border-radius:12px;position:relative}.scrollhint i:after{content:"";position:absolute;top:7px;left:50%;width:3px;height:7px;background:var(--a);transform:translateX(-50%);animation:sh 1.8s infinite}
-@keyframes sh{to{transform:translate(-50%,12px);opacity:0}}
-.hud{position:fixed;left:28px;top:50%;transform:translateY(-50%);z-index:3;display:flex;flex-direction:column;gap:14px;font-size:12px;color:var(--mut);direction:ltr}
-.hud a{display:flex;align-items:center;gap:10px;opacity:.6;transition:.3s}.hud a i{width:18px;height:2px;background:currentColor;transition:.3s}.hud a.on{opacity:1;color:var(--a)}.hud a.on i{width:40px}
-.coord{position:fixed;left:28px;bottom:24px;z-index:3;font:500 11px/1.6 ui-monospace,monospace;color:rgba(255,255,255,.5);direction:ltr;letter-spacing:1px}
-/* pains */
-.pains{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:30px}
-.pc{padding:24px;border:1px solid var(--gb);background:rgba(255,255,255,.03);transition:.3s}.pc:hover{border-color:var(--a);background:rgba(240,168,28,.06)}
-.pc h3{font-size:18px;margin-bottom:10px}.pc p{font-size:14.5px;color:var(--mut);display:flex;gap:8px}.pc p:before{content:"✓";color:var(--a);font-weight:800}
-/* services tilt */
-.wide{max-width:var(--w);width:100%}
-.svc{display:grid;grid-template-columns:repeat(4,1fr);gap:22px;margin-top:44px;perspective:1000px}
-.card{padding:34px 28px;transform-style:preserve-3d;transition:transform .15s ease-out,border-color .3s;position:relative;min-height:270px}
-.card:hover{border-color:rgba(240,168,28,.6)}
-.card .glare{position:absolute;inset:0;pointer-events:none;background:radial-gradient(circle at var(--gx,50%) var(--gy,50%),rgba(255,255,255,.18),transparent 55%);opacity:0;transition:opacity .3s}.card:hover .glare{opacity:1}
-.card svg{width:52px;height:52px;stroke:var(--a);fill:none;stroke-width:1.4;transform:translateZ(40px);margin-bottom:24px}
-.card h3{font-size:21px;transform:translateZ(30px);margin-bottom:10px;line-height:1.3}.card p{color:var(--mut);font-size:15px;transform:translateZ(20px)}
-.card .n{position:absolute;top:22px;left:24px;font-weight:900;font-size:38px;color:transparent;-webkit-text-stroke:1px rgba(240,168,28,.5);transform:translateZ(25px)}
-/* area chapters */
-.chapter .panel{max-width:520px}.chapter .k{font-size:110px;font-weight:900;line-height:.9;color:transparent;-webkit-text-stroke:1.5px var(--a);opacity:.9}
-.chapter ul{list-style:none;margin-top:22px;border-top:1px solid var(--gb)}.chapter li{padding:13px 0;border-bottom:1px solid var(--gb);display:flex;gap:14px;font-size:17px}.chapter li b{color:var(--a);font-weight:600;font-size:14px;padding-top:3px}
-/* why */
-.wg{display:grid;grid-template-columns:1fr 1fr;gap:1px;background:var(--gb);margin-top:30px;border:1px solid var(--gb)}
-.wi{background:rgba(11,23,36,.6);padding:28px 26px;display:grid;grid-template-columns:auto 1fr;gap:18px}
-.wi .k{font-size:38px;font-weight:900;line-height:1;color:transparent;-webkit-text-stroke:1.3px var(--a)}.wi h3{font-size:19px;margin-bottom:6px}.wi p{color:var(--mut);font-size:14.5px}
-/* process */
-.proc .panel{max-width:var(--w);width:100%}
-.tl{position:relative;display:grid;grid-template-columns:repeat(4,1fr);gap:30px;margin-top:56px}
-.tl:before{content:"";position:absolute;top:31px;right:0;left:0;height:2px;background:linear-gradient(270deg,var(--a),rgba(127,196,255,.4))}
-.st .dot{width:64px;height:64px;border-radius:50%;background:var(--n);border:2px solid var(--a);display:grid;place-items:center;font-weight:800;color:var(--a);font-size:19px;position:relative;margin-bottom:24px;transition:.35s}
-.st:hover .dot{background:var(--a);color:var(--n);box-shadow:0 0 0 10px rgba(240,168,28,.15)}.st h3{font-size:21px;margin-bottom:8px}.st p{color:var(--mut);font-size:15px}
-.bpnote{font:500 12px ui-monospace,monospace;color:#7fc4ff;letter-spacing:1px;margin-top:30px;direction:ltr;text-align:right}
-.vid .panel{max-width:var(--w);width:100%;padding:30px}
-.vbox{position:relative;aspect-ratio:16/9;overflow:hidden;cursor:pointer;background:#000}
-.vbox img{width:100%;height:100%;object-fit:cover;transition:transform 1s,opacity .4s}.vbox:hover img{transform:scale(1.04)}
-.vbox video{position:absolute;inset:0;width:100%;height:100%;display:none;background:#000}.vbox.play video{display:block}.vbox.play .pb,.vbox.play img{display:none}
-.pb{position:absolute;inset:0;display:grid;place-items:center;background:linear-gradient(0deg,rgba(11,23,36,.6),transparent 60%)}
-.pb span{width:96px;height:96px;border-radius:50%;background:var(--a);display:grid;place-items:center;box-shadow:0 0 0 0 rgba(240,168,28,.6);animation:pulse 2.2s infinite;transition:.3s}
-.vbox:hover .pb span{transform:scale(1.08)}.pb svg{width:34px;height:34px;fill:var(--n);margin-left:6px}
-@keyframes pulse{70%{box-shadow:0 0 0 26px rgba(240,168,28,0)}100%{box-shadow:0 0 0 0 rgba(240,168,28,0)}}
-.vhead{display:flex;justify-content:space-between;align-items:end;gap:30px;margin-bottom:24px;flex-wrap:wrap}
-/* cta */
-.cta .panel{max-width:var(--w);width:100%;display:grid;grid-template-columns:1.3fr 1fr;gap:40px;align-items:center;background:linear-gradient(135deg,rgba(240,168,28,.92),rgba(255,191,63,.85));color:var(--n);border:0}
-.cta h2{font-size:clamp(34px,4.4vw,62px)}.cta p{font-size:19px;margin-top:10px;opacity:.85}
-.cta .lines a{display:flex;align-items:center;gap:16px;font-size:clamp(22px,2.4vw,32px);font-weight:800;padding:14px 0;border-bottom:2px solid rgba(11,23,36,.15)}
-.cta svg{width:30px;height:30px;stroke:var(--n);fill:none;stroke-width:1.8}.cta small{display:block;font-size:13px;font-weight:500;opacity:.7}
-/* contact */
-.contact .wrap{display:grid;grid-template-columns:.9fr 1.1fr;gap:40px;width:100%;max-width:var(--w);align-items:start}
-.ci div{display:flex;gap:16px;padding:18px 0;border-bottom:1px solid var(--gb);align-items:center}.ci svg{width:22px;height:22px;stroke:var(--a);fill:none;stroke-width:1.7}.ci small{display:block;color:var(--mut);font-size:13px}
-form{padding:40px;display:grid;grid-template-columns:1fr 1fr;gap:16px}form h3{grid-column:1/-1;font-size:24px}.f{grid-column:1/-1}
-label{font-size:14px;font-weight:500;color:#d4dce5;display:flex;flex-direction:column;gap:7px}
-input,select,textarea{font:inherit;font-size:16px;padding:13px 15px;border:1px solid rgba(255,255,255,.18);background:rgba(255,255,255,.06);color:#fff;border-radius:0;width:100%}
-select option{color:#000}input:focus,select:focus,textarea:focus{outline:0;border-color:var(--a);box-shadow:0 0 0 3px rgba(240,168,28,.2)}textarea{min-height:110px}
-form .btn{justify-content:center}.note{font-size:12.5px;color:var(--mut)}
-footer{background:rgba(5,11,18,.92);backdrop-filter:blur(10px);color:#8796a6;padding:60px 0 28px;font-size:14.5px;border-top:1px solid var(--gb)}
-.ft{display:grid;grid-template-columns:1.4fr 1fr 1fr;gap:40px;padding-bottom:36px;border-bottom:1px solid rgba(255,255,255,.08)}footer .logo{color:#fff;margin-bottom:16px}footer h4{color:#fff;margin-bottom:12px}footer li{list-style:none;line-height:2.1}
-.cp{padding-top:22px;display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px;font-size:13.5px}
-.fab{display:none}
-.r{opacity:0;transform:translateY(40px);transition:opacity 1s cubic-bezier(.2,.7,.2,1),transform 1s cubic-bezier(.2,.7,.2,1)}.r.v{opacity:1;transform:none}
-.loader{position:fixed;inset:0;z-index:100;background:var(--n);display:grid;place-items:center;transition:opacity .8s .2s,visibility .8s .2s}
-.gl-ready .loader,.nogl .loader{opacity:0;visibility:hidden}.loader span{font:500 12px ui-monospace,monospace;color:#7fc4ff;letter-spacing:3px}
-@media(max-width:1080px){.svc{grid-template-columns:1fr 1fr}.cta .panel,.contact .wrap{grid-template-columns:1fr}.hud{display:none}nav ul{gap:20px}.hcta{display:none}}
-@media(max-width:760px){.c{padding:0 18px}section{padding:90px 0;min-height:auto}.hero{min-height:100svh;align-items:flex-end;padding-bottom:170px}
-nav{display:none;position:absolute;top:100%;inset-inline:0;background:rgba(11,23,36,.96);padding:20px}nav.open{display:block}nav ul{flex-direction:column;gap:16px;font-size:18px}.burger{display:block}.nav{height:70px}
-.vign{background:linear-gradient(0deg,rgba(8,16,26,.85),rgba(8,16,26,.2) 60%)}
-.panel{padding:28px 22px}.pains,.svc,.wg,.tl{grid-template-columns:1fr}.tl:before{display:none}.card{min-height:auto}.chapter .k{font-size:72px}form{grid-template-columns:1fr;padding:28px 20px}.ft{grid-template-columns:1fr}
-.trust .c{height:auto;padding-top:14px;padding-bottom:14px;flex-direction:column;align-items:flex-start;gap:6px}.trust ul{gap:6px 18px;font-size:14px}.scrollhint,.coord{display:none}
-.fab{display:flex;position:fixed;bottom:18px;left:18px;z-index:70;background:var(--a);color:var(--n);font-weight:700;padding:14px 20px;gap:8px;align-items:center;box-shadow:0 10px 30px rgba(0,0,0,.4);border-radius:40px;font-size:15px}.fab svg{width:18px;height:18px;stroke:var(--n);fill:none;stroke-width:2}}
-@media(prefers-reduced-motion:reduce){.r{opacity:1;transform:none}}
-/* HRAM home: products showcase (proposed) */
-.prods .panel{max-width:var(--w);width:100%}.suite-promo{margin:28px 0 0;max-width:100%}.suite-promo figcaption{font-size:14px;color:var(--mut);margin-top:10px}.suite-promo figcaption a{color:var(--a);font-weight:600}
-.pgrid{display:grid;grid-template-columns:repeat(4,1fr);gap:20px;margin-top:34px}
-.pcd{display:flex;flex-direction:column;border:1px solid var(--gb);background:rgba(255,255,255,.03);transition:.3s;overflow:hidden}
-.pcd:hover{border-color:var(--a);background:rgba(240,168,28,.06)}
-.pcd img{width:100%;aspect-ratio:16/10;object-fit:cover;display:block}
-.pcd .pb2{padding:18px 20px 22px;display:flex;flex-direction:column;gap:8px;flex:1}
-.pcd h3{font-size:18px;line-height:1.3}.pcd p{font-size:14px;color:var(--mut);flex:1}
-.pcd .pr{color:var(--a);font-weight:700;font-size:20px}.pcd .pr small{display:block;font-weight:400;font-size:12px;color:var(--mut)}
-.pcd .more{font-weight:600;font-size:14px;color:var(--a)}
-.pall{margin-top:30px;display:flex;gap:14px;flex-wrap:wrap;align-items:center}
-@media(max-width:1080px){.pgrid{grid-template-columns:1fr 1fr}}
-@media(max-width:760px){.pgrid{grid-template-columns:1fr}}
-</style><link rel="canonical" href="https://hram.co.il/"><meta property="og:locale" content="he_IL"><meta property="og:site_name" content="הרם הנדסה ותחבורה"><meta property="og:type" content="website"><meta property="og:title" content="מהנדס תנועה בצפון – נספח תנועה, חניה והסדרי תנועה זמניים | הרם הנדסה, טורעאן"><meta property="og:description" content="הרם הנדסה ותחבורה בטורעאן – מהנדס תנועה ותחבורה לנספחי תנועה וחניה, הסדרי תנועה זמניים, תכנון כבישים, פיקוח וניהול פרויקטים בצפון. כלים דיגיטליים למתכנני תנועה."><meta property="og:url" content="https://hram.co.il/"><meta property="og:image" content="https://hram.co.il/img/hero.webp"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="מהנדס תנועה בצפון – נספח תנועה, חניה והסדרי תנועה זמניים | הרם הנדסה, טורעאן"><meta name="twitter:description" content="הרם הנדסה ותחבורה בטורעאן – מהנדס תנועה ותחבורה לנספחי תנועה וחניה, הסדרי תנועה זמניים, תכנון כבישים, פיקוח וניהול פרויקטים בצפון. כלים דיגיטליים למתכנני תנועה."><meta name="twitter:image" content="https://hram.co.il/img/hero.webp">
-<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"ProfessionalService","@id":"https://hram.co.il/#org","name":"הרם הנדסה ותחבורה בע״מ","legalName":"הרם הנדסה ותחבורה בע״מ","alternateName":"HRAM Engineering & Transportation","url":"https://hram.co.il/","logo":"https://hram.co.il/favicon.svg","image":"https://hram.co.il/img/hero.webp","description":"משרד הנדסה ותחבורה בטורעאן: תכנון תנועה וכבישים, נספחי תנועה וחניה, הסדרי תנועה זמניים, פיקוח הנדסי וניהול פרויקטים.","telephone":"+972-54-348-9357","email":"office@hram.co.il","address":{"@type":"PostalAddress","streetAddress":"אבן סינא 105","addressLocality":"טורעאן","addressRegion":"מחוז הצפון","postalCode":"1695000","addressCountry":"IL"},"geo":{"@type":"GeoCoordinates","latitude":32.776473,"longitude":35.380775},"openingHoursSpecification":[{"@type":"OpeningHoursSpecification","dayOfWeek":["Sunday","Monday","Tuesday","Wednesday","Thursday"],"opens":"09:00","closes":"17:00"}],"areaServed":[{"@type":"City","name":"טורעאן"},{"@type":"City","name":"נצרת"},{"@type":"AdministrativeArea","name":"הגליל"},{"@type":"AdministrativeArea","name":"צפון ישראל"}],"knowsAbout":["תכנון תנועה","נספח תנועה וחניה","תקן חניה","הסדרי תנועה זמניים","תכנון כבישים","פיקוח הנדסי","ניהול פרויקטים","הדפסת תוכניות","סריקת תוכניות"],"contactPoint":{"@type":"ContactPoint","contactType":"customer service","telephone":"+972-54-348-9357","email":"office@hram.co.il","availableLanguage":["he"],"hoursAvailable":{"@type":"OpeningHoursSpecification","dayOfWeek":["Sunday","Monday","Tuesday","Wednesday","Thursday"],"opens":"09:00","closes":"17:00"}},"founder":{"@type":"Person","@id":"https://hram.co.il/about/#person","name":"מוחמד סבאח"}},{"@type":"WebSite","@id":"https://hram.co.il/#site","url":"https://hram.co.il/","name":"הרם הנדסה ותחבורה","inLanguage":"he","publisher":{"@id":"https://hram.co.il/#org"}}]}</script><style>/* "הדפסות וסריקות" בתפריט – מניעת גלישה לשתי שורות */@media(max-width:1400px){nav ul{gap:14px;font-size:14.5px}}</style></head><body>
-<div class="loader"><span>LOADING · HRAM ENGINEERING</span></div>
-<canvas id="gl" aria-hidden="true"></canvas><div id="fb"></div><div class="vign"></div>
-<header id="hd"><div class="c nav"><a href="#" class="logo"><span class="m">HR</span><span>הרם הנדסה ותחבורה<small>ENGINEERING · TRANSPORTATION</small></span></a>
-<nav id="nv"><ul><li><a href="#services">שירותים</a></li><li><a href="/services/">שירותי תנועה</a></li><li><a href="#why">למה הרם</a></li><li><a href="/about/">אודות</a></li><li><a href="#products">מוצרים</a></li><li><a href="/plan-printing/">הדפסות וסריקות</a></li><li><a href="/help/">עזרה</a></li><li><a href="#contact">צור קשר</a></li></ul></nav>
-<a href="#contact" class="btn hcta">לתיאום פגישה</a>
-<button class="burger" aria-label="תפריט" onclick="nv.classList.toggle('open')"><svg viewBox="0 0 24 24" width="28" height="28" stroke="#fff" stroke-width="2" fill="none"><path d="M3 6h18M3 12h18M8 18h13"/></svg></button></div></header>
-<nav class="hud" id="hud"></nav><div class="coord" id="coord">32.776°N 35.371°E · HRAM</div>
-<main>
-<section class="hero" data-cam="hero" data-label="פתיחה"><div class="c"><div class="tag">הרם הנדסה ותחבורה בע״מ</div>
-<h1>מתכנון ועד מסירה —<br><span>פרויקט שזורם בזמן.</span></h1>
-<p class="sub">תכנון, פיקוח וניהול פרויקטים הנדסיים בסטנדרטים הגבוהים ביותר – משרד מהנדס תנועה ותחבורה בטורעאן.</p>
-<div class="ctas"><a class="btn" href="#contact">קבלו ייעוץ ראשוני <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a><a class="btn g" href="#services">מה אנחנו עושים</a></div></div>
-<div class="scrollhint"><i></i>גללו למסע</div>
-<div class="trust"><div class="c"><b>מלווים פרויקטים עבור</b><ul><li>רשויות מקומיות</li><li>יזמים</li><li>קבלנים</li><li>גופים ציבוריים</li></ul></div></div></section>
-
-<section data-cam="pain" data-label="אתגרים"><div class="c"><div class="panel glass r"><div class="tag">האתגרים שלכם</div><h2>פרויקט הנדסי לא נתקע בשטח. <em>הוא נתקע בפערים.</em></h2>
-<p class="lead">בין אישורים, יועצים, קבלנים ורשויות – כל פער קטן הופך לעיכוב ולחריגה. אנחנו כאן כדי לסגור את הפערים האלה.</p>
-<div class="pains"><div class="pc"><h3>אישורים והיתרים שמתעכבים</h3><p>הכנת תוכניות בהתאם לדרישות וליווי צמוד עד לקבלת האישור.</p></div>
-<div class="pc"><h3>לוחות זמנים שמתארכים</h3><p>תכנון לוחות זמנים ריאלי ומעקב שוטף מול כל הגורמים.</p></div>
-<div class="pc"><h3>תיאום מול רשויות וגורמים</h3><p>כתובת אחת שמנהלת את הקשר מול הרשויות, היועצים והקבלנים.</p></div>
-<div class="pc"><h3>תקציב שיוצא משליטה</h3><p>פיקוח ובקרה על הביצוע כדי למנוע הפתעות ועבודות חוזרות.</p></div></div></div></div></section>
-
-<section id="services" data-cam="services" data-label="שירותים"><div class="c wide"><div class="r" style="max-width:640px"><div class="tag">השירותים שלנו</div><h2>כתובת אחת. <em>מעטפת הנדסית מלאה.</em></h2>
-<p class="lead">במקום לנהל כמה ספקים שלא מדברים ביניהם – צוות אחד שאחראי על התמונה המלאה. תכנון + פיקוח + ניהול, תחת קורת גג אחת.</p></div>
-<div class="svc">
-<div class="card glass r tilt"><span class="glare"></span><span class="n">01</span><svg viewBox="0 0 48 48"><path d="M17 44 21 4M31 44 27 4M24 8v4M24 18v5M24 29v5M24 40v4"/></svg><h3>תכנון תנועה וכבישים</h3><p>תכנון גיאומטרי, הסדרי תנועה, צמתים, כיכרות וחניונים.</p></div>
-<div class="card glass r tilt"><span class="glare"></span><span class="n">02</span><svg viewBox="0 0 48 48"><path d="M8 44V12l16-8 16 8v32M4 44h40M16 18h4M28 18h4M16 26h4M28 26h4M16 34h4M28 34h4"/></svg><h3>קונסטרוקציה ומבנים</h3><p>תכנון שלד ומבנים – מגורים, מבני ציבור ותעשייה.</p></div>
-<div class="card glass r tilt"><span class="glare"></span><span class="n">03</span><svg viewBox="0 0 48 48"><path d="M10 26a14 14 0 0 1 28 0M6 26h36v4H6zM20 12V8h8v4M24 30v10M16 40h16"/></svg><h3>פיקוח הנדסי</h3><p>נוכחות בשטח, בקרת איכות ועמידה בתוכניות ובתקנים.</p></div>
-<div class="card glass r tilt"><span class="glare"></span><span class="n">04</span><svg viewBox="0 0 48 48"><path d="M8 10h32v30H8zM8 18h32M16 6v8M32 6v8M15 28l6 6 12-12"/></svg><h3>ניהול פרויקטים</h3><p>ניהול לוחות זמנים, תקציב, קבלנים ותיאום בין יועצים.</p></div></div>
-<a class="card glass r" href="/plan-printing/#scanning" style="display:block;margin-top:22px;min-height:0;padding-left:78px"><span class="n">05</span><h3>הדפסת תוכניות וסריקה עד A0</h3><p>חדש: שירות סריקת תוכניות עד A0, החל מ-07.12.2026. סריקה בצבע או בשחור-לבן בסורק רחב פורמט מקצועי, פלט ל-PDF, ל-TIFF או ל-JPG, והעתק סריקה להדפסה. איסוף בטורעאן או משלוח כמו בהדפסות. המחירון בעמוד ההדפסות והסריקות.</p></a>
-</div></section>
-
-<div id="areas"></div>
-<section class="chapter" data-cam="roads" data-label="תחבורה וכבישים"><div class="c"><div class="panel glass r"><div class="k">01</div><div class="tag">תחבורה וכבישים</div><h2>תשתיות שמחברות <em>אנשים ומקומות.</em></h2>
-<ul><li><b>01</b>תשתיות תחבורה וכבישים ראשיים</li><li><b>02</b>עבודות עפר ופיתוח כביש 65</li><li><b>03</b>סלילת אספלט ופיתוח דרכים</li></ul></div></div></section>
-<section class="chapter" data-cam="construction" data-label="קונסטרוקציה"><div class="c"><div class="panel glass r"><div class="k">02</div><div class="tag">קונסטרוקציה ומבנים</div><h2>שלד חזק. <em>מבנה שעומד בזמן.</em></h2>
-<ul><li><b>04</b>בנייה, שלד ומבני ציבור</li><li><b>05</b>הקמת מבני מגורים רב-קומתיים</li><li><b>06</b>הקמת מרכזים לוגיסטיים ותעשייה</li></ul></div></div></section>
-<section class="chapter" data-cam="supervision" data-label="פיקוח"><div class="c"><div class="panel glass r"><div class="k">03</div><div class="tag">פיקוח הנדסי</div><h2>עין מקצועית <em>בכל שלב בשטח.</em></h2>
-<p class="lead">נוכחות בשטח, בקרת איכות ועמידה בתוכניות ובתקנים – מהיסודות ועד הקומה האחרונה.</p>
-<ul><li><b>07</b>ביצוע, ביסוס ותשתיות תת-קרקעיות</li></ul></div></div></section>
-<section class="chapter" data-cam="management" data-label="ניהול"><div class="c"><div class="panel glass r"><div class="k">04</div><div class="tag">ניהול פרויקטים</div><h2>תמונה מלאה. <em>שליטה מלאה.</em></h2>
-<p class="lead">ניהול לוחות זמנים, תקציב, קבלנים ותיאום בין יועצים – גורם אחד שרואה את כל הפרויקט מלמעלה.</p></div></div></section>
-
-<section id="why" data-cam="why" data-label="למה הרם"><div class="c"><div class="panel glass r" style="max-width:720px"><div class="tag">למה הרם</div><h2>ארבע התחייבויות שאנחנו לוקחים על עצמנו.</h2>
-<div class="wg"><div class="wi"><span class="k">01</span><div><h3>מהנדס שמוביל אישית</h3><p>אינג' מוחמד סבאח מלווה את הפרויקט באופן אישי – אתם מדברים ישירות עם מי שאחראי.</p></div></div>
-<div class="wi"><span class="k">02</span><div><h3>ליווי מלא מול רשויות</h3><p>מהתכנון הסטטוטורי ועד האישורים – אנחנו מנהלים את התהליך מולן.</p></div></div>
-<div class="wi"><span class="k">03</span><div><h3>עמידה בתקנים, ללא פשרות</h3><p>פיקוח הנדסי קפדני ובקרת איכות בכל שלב.</p></div></div>
-<div class="wi"><span class="k">04</span><div><h3>אחריות מקצה לקצה</h3><p>תכנון, פיקוח וניהול תחת קורת גג אחת – גורם אחד שאחראי לתוצאה.</p></div></div></div></div></div></section>
-
-<section id="process" class="proc" data-cam="process" data-label="תהליך"><div class="c" style="width:100%"><div class="panel glass r"><div class="tag">תהליך העבודה · מתוכנית למציאות</div><h2>ארבעה שלבים. <em>אפס הפתעות.</em></h2>
-<div class="tl"><div class="st"><div class="dot">01</div><h3>פגישת אפיון</h3><p>מבינים את הצרכים, המגבלות והיעדים של הפרויקט.</p></div>
-<div class="st"><div class="dot">02</div><h3>תכנון ואישורים</h3><p>תכנון הנדסי מלא בהתאם לתקנים וליווי עד לקבלת האישורים.</p></div>
-<div class="st"><div class="dot">03</div><h3>פיקוח וביצוע</h3><p>נוכחות בשטח, בקרת איכות ותיאום שוטף מול הקבלנים.</p></div>
-<div class="st"><div class="dot">04</div><h3>מסירה</h3><p>ליווי עד להשלמת הפרויקט ומסירתו המסודרת.</p></div></div>
-<div class="bpnote">BLUEPRINT MODE · PLAN → REALITY</div></div></div></section>
-
-<section id="video" class="vid" data-cam="pain" data-label="סרטון תדמית"><div class="c" style="width:100%"><div class="panel glass r">
-<div class="vhead"><div><div class="tag">סרטון תדמית</div><h2>הרם הנדסה ותחבורה <em>בתנועה.</em></h2></div><p class="lead" style="margin:0">תכנון · פיקוח · ניהול – בפחות מדקה.</p></div>
-<div class="vbox" id="vbox" role="button" aria-label="הפעלת סרטון תדמית" tabindex="0"><img src="video/hram_promo_poster.jpg" alt="סרטון תדמית – הרם הנדסה ותחבורה" loading="lazy">
-<div class="pb"><span><svg viewBox="0 0 24 24"><path d="M6 4l14 8-14 8z"/></svg></span></div>
-<video id="pv" controls playsinline preload="none" poster="video/hram_promo_poster.jpg"></video></div></div></div></section>
-
-<section id="traffic-services" class="prods" data-cam="pain" data-label="שירותי תנועה"><div class="c" style="width:100%"><div class="panel glass r"><div class="tag">מהנדס תנועה בטורעאן ובצפון</div><h2>נספחי תנועה, חניה <em>והסדרי תנועה זמניים.</em></h2><p class="lead">הרם הנדסה ותחבורה היא משרד הנדסה ותחבורה בטורעאן. אנחנו מכינים נספחי תנועה וחניה להיתרי בנייה ולתוכניות, תוכניות הסדרי תנועה זמניים לעבודות בדרכים, ומלווים פרויקטים של תכנון כבישים, צמתים וחניונים בצפון הארץ.</p><div class="pall"><a class="btn" href="/services/traffic-engineer-north/">מהנדס תנועה בצפון</a><a class="btn g" href="/services/traffic-parking-appendix/">נספח תנועה וחניה</a><a class="btn g" href="/services/temporary-traffic-arrangements/">הסדרי תנועה זמניים</a><a class="btn g" href="/articles/parking-standard-guide/">איך מחשבים תקן חניה</a></div></div></div></section>
-
-<section id="products" class="prods" data-cam="pain" data-label="מוצרים"><div class="c" style="width:100%"><div class="panel glass r">
-<div class="tag">מוצרים דיגיטליים</div><h2>כלים שנבנו <em>בשטח</em> – גם עבורכם.</h2>
-<p class="lead">תוספי AutoCAD, תבניות אקסל וקורס – אותם כלים שאנחנו משתמשים בהם בפרויקטים שלנו.</p><figure class="suite-promo"><video class="demo" src="/assets/products/suite4/HRAM_ProSuite4_overview_he.mp4" poster="/assets/products/suite4/HRAM_ProSuite4_overview_he.webp" controls playsinline preload="metadata" aria-label="סרטון סקירה: HRAM Pro Suite – תכנון חניות, תנועה וסימון" style="width:100%;display:block;background:#000;border-radius:8px"><track kind="subtitles" srclang="he" label="עברית" src="/assets/products/suite4/HRAM_ProSuite4_overview_he.vtt"></video><figcaption>HRAM Pro Suite בקצרה · <a href="/products/suite-4/">לעמוד המוצר ולרכישה</a></figcaption></figure>
-<div class="pgrid">
-<a class="pcd" href="/products/parking-suite/"><img src="/products/img/parking_cover.webp" alt="HRAM Parking Pro – תוסף AutoCAD לחניות ובדיקת תמרון" loading="lazy"><div class="pb2"><h3>HRAM Parking Pro</h3><p>תוסף AutoCAD לחניות לאורך אבן שפה, בדיקת תמרון, תמרורים וגיליונות. חלק מ-HRAM Pro Suite.</p><div class="pr">₪1,349<small>למחשב לשנה · כולל מע״מ</small></div><span class="more">לפרטים ←</span></div></a>
-<a class="pcd" href="/products/traffic-toolkit/"><img src="/products/img/toolkit_cover.webp" alt="HRAM Traffic Toolkit v1" loading="lazy"><div class="pb2"><h3>HRAM Traffic Toolkit v1</h3><p>7 פקודות LISP, מחשבון חניה באקסל ואומדן כמויות לכבישים.</p><div class="pr">₪299<small>כולל מע״מ</small></div><span class="more">לפרטים ←</span></div></a>
-<a class="pcd" href="/products/temp-traffic-estimate/"><img src="/products/img/temp_traffic_3.webp" alt="תבנית אומדן הסדרי תנועה זמניים" loading="lazy"><div class="pb2"><h3>אומדן הסדרי תנועה זמניים</h3><p>תבנית Excel לאומדן עלויות: תמרורים, קונוסים, מחסומים ופקחים.</p><div class="pr">₪179<small>כולל מע״מ</small></div><span class="more">לפרטים ←</span></div></a>
-<a class="pcd" href="/products/course/"><img src="/products/img/course_cover.webp" alt="קורס תכנון הסדרי תנועה ב-AutoCAD" loading="lazy"><div class="pb2"><h3>קורס הסדרי תנועה ב-AutoCAD</h3><p>8 מודולים – מהרגולציה ועד גיליון מוכן להגשה.</p><div class="pr">בקרוב<small>רשימת המתנה</small></div><span class="more">לפרטים ←</span></div></a>
-</div>
-<div class="pall"><a class="btn" href="/products/">לכל המוצרים <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a><a class="btn g" href="/products/pro-bundle/">חבילת Pro</a></div>
-</div></div></section>
-
-<section class="cta" data-cam="cta" data-label="בואו נדבר"><div class="c" style="width:100%"><div class="panel glass r"><div><h2>יש לכם פרויקט?<br>בואו נדבר.</h2><p>שיחה אחת עם מהנדס – ותדעו בדיוק מה הצעד הבא.</p></div>
-<div class="lines"><a href="tel:0543489357"><svg viewBox="0 0 24 24"><path d="M5 3h4l2 5-2.5 1.5a11 11 0 0 0 6 6L16 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 5a2 2 0 0 1 2-2z"/></svg><span><small>טלפון משרד</small>054-348-9357</span></a>
-<a href="https://wa.me/972543489357?text=%D7%A9%D7%9C%D7%95%D7%9D%2C%20%D7%94%D7%92%D7%A2%D7%AA%D7%99%20%D7%9E%D7%94%D7%90%D7%AA%D7%A8%20hram.co.il" target="_blank" rel="noopener noreferrer" aria-label="שלחו לנו הודעה בוואטסאפ (נפתח בחלון חדש)"><svg viewBox="0 0 24 24"><path d="M21 12a9 9 0 0 1-13.4 7.8L3 21l1.3-4.4A9 9 0 1 1 21 12z"/></svg><span><small>וואטסאפ</small>054-348-9357</span></a>
-<a href="mailto:office@hram.co.il"><svg viewBox="0 0 24 24"><path d="M3 5h18v14H3zM3 5l9 8 9-8"/></svg><span><small>דוא״ל</small>office@hram.co.il</span></a></div></div></div></section>
-
-<section id="contact" class="contact" data-cam="contact" data-label="צור קשר"><div class="c" style="width:100%"><div class="wrap">
-<div class="panel glass r"><div class="tag">צור קשר</div><h2>ספרו לנו על <em>הפרויקט שלכם.</em></h2><p class="lead">מלאו את הפרטים ונחזור אליכם לתיאום שיחת ייעוץ.</p>
-<div class="ci" style="margin-top:24px"><div><svg viewBox="0 0 24 24"><path d="M5 3h4l2 5-2.5 1.5a11 11 0 0 0 6 6L16 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 5a2 2 0 0 1 2-2z"/></svg><span><small>טלפון משרד</small><a href="tel:0543489357">054-348-9357</a> · <a href="https://wa.me/972543489357?text=%D7%A9%D7%9C%D7%95%D7%9D%2C%20%D7%94%D7%92%D7%A2%D7%AA%D7%99%20%D7%9E%D7%94%D7%90%D7%AA%D7%A8%20hram.co.il" target="_blank" rel="noopener noreferrer" aria-label="שלחו לנו הודעה בוואטסאפ (נפתח בחלון חדש)">וואטסאפ</a></span></div>
-<div><svg viewBox="0 0 24 24"><path d="M3 5h18v14H3zM3 5l9 8 9-8"/></svg><span><small>דוא״ל</small><a href="mailto:office@hram.co.il">office@hram.co.il</a></span></div>
-<div><svg viewBox="0 0 24 24"><path d="M12 22s7-7 7-12a7 7 0 0 0-14 0c0 5 7 12 7 12z"/><circle cx="12" cy="10" r="2.5"/></svg><span><small>כתובת</small>אבן סינא 105, טורעאן</span></div><div><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg><span><small>שעות פעילות</small>א׳–ה׳ 09:00–17:00</span></div></div></div>
-<form id="fm" class="glass r"><h3>שליחת פנייה</h3>
-<label>שם מלא<input name="n" required autocomplete="name"></label><label>טלפון<input name="p" type="tel" required autocomplete="tel"></label>
-<label class="f">סוג הפרויקט<select name="t"><option>תכנון תנועה וכבישים</option><option>קונסטרוקציה ומבנים</option><option>פיקוח הנדסי</option><option>ניהול פרויקט</option><option>הדפסה או סריקת תוכניות</option><option>אחר</option></select></label>
-<label class="f">פרטים על הפרויקט<textarea name="m" placeholder="מיקום, היקף, שלב הפרויקט..."></textarea></label>
-<button class="btn f" type="submit">שליחת פנייה <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
-<p class="note f">לחיצה תפתח את תוכנת הדואר שלכם עם הפרטים, לשליחה אל office@hram.co.il</p></form></div></div></section>
-</main>
-<footer><div class="c"><div class="ft"><div><a class="logo"><span class="m">HR</span><span>הרם הנדסה ותחבורה בע״מ<small>ENGINEERING · TRANSPORTATION</small></span></a><p>תכנון, פיקוח וניהול פרויקטים הנדסיים בסטנדרטים הגבוהים ביותר.</p></div>
-<div><h4>ניווט</h4><ul><li><a href="#services">שירותים</a></li><li><a href="/services/">שירותי תנועה</a></li><li><a href="/about/">אודות</a></li><li><a href="/articles/">מאמרים</a></li><li><a href="#why">למה הרם</a></li><li><a href="/products/">מוצרים</a></li><li><a href="/plan-printing/">הדפסות וסריקות</a></li><li><a href="/help/">עזרה ותמיכה</a></li><li><a href="#contact">צור קשר</a></li></ul></div>
-<div><h4>פרטי התקשרות</h4><ul><li>אבן סינא 105, טורעאן</li><li>שעות פעילות: א׳–ה׳ 09:00–17:00</li><li><a href="tel:0543489357">054-348-9357</a> · <a href="https://wa.me/972543489357?text=%D7%A9%D7%9C%D7%95%D7%9D%2C%20%D7%94%D7%92%D7%A2%D7%AA%D7%99%20%D7%9E%D7%94%D7%90%D7%AA%D7%A8%20hram.co.il" target="_blank" rel="noopener noreferrer" aria-label="שלחו לנו הודעה בוואטסאפ (נפתח בחלון חדש)">וואטסאפ</a></li><li><a href="mailto:office@hram.co.il">office@hram.co.il</a></li></ul></div></div>
-<div class="cp"><span>© 2026 הרם הנדסה ותחבורה בע״מ, מוחמד סבאח. כל הזכויות שמורות · ח.פ. 516561032 · אבן סינא 105, טורעאן</span><span><a href="/help/">עזרה</a> · <a href="/legal/terms/">תקנון</a> · <a href="/legal/refund/">ביטולים והחזרים</a> · <a href="/legal/privacy/">פרטיות</a> · <a href="/legal/accessibility/">נגישות</a></span></div></div></footer>
-<a class="fab" href="tel:0543489357"><svg viewBox="0 0 24 24"><path d="M5 3h4l2 5-2.5 1.5a11 11 0 0 0 6 6L16 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 5a2 2 0 0 1 2-2z"/></svg>התקשרו למשרד</a>
-<script>
-const h=document.getElementById('hd');
-const secs=[...document.querySelectorAll('[data-cam]')];hud.innerHTML=secs.map((s,i)=>`<a href="#" data-i="${i}"><i></i>${s.dataset.label}</a>`).join('');
-hud.querySelectorAll('a').forEach(a=>a.onclick=e=>{e.preventDefault();secs[a.dataset.i].scrollIntoView({behavior:'smooth'})});
-function onS(){h.classList.toggle('s',scrollY>40);const m=scrollY+innerHeight/2;let k=0;secs.forEach((s,i)=>{if(s.offsetTop<=m)k=i});hud.querySelectorAll('a').forEach((a,i)=>a.classList.toggle('on',i===k))}
-addEventListener('scroll',onS,{passive:true});onS();
-const io=new IntersectionObserver(e=>e.forEach(x=>{if(x.isIntersecting){x.target.classList.add('v');io.unobserve(x.target)}}),{threshold:.12});document.querySelectorAll('.r').forEach(el=>io.observe(el));
-document.querySelectorAll('#nv a').forEach(a=>a.onclick=()=>nv.classList.remove('open'));
-if(matchMedia('(hover:hover)').matches)document.querySelectorAll('.tilt').forEach(c=>{c.addEventListener('mousemove',e=>{const r=c.getBoundingClientRect(),x=(e.clientX-r.left)/r.width,y=(e.clientY-r.top)/r.height;
- c.style.transform=`rotateY(${(x-.5)*16}deg) rotateX(${(.5-y)*14}deg) translateZ(10px)`;c.style.setProperty('--gx',x*100+'%');c.style.setProperty('--gy',y*100+'%')});c.addEventListener('mouseleave',()=>c.style.transform='')});
-fm.onsubmit=e=>{e.preventDefault();const f=new FormData(fm);const b=`שם: ${f.get('n')}\nטלפון: ${f.get('p')}\nסוג הפרויקט: ${f.get('t')}\n\n${f.get('m')}`;
-location.href='mailto:office@hram.co.il?subject='+encodeURIComponent('פנייה מהאתר – '+f.get('t'))+'&body='+encodeURIComponent(b)};
-const vb=document.getElementById('vbox'),pv=document.getElementById('pv');
-function playV(){if(vb.classList.contains('play'))return;pv.src=matchMedia('(max-width:900px)').matches?'video/hram_promo_720p.mp4':'video/hram_promo_1080p.mp4';vb.classList.add('play');pv.play()}
-vb.addEventListener('click',playV);vb.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();playV()}});
-setTimeout(()=>document.documentElement.classList.add('gl-ready'),6000);
+<!doctype html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>הרם הנדסה ותחבורה – משרד הנדסה ומכון העתקות בטורעאן</title>
+<meta name="description" content="הרם הנדסה ותחבורה בע״מ בטורעאן: תכנון תנועה, נספחי חניה, הסדרי תנועה זמניים, פיקוח וניהול פרויקטים. במשרד פועל מכון העתקות להדפסה, סריקה וקיפול תוכניות.">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<meta name="theme-color" content="#12304f">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Heebo:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+<link rel="canonical" href="https://hram.co.il/">
+<meta property="og:locale" content="he_IL">
+<meta property="og:site_name" content="הרם הנדסה ותחבורה">
+<meta property="og:type" content="website">
+<meta property="og:title" content="הרם הנדסה ותחבורה – משרד הנדסה ומכון העתקות בטורעאן">
+<meta property="og:description" content="תכנון תנועה, נספחי חניה, הסדרי תנועה זמניים, ומכון העתקות להדפסה וסריקה של תוכניות. אבן סינא 105, טורעאן.">
+<meta property="og:url" content="https://hram.co.il/">
+<meta property="og:image" content="https://hram.co.il/img/copy-bureau.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="הרם הנדסה ותחבורה – משרד הנדסה ומכון העתקות בטורעאן">
+<meta name="twitter:description" content="תכנון תנועה, נספחי חניה, הסדרי תנועה זמניים, ומכון העתקות להדפסה וסריקה של תוכניות. אבן סינא 105, טורעאן.">
+<meta name="twitter:image" content="https://hram.co.il/img/copy-bureau.jpg">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@graph":[
+{"@type":"ProfessionalService","@id":"https://hram.co.il/#org","name":"הרם הנדסה ותחבורה בע״מ","legalName":"הרם הנדסה ותחבורה בע״מ","alternateName":"HRAM Engineering & Transportation","url":"https://hram.co.il/","logo":"https://hram.co.il/img/logo.png","image":"https://hram.co.il/img/copy-bureau.jpg","description":"משרד הנדסה ותחבורה בטורעאן, ובו מכון העתקות להדפסה, סריקה וקיפול תוכניות.","taxID":"516561032","telephone":"+972-54-3489357","email":"office@hram.co.il","address":{"@type":"PostalAddress","streetAddress":"רחוב אבן סינא 105","addressLocality":"טורעאן","addressRegion":"מחוז הצפון","postalCode":"1695000","addressCountry":"IL"},"geo":{"@type":"GeoCoordinates","latitude":32.776473,"longitude":35.380775},"openingHoursSpecification":[
+{"@type":"OpeningHoursSpecification","name":"משרד ההנדסה","dayOfWeek":["Sunday","Monday","Tuesday","Wednesday","Thursday"],"opens":"09:00","closes":"17:00"},
+{"@type":"OpeningHoursSpecification","name":"מכון העתקות","dayOfWeek":["Sunday","Monday","Tuesday","Wednesday","Thursday","Friday","Saturday"],"opens":"08:00","closes":"19:00"}
+],"areaServed":[{"@type":"City","name":"טורעאן"},{"@type":"City","name":"נצרת"},{"@type":"AdministrativeArea","name":"הגליל"},{"@type":"AdministrativeArea","name":"צפון ישראל"}],"knowsAbout":["תכנון תנועה","נספח תנועה וחניה","תקן חניה","הסדרי תנועה זמניים","תכנון כבישים","פיקוח הנדסי","ניהול פרויקטים","הדפסת תוכניות","סריקת תוכניות","קיפול תוכניות"],"contactPoint":[
+{"@type":"ContactPoint","contactType":"customer service","telephone":"+972-54-3489357","email":"office@hram.co.il","availableLanguage":["he"],"hoursAvailable":{"@type":"OpeningHoursSpecification","dayOfWeek":["Sunday","Monday","Tuesday","Wednesday","Thursday"],"opens":"09:00","closes":"17:00"}},
+{"@type":"ContactPoint","contactType":"customer service","name":"נייד וואטסאפ","telephone":"+972-52-8790339","availableLanguage":["he"],"hoursAvailable":{"@type":"OpeningHoursSpecification","dayOfWeek":["Sunday","Monday","Tuesday","Wednesday","Thursday","Friday","Saturday"],"opens":"08:00","closes":"19:00"}}
+],"founder":{"@type":"Person","@id":"https://hram.co.il/about/#person","name":"מוחמד סבאח"}},
+{"@type":"WebSite","@id":"https://hram.co.il/#site","url":"https://hram.co.il/","name":"הרם הנדסה ותחבורה","inLanguage":"he","publisher":{"@id":"https://hram.co.il/#org"}}
+]}
 </script>
-<script type="module" src="js/scene.js"></script>
-<!-- HRAM-WA-BUTTON:start (כפתור וואטסאפ צף – הדביקו לפני </body>) -->
 <style>
-.hram-wa{position:fixed;left:18px;bottom:18px;z-index:80;direction:rtl;display:flex;align-items:center;gap:10px;background:#25D366;color:#fff;font:700 15px/1 system-ui,-apple-system,"Segoe UI",Heebo,Arial,sans-serif;text-decoration:none;padding:12px 18px 12px 14px;border-radius:999px;box-shadow:0 8px 24px rgba(0,0,0,.35);transition:transform .2s,box-shadow .2s}
-.hram-wa:hover,.hram-wa:focus-visible{transform:translateY(-2px);box-shadow:0 12px 30px rgba(0,0,0,.45);color:#fff}
-.hram-wa:focus-visible{outline:3px solid #fff;outline-offset:3px}
-.hram-wa svg{width:28px;height:28px;flex:none;fill:#fff}
-@media (max-width:600px){.hram-wa{left:14px;bottom:14px;padding:13px}.hram-wa span{display:none}}
-@media (max-width:760px){.hram-wa{bottom:84px}}
-@media print{.hram-wa{display:none}}
+:root{--n:#1a2744;--ink:#1c2430;--mut:#5c6773;--a:#1f7a45;--bronze:#8d6b45;--paper:#efeae2;--line:#e0d6c8;--w:1160px}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;background:var(--paper)}
+body{font-family:Heebo,Arial,sans-serif;color:var(--ink);background:var(--paper);background-image:radial-gradient(circle at 12% 0%,rgba(255,255,255,.7),transparent 36%),linear-gradient(180deg,rgba(255,255,255,.35),transparent 220px);line-height:1.7;-webkit-font-smoothing:antialiased}
+a{color:inherit;text-decoration:none}
+a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:2px solid var(--a);outline-offset:2px}
+img{max-width:100%;height:auto}
+.c{max-width:var(--w);margin:auto;padding:0 28px}
+header{position:sticky;top:0;z-index:40;background:rgba(255,252,247,.92);backdrop-filter:blur(10px);border-bottom:2px solid var(--bronze);box-shadow:0 10px 30px -24px rgba(26,39,68,.6)}
+.nav{display:flex;align-items:center;justify-content:space-between;gap:18px;min-height:78px}
+.logo img{height:56px;width:auto;display:block}
+nav ul{display:flex;flex-wrap:wrap;justify-content:flex-end;gap:8px 18px;list-style:none;font-size:15.5px;font-weight:500}
+nav a:hover{color:var(--a)}
+.head-phone{font-weight:700;color:var(--n);border:1px solid var(--n);padding:7px 12px;direction:ltr;white-space:nowrap}
+.head-phone:hover{background:var(--n);color:#fff}
+.burger{display:none;background:#fff;border:1px solid var(--n);color:var(--n);font:600 15px Heebo;padding:7px 12px;cursor:pointer}
+.hero{padding:48px 0 20px}
+.hero-grid{display:grid;grid-template-columns:.82fr 1.18fr;gap:32px;align-items:stretch}
+.kicker{font-size:14px;font-weight:600;color:var(--n);margin-bottom:10px}
+h1{font-size:clamp(32px,4vw,46px);font-weight:700;line-height:1.25;letter-spacing:0}
+.sub{font-size:18px;color:#3e4a56;margin:14px 0 22px;max-width:38em}
+.ctas{display:flex;gap:10px;flex-wrap:wrap}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:12px 18px;background:var(--n);color:#fff;border:1px solid var(--n);font:600 15.5px Heebo;cursor:pointer;box-shadow:0 10px 24px -16px rgba(26,39,68,.8);transition:transform .25s,box-shadow .25s,background .25s}
+.btn:hover{background:#243656;transform:translateY(-2px);box-shadow:0 16px 28px -14px rgba(26,39,68,.7)}
+.btn.g{background:#fff;color:var(--n);box-shadow:none}
+.btn.g:hover{background:#fff;border-color:var(--bronze);color:var(--bronze)}
+h1{font-size:clamp(40px,4.8vw,62px);line-height:1.12}
+.stage{position:relative;min-height:560px;background:linear-gradient(165deg,#f7f3ec 0%,#e7dfd2 100%);border:1px solid #d9d0c2;box-shadow:0 1px 0 rgba(255,255,255,.8) inset,0 30px 50px -28px rgba(26,39,68,.55),0 8px 16px -12px rgba(26,39,68,.35);overflow:hidden}
+.stage canvas{width:100%;height:100%;display:block;position:absolute;inset:0}
+.stage.no-gl{background:#e7dfd2 url(/img/copy-bureau.jpg) center/cover}
+.stage-cap{position:absolute;right:14px;bottom:12px;z-index:2;background:rgba(255,252,247,.9);border:1px solid #e0d6c8;padding:6px 10px;font-size:13px;color:var(--n)}
+.stage:before,.stage:after{content:"";position:absolute;width:18px;height:18px;border-color:var(--bronze);border-style:solid;z-index:2;pointer-events:none}
+.stage:before{top:10px;right:10px;border-width:1.5px 1.5px 0 0}
+.stage:after{left:10px;bottom:10px;border-width:0 0 1.5px 1.5px}
+.facts{display:grid;grid-template-columns:repeat(4,1fr);border:1px solid var(--line);background:#fff;margin:28px 0 8px;box-shadow:0 18px 40px -32px rgba(26,39,68,.7)}
+.facts div{padding:16px 18px;border-inline-start:1px solid var(--line)}
+.facts div:first-child{border-inline-start:0}
+.facts small{display:block;color:var(--mut);font-size:13px}
+.facts b{font-weight:600;font-size:15.5px}
+.facts a{color:var(--n)}
+section{padding:48px 0}
+.band{background:#fff;border-block:1px solid var(--line)}
+h2{font-size:clamp(24px,2.6vw,32px);font-weight:700;line-height:1.3;letter-spacing:0;margin-bottom:8px}
+.intro{color:#3e4a56;max-width:40em;margin-bottom:22px}
+.svc{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:8px}
+.svc a,.svc .item{display:block;padding:22px 22px 24px;color:inherit;background:#fff;border:1px solid var(--line);border-top:2px solid var(--bronze);box-shadow:0 1px 0 #fff inset,0 18px 36px -28px rgba(26,39,68,.65);transition:box-shadow .3s}
+.svc a:hover h3{color:var(--bronze)}
+.svc h3{font-size:18px;font-weight:700;margin-bottom:4px}
+.svc p{color:#3e4a56;font-size:15.5px}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:36px}
+.plain{list-style:none}
+.plain li{padding:11px 0;border-bottom:1px solid var(--line)}
+.plain b{display:block;font-weight:700}
+.plain span{color:#3e4a56}
+.checks{list-style:none;margin-top:8px}
+.checks li{padding:8px 0 8px 0;border-bottom:1px solid var(--line);padding-inline-start:22px;position:relative}
+.checks li:before{content:"";position:absolute;inset-inline-start:0;top:16px;width:8px;height:8px;background:var(--a)}
+.hours{margin-top:16px;padding:14px 16px;background:var(--paper);border:1px solid var(--line);font-size:15.5px}
+.steps{display:grid;grid-template-columns:repeat(4,1fr);gap:18px;margin-top:18px}
+.steps div{background:#fff;border:1px solid var(--line);border-top:2px solid var(--n);padding:18px;box-shadow:0 16px 32px -26px rgba(26,39,68,.7)}
+.steps b{display:block;color:var(--n);font-size:14px;margin-bottom:6px}
+.steps h3{font-size:17px;margin-bottom:4px}
+.steps p{color:#3e4a56;font-size:15px}
+.video-wrap{background:#111;border:1px solid var(--line)}
+.video-wrap video,.video-wrap img{width:100%;display:block}
+.vbox{position:relative;cursor:pointer}
+.vbox video{display:none}
+.vbox.play video{display:block}
+.vbox.play img,.vbox.play .pb{display:none}
+.pb{position:absolute;inset:0;display:grid;place-items:center}
+.pb span{background:var(--n);color:#fff;padding:12px 18px;font-weight:600}
+.products{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:18px}
+.pcd{display:flex;flex-direction:column;background:#fff;border:1px solid var(--line);border-top:2px solid var(--bronze);color:inherit;box-shadow:0 18px 36px -28px rgba(26,39,68,.65);position:relative}
+.pcd:after{content:"";position:absolute;inset:0;pointer-events:none;background:radial-gradient(circle at var(--gx,50%) var(--gy,0%),rgba(255,255,255,.45),transparent 46%);opacity:0;transition:opacity .3s}
+.pcd:hover:after{opacity:1}
+.pcd img{width:100%;aspect-ratio:16/9;object-fit:cover;border-bottom:1px solid var(--line)}
+.pcd .b{padding:16px 16px 18px;display:flex;flex-direction:column;gap:6px;flex:1}
+.pcd h3{font-size:18px}
+.pcd p{color:#3e4a56;font-size:14.5px;flex:1}
+.pr{font-weight:700;color:var(--n);font-size:20px}
+.pr small{display:block;font-weight:400;font-size:12.5px;color:var(--mut)}
+.more{color:var(--a);font-weight:600;font-size:14.5px}
+.suite-note{margin-top:14px;font-size:15px;color:#3e4a56}
+.suite-note a{color:var(--a);text-decoration:underline}
+.contact{display:grid;grid-template-columns:.85fr 1.15fr;gap:28px;align-items:start}
+.ci div{padding:12px 0;border-bottom:1px solid var(--line)}
+.ci small{display:block;color:var(--mut);font-size:13px}
+.ci a{color:var(--n);font-weight:600}
+form{background:#fff;border:1px solid var(--line);padding:22px;display:grid;grid-template-columns:1fr 1fr;gap:12px}
+form h3{grid-column:1/-1;font-size:20px}
+.f{grid-column:1/-1}
+label{font-size:14px;font-weight:500;display:flex;flex-direction:column;gap:5px}
+input,select,textarea{font:inherit;font-size:16px;padding:11px 12px;border:1px solid #c5c0b6;background:#fff;color:var(--ink);width:100%}
+textarea{min-height:110px}
+form .btn{justify-content:center}
+.note{font-size:12.5px;color:var(--mut)}
+footer{background:#fff;border-top:1px solid var(--line);padding:32px 0 24px;color:#3e4a56;font-size:14.5px}
+.ft{display:grid;grid-template-columns:1.3fr 1fr 1.1fr;gap:28px;padding-bottom:20px;border-bottom:1px solid var(--line)}
+footer h2,footer h3{font-size:16px;margin-bottom:8px}
+footer .logo img{height:52px;margin-bottom:10px}
+footer a{color:var(--n)}
+footer li{list-style:none;line-height:1.9}
+.cp{padding-top:14px;display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;font-size:13.5px}
+.hram-wa{position:fixed;left:16px;bottom:16px;z-index:40;display:inline-flex;align-items:center;gap:6px;background:#128C7E;color:#fff;font:600 13px Heebo,Arial,sans-serif;padding:8px 10px;border-radius:2px;box-shadow:none}
+.hram-wa svg{width:18px;height:18px;fill:#fff}
+.ink{background:#1a2333;color:#f4efe6;position:relative}
+.ink:before{content:"";position:absolute;inset:0;pointer-events:none;background-image:linear-gradient(rgba(255,255,255,.04) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.04) 1px,transparent 1px);background-size:56px 56px;mask-image:linear-gradient(#000,transparent)}
+.ink h2,.ink .intro,.ink .checks li,.ink .hours{color:#f4efe6;position:relative}
+.ink .intro{color:#d9d0c3}
+.ink .checks li{border-color:rgba(255,255,255,.12)}
+.ink .checks li:before{background:var(--bronze)}
+.ink .hours{background:rgba(255,255,255,.04);border-color:rgba(255,255,255,.12)}
+.ink .btn.g{background:transparent;color:#f4efe6;border-color:rgba(244,239,230,.45)}
+.exhibit{position:relative;display:grid;grid-template-columns:.9fr 1.1fr;gap:36px;align-items:center}
+.frame{position:relative;background:#f7f3ec;padding:14px 14px 42px;box-shadow:0 1px 0 #fff inset,0 28px 50px -24px rgba(0,0,0,.55),12px 16px 0 #8d6b45;transform-style:preserve-3d;perspective:900px}
+.frame img{display:block;width:100%;aspect-ratio:16/9;object-fit:cover}
+.frame figcaption{position:absolute;right:14px;bottom:10px;left:14px;font-size:13px;color:#5c6773}
+.fold{position:absolute;width:132px;height:186px;left:-28px;bottom:18px;transform:rotateX(58deg) rotateZ(-22deg);transform-style:preserve-3d;filter:drop-shadow(0 16px 10px rgba(0,0,0,.28));pointer-events:none}
+.fold span{position:absolute;left:0;right:0;height:34%;background:#fbf8f2;border:1px solid #d5cbbd;background-image:linear-gradient(#e4d9c8 1px,transparent 1px),linear-gradient(90deg,#e4d9c8 1px,transparent 1px);background-size:14px 14px}
+.fold span:nth-child(1){top:0}
+.fold span:nth-child(2){top:33%;transform:rotateX(18deg);transform-origin:top}
+.fold span:nth-child(3){top:66%;transform:rotateX(32deg);transform-origin:top}
+.rise{opacity:0;transform:translateY(26px)}
+.rise.in{opacity:1;transform:none;transition:opacity .7s ease,transform .7s ease}
+@media (prefers-reduced-motion:reduce){.rise{opacity:1;transform:none}.btn:hover{transform:none}}
+@media(max-width:980px){
+  .hero-grid,.two,.contact,.steps,.products,.facts,.ft,.exhibit{grid-template-columns:1fr}
+  .stage{min-height:380px;order:-1}
+  .facts div{border-inline-start:0;border-top:1px solid var(--line)}
+  .facts div:first-child{border-top:0}
+  .svc{grid-template-columns:1fr}
+  .pillars{grid-template-columns:1fr}
+}
+.pillars{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:18px}
+.pillar{background:#fff;border:1px solid #D9E0E8;border-radius:2px;padding:16px 16px 18px;display:flex;flex-direction:column;gap:8px;min-height:100%}
+.pillar svg{width:28px;height:28px;stroke:#0D213F;fill:none;stroke-width:1.4}
+.pillar h2{font-size:18px;margin:0}
+.pillar p{font-size:14.5px;color:#3e4a56;margin:0;flex:1}
+.pillar .btn{align-self:flex-start}
+.hero-stack{display:flex;flex-direction:column}
+.hero{padding:12px 0 8px}
+h1{font-size:clamp(28px,3.2vw,42px)}
+.stage{min-height:220px;background:#F4F6F8;border:1px solid #D9E0E8;border-radius:2px;box-shadow:none}
+.facts,.svc a,.svc .item,.steps div,.pcd,.frame{box-shadow:none;border-radius:2px;border:1px solid #D9E0E8}
+.ink{background:#fff;color:#0D213F}
+.ink:before{display:none}
+.ink h2,.ink .intro,.ink .checks li,.ink .hours{color:#0D213F}
+.ink .intro{color:#3e4a56}
+.frame{box-shadow:none;background:#fff;padding:0;border:1px solid #D9E0E8}
+.fold{filter:none}
+.btn{background:#00915A;border-color:#00915A;border-radius:2px;box-shadow:none}
+.btn:hover{background:#007A4C;border-color:#007A4C;transform:none;box-shadow:none}
+.btn.g{background:#fff;color:#0D213F;border-color:#0D213F}
+.head-cta{background:#00915A;color:#fff;border:1px solid #00915A;border-radius:2px;padding:10px 14px;font-weight:700;white-space:nowrap}
+.head-cta:hover{background:#007A4C}
+header{background:#fff;backdrop-filter:none;box-shadow:none;border-bottom:1px solid #D9E0E8}
+nav a{color:#0D213F}
+nav a:hover{color:#00915A}
+body{background:#F5F7FA;background-image:none;color:#0D213F}
+.dock{display:none}
+.split{background:#fff;border-bottom:1px solid #D9E0E8;padding:36px 0 40px}
+.split-grid{display:grid;grid-template-columns:1fr 1.05fr;gap:36px;align-items:center}
+.eyebrow{font-size:14px;font-weight:600;color:#475569;margin:0 0 10px}
+.split h1{font-size:clamp(32px,3.4vw,46px);font-weight:800;line-height:1.2;color:#0D213F;margin:0 0 12px}
+.split .lead{color:#334155;font-size:17px;margin:0 0 18px;max-width:38rem}
+.split .phone{margin:12px 0 0;color:#0D213F;font-weight:600}
+.split .phone a{color:#0D213F}
+.frame-video{border:1px solid #D9E0E8;border-radius:4px;overflow:hidden;background:#111}
+.frame-video video{display:block;width:100%;aspect-ratio:16/9;background:#111}
+.cards{background:#F5F7FA;padding:32px 0 44px}
+.card3{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.scard{display:flex;flex-direction:column;background:#fff;border:1px solid #D9E0E8;border-radius:3px;overflow:hidden;min-height:100%;color:#0D213F}
+.scard img{width:100%;aspect-ratio:16/10;object-fit:cover;display:block}
+.scard .b{padding:16px 16px 18px;display:flex;flex-direction:column;gap:8px;flex:1}
+.scard h2{font-size:20px;margin:0;color:#0D213F}
+.scard p{margin:0;color:#334155;font-size:15px;line-height:1.55;flex:1}
+.scard .go{color:#00915A;font-weight:700;margin-top:6px}
+.work{background:#F5F7FA;color:#0D213F;padding:8px 0 40px}
+.work h2{margin-bottom:16px;color:#0D213F}
+.work-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;align-items:stretch}
+.work figure{margin:0;background:#fff;border:1px solid #D9E0E8;border-radius:3px;overflow:hidden;display:flex;flex-direction:column}
+.work img{width:100%;height:auto;aspect-ratio:4/3;object-fit:cover;object-position:center;display:block}
+.work figcaption{padding:8px 10px 10px;font-size:14px;font-weight:600;line-height:1.4;color:#0D213F;background:#fff;border-top:1px solid #D9E0E8}
+.sheet{background:#F4F3EF;color:#0D213F;padding:28px 0 56px}
+.titleblock{width:100%;border-collapse:collapse;background:#fff;border:1px solid #0D213F}
+.titleblock th,.titleblock td{border:1px solid #0D213F;padding:10px 12px;text-align:right;font-size:15px}
+.titleblock th{width:22%;font-weight:700;background:#07111F;color:#F4F3EF}
+.screen{background:#07111F;color:#F4F3EF;padding:56px 0}
+.screen h2,.screen .intro{color:#F4F3EF}
+.screen .intro{color:#c9d4df}
+.screen .pb span{background:#00915A;border-radius:2px;padding:14px 22px;font-weight:800}
+@media (prefers-reduced-motion:reduce){
+  .frame-video video{display:block}
+}
+@media(max-width:760px){
+  .hero-stack{display:flex}
+  html,body{overflow-x:hidden}
+  .ctas{flex-wrap:wrap}
+  .fold{display:none}
+  .titleblock{table-layout:fixed;width:100%}
+  .split-grid,.card3,.work-grid{grid-template-columns:1fr}
+  .split{padding:24px 0 28px}
+  .pillars{order:-1;grid-template-columns:1fr}
+  .head-cta{display:none}
+  .logo img{height:44px}
+  .dock{display:grid;grid-template-columns:1fr 1fr 1fr;position:fixed;left:0;right:0;top:auto;bottom:0;z-index:90;height:52px;background:#0D213F}
+  .dock a{color:#fff;text-align:center;padding:16px 6px;font-weight:700;font-size:14px;border-inline-start:1px solid rgba(255,255,255,.22)}
+  .dock a:first-child{border-inline-start:0}
+  body{padding-bottom:56px}
+  .hram-wa{display:none}
+  .c{padding:0 16px}
+  .burger{display:block}
+  nav{display:none;position:absolute;top:100%;inset-inline:0;background:#fff;border-bottom:1px solid var(--line);padding:8px 16px 16px}
+  nav.open{display:block}
+  nav ul{flex-direction:column;gap:12px;font-size:17px}
+  .head-phone{display:none}
+  form{grid-template-columns:1fr;padding:16px}
+  .hram-wa span{display:none}
+  .hram-wa{padding:12px}
+}
 </style>
-<a class="hram-wa" href="https://wa.me/972543489357?text=%D7%A9%D7%9C%D7%95%D7%9D%2C%20%D7%94%D7%92%D7%A2%D7%AA%D7%99%20%D7%9E%D7%94%D7%90%D7%AA%D7%A8%20hram.co.il" target="_blank" rel="noopener noreferrer" aria-label="שלחו לנו הודעה בוואטסאפ">
-<svg viewBox="0 0 32 32" aria-hidden="true" focusable="false"><path d="M16.04 3C9.4 3 4 8.4 4 15.03c0 2.12.55 4.18 1.6 6L4 29l8.17-1.57a12.03 12.03 0 0 0 5.87 1.5h.01C24.68 28.93 30 23.6 30 16.97 30 10.4 24.67 3 16.04 3zm0 22.9h-.01a10 10 0 0 1-5.1-1.4l-.37-.22-4.85.93.98-4.73-.24-.38a9.97 9.97 0 0 1-1.53-5.3C4.92 9.4 9.56 5 16.04 5 22.6 5 27.1 9.6 27.1 16.1c0 5.5-4.54 9.8-11.06 9.8zm5.5-7.46c-.3-.15-1.78-.88-2.05-.98-.28-.1-.48-.15-.68.15-.2.3-.78.98-.95 1.18-.18.2-.35.22-.65.07-.3-.15-1.27-.47-2.42-1.5-.9-.8-1.5-1.78-1.67-2.08-.18-.3-.02-.46.13-.6.13-.14.3-.35.45-.52.15-.18.2-.3.3-.5.1-.2.05-.38-.02-.53-.08-.15-.68-1.64-.93-2.25-.25-.58-.5-.5-.68-.5h-.58c-.2 0-.53.08-.8.38-.28.3-1.05 1.03-1.05 2.5s1.08 2.9 1.23 3.1c.15.2 2.1 3.2 5.1 4.5.72.3 1.28.5 1.7.63.72.23 1.37.2 1.88.12.58-.08 1.78-.73 2.03-1.43.25-.7.25-1.3.18-1.43-.08-.13-.28-.2-.58-.35z"/></svg>
-<span>שלחו לנו הודעה בוואטסאפ</span>
+</head>
+<body>
+<header id="hd">
+<div class="c nav">
+<a href="#top" class="logo"><img src="/img/logo.png" alt="הרם הנדסה ותחבורה"></a>
+<nav id="nv">
+<ul>
+<li><a href="/services/">שירותי הנדסה</a></li>
+<li><a href="/plan-printing/">מכון העתקות</a></li>
+<li><a href="/products/">תוכנות וכלים</a></li>
+<li><a href="/help/">מאמרים ועזרה</a></li>
+<li><a href="/about/">אודות</a></li>
+</ul>
+</nav>
+<a class="head-cta" href="/plan-printing/">שליחת תוכניות / צור קשר</a>
+<button class="burger" type="button" aria-expanded="false" aria-controls="nv">תפריט</button>
+</div>
+</header>
+<main id="top">
+<section class="split">
+<div class="c split-grid">
+<div>
+<p class="eyebrow">הרם הנדסה ותחבורה בע״מ · טורעאן</p>
+<h1>תכנון תחבורה, כבישים ומכון העתקות</h1>
+<p class="lead">תכנון תנועה וכבישים, נספחי חניה, הסדרי תנועה זמניים ופיקוח הנדסי בצפון, לצד מכון העתקות והדפסות A0–A4 במשרד ברחוב אבן סינא 105.</p>
+<div class="ctas">
+<a class="btn" href="/plan-printing/">שליחת תוכניות להדפסה</a>
+<a class="btn g" href="/services/">שירותי הנדסה</a>
+</div>
+<p class="phone">טלפון: <a href="tel:0543489357" dir="ltr">054-3489357</a></p>
+</div>
+<div class="frame-video">
+<video id="promo" controls autoplay muted loop playsinline preload="metadata" poster="/img/stills/hero-poster.jpg" src="/video/hram_promo_1080p.mp4"></video>
+</div>
+</div>
+</section>
+<section class="cards" aria-label="שלושת תחומי המשרד">
+<div class="c card3">
+<a class="scard" href="/services/">
+<img src="/img/work/under-bridge.jpg" alt="אתר עבודות והסדרי תנועה מתחת לגשר" width="901" height="1600">
+<div class="b"><h2>הנדסה ותכנון תחבורה</h2><p>נספחי תנועה וחניה, הסדרי תנועה זמניים, צמתים, כיכרות וכבישים בצפון.</p><span class="go">לשירותי ההנדסה ←</span></div>
 </a>
-<!-- HRAM-WA-BUTTON:end -->
-</body></html>
+<a class="scard" href="/plan-printing/">
+<img src="/img/copy-bureau.jpg" alt="פלוטר וסורק במכון ההעתקות" width="1370" height="615">
+<div class="b"><h2>מכון העתקות והדפסות A0–A4</h2><p>הדפסה, סריקה, קיפול גרמושקה, כריכה וקאפה. מחשבון והעלאת PDF או DWF.</p><span class="go">למחשבון והעלאת קבצים ←</span></div>
+</a>
+<a class="scard" href="/products/">
+<img src="/products/img/parking_ribbon.webp" alt="צילום מסך של HRAM Parking ב-AutoCAD">
+<div class="b"><h2>תוכנות HRAM Pro Suite</h2><p>Parking Pro ₪1,349. Road &amp; Roundabout ₪3,130. החבילה ₪3,799. למחשב לשנה, כולל מע״מ.</p><span class="go">לחנות התוכנות ←</span></div>
+</a>
+</div>
+</section>
+<section class="work" aria-labelledby="work-title">
+<div class="c">
+<h2 id="work-title">מפרויקטים ותוכניות המשרד</h2>
+<div class="work-grid">
+<figure><img src="/img/work/bus-bay.webp" alt="תצלום אוויר עם תכנון מפרץ אוטובוס" width="1131" height="1600"><figcaption>תכנון תחבורה ומפרצי אוטובוס על תצ״א</figcaption></figure>
+<figure><img src="/img/work/under-bridge.jpg" alt="אתר עבודות והסדרי תנועה מתחת לגשר" width="901" height="1600"><figcaption>ביצוע והסדרי תנועה בשטח</figcaption></figure>
+<figure><img src="/img/work/sidewalk-lighting.jpg" alt="מדרכה משתלבת עקולה ותאורת רחוב" width="739" height="1600"><figcaption>תשתיות, מדרכות ותאורה</figcaption></figure>
+<figure><img src="/img/work/fence-wall.jpg" alt="קיר בטון, גדר ותאורת תשתית" width="739" height="1600"><figcaption>קיר בטון, גדר ותאורה</figcaption></figure>
+<figure><img src="/img/work/retaining-wall.jpg" alt="יסוד בטון וברזל זיון לקיר תומך" width="739" height="1600"><figcaption>קירות תומכים ועבודות בטון</figcaption></figure>
+<figure><img src="/img/work/foundation-rebar.jpg" alt="ברזל זיון ביסוד בטון" width="1420" height="1600"><figcaption>ברזל זיון ביסוד בטון</figcaption></figure>
+<figure><img src="/img/work/public-stairs.jpg" alt="מדרגות ציבוריות עם מעקות וקירות אבן" width="901" height="1600"><figcaption>פיתוח ציבורי ונגישות</figcaption></figure>
+<figure><img src="/img/work/pavers.jpg" alt="ביצוע ריצוף באבנים משתלבות" width="1200" height="1600"><figcaption>ביצוע ריצוף משתלבות</figcaption></figure>
+<figure><img src="/img/work/wheelstops.jpg" alt="מדרכה ומעצורי גלגל" width="739" height="1600"><figcaption>מדרכה ומעצורי גלגל</figcaption></figure>
+</div>
+</div>
+</section>
+<section class="sheet" aria-label="טבלת כותרת">
+<div class="c">
+<table class="titleblock">
+<tr><th>משרד</th><td>הרם הנדסה ותחבורה בע״מ</td><th>ח.פ.</th><td dir="ltr">516561032</td></tr>
+<tr><th>מיקום</th><td>רחוב אבן סינא 105, טורעאן</td><th>דוא״ל</th><td><a href="mailto:office@hram.co.il">office@hram.co.il</a></td></tr>
+<tr><th>שעות משרד</th><td>א׳–ה׳, 09:00 עד 17:00</td><th>טלפון</th><td><a href="tel:0543489357" dir="ltr">054-3489357</a></td></tr>
+<tr><th>מכון העתקות</th><td>כל השבוע, כולל שישי ושבת, 08:00 עד 19:00</td><th>וואטסאפ</th><td><a href="https://wa.me/972528790339" dir="ltr">052-8790339</a></td></tr>
+</table>
+</div>
+</section>
+<section id="services">
+<div class="c">
+<h2>שירותי המשרד</h2>
+<p class="intro">עובדים עם רשויות, יזמים, אדריכלים וקבלנים. אינג' מוחמד סבאח מלווה את התיק, ואפשר לדבר איתו ישירות.</p>
+<div class="svc">
+<a href="/services/traffic-engineer-north/"><h3>תכנון תנועה וכבישים</h3><p>תכנון גיאומטרי, צמתים, כיכרות, חניונים והסדרי תנועה.</p></a>
+<a href="/services/traffic-parking-appendix/"><h3>נספח תנועה וחניה</h3><p>נספח להיתר בנייה ולתוכנית, כולל מאזן חניה לפי התקן שחל על הפרויקט.</p></a>
+<a href="/services/temporary-traffic-arrangements/"><h3>הסדרי תנועה זמניים</h3><p>תוכנית לעבודות בדרך: שילוט, תמרור ושלביות הביצוע.</p></a>
+<div class="item"><h3>פיקוח וניהול</h3><p>ליווי הביצוע בשטח, לוחות זמנים, ותיאום מול קבלנים וגורמי הרשות.</p></div>
+</div>
+</div>
+</section>
+
+<section id="areas" class="band">
+<div class="c two">
+<div>
+<h2>תחומי עבודה</h2>
+<ul class="plain">
+<li><b>תחבורה וכבישים</b><span>דרכים, צמתים, כיכרות, חניונים ועבודות פיתוח.</span></li>
+<li><b>קונסטרוקציה ומבנים</b><span>שלד למגורים, למבני ציבור ולמבני תעשייה.</span></li>
+<li><b>פיקוח</b><span>בדיקת התאמה לתוכניות ולתקן במהלך הביצוע.</span></li>
+</ul>
+</div>
+<div>
+<h2 id="why">איך מתנהל תיק</h2>
+<ul class="plain">
+<li><b>מהנדס אחד על התיק</b><span>מוחמד סבאח אחראי על התכנון ועל הקשר מולכם.</span></li>
+<li><b>עבודה מול הרשות</b><span>הגשת התוכניות והמענה להערות, עד האישור.</span></li>
+<li><b>אותו משרד גם מדפיס</b><span>אפשר להכין את הסט להגשה כאן: הדפסה, קיפול וסריקה.</span></li>
+</ul>
+</div>
+</div>
+</section>
+
+<section id="copy" class="ink">
+<div class="c exhibit">
+<div>
+<h2>מכון העתקות</h2>
+<p class="intro">שולחים תוכנית בוואטסאפ או במייל, ובאים לאסוף. למשרדים ולקבלנים אפשר לפתוח חשבון חודשי.</p>
+<ul class="checks">
+<li>צילום והדפסת תוכניות בצבע ובשחור-לבן, בפלוטר עד A0</li>
+<li>סריקת תוכניות לדיגיטל</li>
+<li>קיפול תוכניות (גרמושקות)</li>
+<li>צילום וכריכת חוברות</li>
+<li>הדבקה על גבי קאפה</li>
+<li>הדפסות צבע</li>
+</ul>
+<p class="hours">פתוח כל השבוע, כולל שישי ושבת, 08:00 עד 19:00.<br>נייד / וואטסאפ לשליחת קבצים: <a href="https://wa.me/972528790339" dir="ltr">052-8790339</a></p>
+<div class="ctas" style="margin-top:16px">
+<a class="btn" href="/plan-printing/">מחירון והזמנה</a>
+<a class="btn g" href="https://wa.me/972528790339" target="_blank" rel="noopener noreferrer">שליחת קובץ בוואטסאפ</a>
+</div>
+</div>
+<div class="frame tilt">
+<img src="/img/copy-bureau.jpg" alt="מכון ההעתקות בטורעאן: סורק ROWE, פלוטר ומסך עם תוכנית" width="1370" height="615">
+<div class="fold" aria-hidden="true"><span></span><span></span><span></span></div>
+<p class="stage-cap" style="position:static;margin-top:8px;background:transparent;border:0;padding:0">הציוד במכון, רחוב אבן סינא 105.</p>
+</div>
+</div>
+</section>
+<section id="process">
+<div class="c">
+<h2>מהלך עבודה על פרויקט</h2>
+<div class="steps">
+<div><h3>שיחה</h3><p>מבינים את המגרש, השלב, ומה הרשות מבקשת.</p></div>
+<div><h3>תכנון והגשה</h3><p>תוכניות לפי התקן, והגשה עד קבלת האישור.</p></div>
+<div><h3>ליווי הביצוע</h3><p>פיקוח ותיאום מול הקבלן בזמן העבודה.</p></div>
+<div><h3>מסירה</h3><p>השלמות ומסירת החומר בסוף התיק.</p></div>
+</div>
+</div>
+</section>
+
+
+<section id="traffic-services">
+<div class="c">
+<h2>תכנון תנועה בצפון</h2>
+<p class="intro">נספחי תנועה וחניה להיתר ולתוכנית, תוכניות הסדרי תנועה זמניים, ותכנון כבישים, צמתים וחניונים.</p>
+<div class="ctas">
+<a class="btn" href="/services/traffic-engineer-north/">מהנדס תנועה בצפון</a>
+<a class="btn g" href="/services/traffic-parking-appendix/">נספח תנועה וחניה</a>
+<a class="btn g" href="/services/temporary-traffic-arrangements/">הסדרי תנועה זמניים</a>
+<a class="btn g" href="/articles/parking-standard-guide/">איך מחשבים תקן חניה</a>
+</div>
+</div>
+</section>
+
+<section id="products" class="band">
+<div class="c">
+<h2>כלים למתכנני תנועה</h2>
+<p class="intro">תוספי AutoCAD ותבניות שאנחנו משתמשים בהם במשרד. הרישיון שנתי, והמחיר כולל מע״מ.</p>
+<figure style="margin:0 0 16px">
+<video src="/assets/products/suite4/HRAM_ProSuite4_overview_he.mp4" poster="/assets/products/suite4/HRAM_ProSuite4_overview_he.webp" controls playsinline preload="metadata" style="width:100%;display:block;background:#111;border:1px solid var(--line)">
+<track kind="subtitles" srclang="he" label="עברית" src="/assets/products/suite4/HRAM_ProSuite4_overview_he.vtt">
+</video>
+</figure>
+<div class="products">
+<a class="pcd" href="/products/parking-suite/"><img src="/products/img/parking_cover.webp" alt="HRAM Parking Pro" width="640" height="400"><div class="b"><h3>HRAM Parking Pro</h3><p>תוסף AutoCAD לחניות, בדיקת תמרון, תמרורים וגיליונות.</p><div class="pr">₪1,349<small>למחשב לשנה · כולל מע״מ</small></div><span class="more">לפרטים</span></div></a>
+<a class="pcd" href="/products/traffic-toolkit/"><img src="/products/img/toolkit_cover.webp" alt="HRAM Traffic Toolkit" width="640" height="400"><div class="b"><h3>HRAM Traffic Toolkit v1</h3><p>פקודות LISP, מחשבון חניה באקסל ואומדן כמויות לכבישים.</p><div class="pr">₪299<small>כולל מע״מ</small></div><span class="more">לפרטים</span></div></a>
+<a class="pcd" href="/products/temp-traffic-estimate/"><img src="/products/img/temp_traffic_3.webp" alt="תבנית אומדן הסדרי תנועה זמניים" width="640" height="400"><div class="b"><h3>אומדן הסדרי תנועה זמניים</h3><p>תבנית Excel לתמרורים, קונוסים, מחסומים ופקחים.</p><div class="pr">₪179<small>כולל מע״מ</small></div><span class="more">לפרטים</span></div></a>
+<a class="pcd" href="/products/course/"><img src="/products/img/course_cover.webp" alt="קורס הסדרי תנועה ב-AutoCAD" width="640" height="400"><div class="b"><h3>קורס הסדרי תנועה ב-AutoCAD</h3><p>שמונה מודולים, מהרגולציה ועד גיליון להגשה.</p><div class="pr">בקרוב<small>רשימת המתנה</small></div><span class="more">לפרטים</span></div></a>
+</div>
+<p class="suite-note">HRAM Road &amp; Roundabout: ₪3,130 למחשב לשנה, כולל מע״מ. חבילת HRAM Pro Suite 4 (Parking Pro ו-Road &amp; Roundabout): ₪3,799 למחשב לשנה, כולל מע״מ. <a href="/products/suite-4/">לעמוד החבילה</a> · <a href="/products/">לכל המוצרים</a></p>
+</div>
+</section>
+
+<section id="contact">
+<div class="c contact">
+<div>
+<h2>צור קשר</h2>
+<p class="intro">כתבו כמה מילים על הפרויקט, או התקשרו. נחזור בשעות המשרד.</p>
+<div class="ci">
+<div><small>טלפון משרד</small><a href="tel:0543489357" dir="ltr">054-3489357</a></div>
+<div><small>נייד / וואטסאפ, גם לשליחת קבצים</small><a href="https://wa.me/972528790339?text=%D7%A9%D7%9C%D7%95%D7%9D%2C%20%D7%94%D7%92%D7%A2%D7%AA%D7%99%20%D7%9E%D7%94%D7%90%D7%AA%D7%A8%20hram.co.il" dir="ltr" target="_blank" rel="noopener noreferrer">052-8790339</a></div>
+<div><small>דוא״ל</small><a href="mailto:office@hram.co.il">office@hram.co.il</a></div>
+<div><small>כתובת</small>רחוב אבן סינא 105, טורעאן</div>
+<div><small>משרד ההנדסה</small>א׳–ה׳, 09:00 עד 17:00</div>
+<div><small>מכון העתקות</small>כל השבוע, כולל שישי ושבת, 08:00 עד 19:00</div>
+</div>
+</div>
+<form id="fm">
+<h3>שליחת פנייה</h3>
+<label>שם מלא<input name="n" required autocomplete="name"></label>
+<label>טלפון<input name="p" type="tel" required autocomplete="tel" dir="ltr"></label>
+<label class="f">נושא
+<select name="t">
+<option>תכנון תנועה וכבישים</option>
+<option>נספח תנועה וחניה</option>
+<option>הסדרי תנועה זמניים</option>
+<option>פיקוח או ניהול פרויקט</option>
+<option>הדפסה או סריקת תוכניות</option>
+<option>אחר</option>
+</select>
+</label>
+<label class="f">פרטים<textarea name="m" placeholder="יישוב, סוג הבקשה, שלב הפרויקט"></textarea></label>
+<button class="btn f" type="submit">שליחת פנייה</button>
+<p class="note f">השליחה פותחת את תוכנת הדואר עם הפנייה, אל office@hram.co.il.</p>
+</form>
+</div>
+</section>
+</main>
+<footer>
+<div class="c">
+<div class="ft">
+<div>
+<a href="/" class="logo"><img src="/img/logo.png" alt="הרם הנדסה ותחבורה"></a>
+<p>משרד הנדסה ותחבורה ומכון העתקות. רחוב אבן סינא 105, טורעאן.</p>
+</div>
+<div>
+<h2>ניווט</h2>
+<ul>
+<li><a href="#services">שירותים</a></li>
+<li><a href="/services/">תכנון תנועה</a></li>
+<li><a href="/plan-printing/">הדפסות וסריקות</a></li>
+<li><a href="/products/">מוצרים</a></li>
+<li><a href="/about/">אודות</a></li>
+<li><a href="/articles/">מאמרים</a></li>
+<li><a href="/help/">עזרה</a></li>
+<li><a href="#contact">צור קשר</a></li>
+</ul>
+</div>
+<div>
+<h2>התקשרות</h2>
+<ul>
+<li>רחוב אבן סינא 105, טורעאן</li>
+<li>משרד: <a href="tel:0543489357" dir="ltr">054-3489357</a></li>
+<li>נייד / וואטסאפ: <a href="https://wa.me/972528790339" dir="ltr" target="_blank" rel="noopener noreferrer">052-8790339</a></li>
+<li><a href="mailto:office@hram.co.il">office@hram.co.il</a></li>
+<li>משרד: א׳–ה׳ 09:00 עד 17:00</li>
+<li>מכון העתקות: כל השבוע 08:00 עד 19:00</li>
+</ul>
+</div>
+</div>
+<div class="cp">
+<span>© 2026 הרם הנדסה ותחבורה בע״מ, מוחמד סבאח. כל הזכויות שמורות. ח.פ. 516561032. · <a href="/tasks/">HRAM Tasks</a></span>
+<span><a href="/help/">עזרה</a> · <a href="/legal/terms/">תקנון</a> · <a href="/legal/refund/">ביטולים והחזרים</a> · <a href="/legal/privacy/">פרטיות</a> · <a href="/legal/accessibility/">נגישות</a></span>
+</div>
+</div>
+</footer>
+<a class="hram-wa" href="https://wa.me/972528790339?text=%D7%A9%D7%9C%D7%95%D7%9D%2C%20%D7%94%D7%92%D7%A2%D7%AA%D7%99%20%D7%9E%D7%94%D7%90%D7%AA%D7%A8%20hram.co.il" target="_blank" rel="noopener noreferrer" aria-label="שליחת הודעה בוואטסאפ למספר 052-8790339">
+<svg viewBox="0 0 32 32" aria-hidden="true"><path d="M16.04 3C9.4 3 4 8.4 4 15.03c0 2.12.55 4.18 1.6 6L4 29l8.17-1.57a12.03 12.03 0 0 0 5.87 1.5h.01C24.68 28.93 30 23.6 30 16.97 30 10.4 24.67 3 16.04 3zm0 22.9h-.01a10 10 0 0 1-5.1-1.4l-.37-.22-4.85.93.98-4.73-.24-.38a9.97 9.97 0 0 1-1.53-5.3C4.92 9.4 9.56 5 16.04 5 22.6 5 27.1 9.6 27.1 16.1c0 5.5-4.54 9.8-11.06 9.8zm5.5-7.46c-.3-.15-1.78-.88-2.05-.98-.28-.1-.48-.15-.68.15-.2.3-.78.98-.95 1.18-.18.2-.35.22-.65.07-.3-.15-1.27-.47-2.42-1.5-.9-.8-1.5-1.78-1.67-2.08-.18-.3-.02-.46.13-.6.13-.14.3-.35.45-.52.15-.18.2-.3.3-.5.1-.2.05-.38-.02-.53-.08-.15-.68-1.64-.93-2.25-.25-.58-.5-.5-.68-.5h-.58c-.2 0-.53.08-.8.38-.28.3-1.05 1.03-1.05 2.5s1.08 2.9 1.23 3.1c.15.2 2.1 3.2 5.1 4.5.72.3 1.28.5 1.7.63.72.23 1.37.2 1.88.12.58-.08 1.78-.73 2.03-1.43.25-.7.25-1.3.18-1.43-.08-.13-.28-.2-.58-.35z"/></svg>
+<span>וואטסאפ</span>
+</a>
+<nav class="dock" aria-label="פעולות מהירות">
+<a href="tel:0543489357">חיוג מהיר</a>
+<a href="https://wa.me/972528790339?text=%D7%A9%D7%9C%D7%95%D7%9D%2C%20%D7%A9%D7%9C%D7%99%D7%97%D7%AA%20%D7%A7%D7%95%D7%91%D7%A5" target="_blank" rel="noopener noreferrer">וואטסאפ</a>
+<a href="https://waze.com/ul?ll=32.77766,35.38047&navigate=yes" target="_blank" rel="noopener noreferrer">Waze</a>
+</nav>
+<script src="/js/motion.js" defer></script>
+<script>
+var burger=document.querySelector('.burger'),nv=document.getElementById('nv');
+burger.addEventListener('click',function(){var open=nv.classList.toggle('open');burger.setAttribute('aria-expanded',open?'true':'false')});
+nv.querySelectorAll('a').forEach(function(a){a.addEventListener('click',function(){nv.classList.remove('open');burger.setAttribute('aria-expanded','false')})});
+document.getElementById('fm').onsubmit=function(e){
+  e.preventDefault();
+  var f=new FormData(this);
+  var b='שם: '+f.get('n')+'\nטלפון: '+f.get('p')+'\nנושא: '+f.get('t')+'\n\n'+f.get('m');
+  location.href='mailto:office@hram.co.il?subject='+encodeURIComponent('פנייה מהאתר – '+f.get('t'))+'&body='+encodeURIComponent(b);
+};
+(function(){
+  var v=document.getElementById('promo');
+  if(matchMedia('(prefers-reduced-motion: reduce)').matches){v.removeAttribute('autoplay');v.pause()}
+})();
+</script>
+</body>
+</html>

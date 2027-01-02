@@ -1,4 +1,6 @@
 User-agent: *
 Allow: /
+Disallow: /tasks/
+Disallow: /downloads/
 
 Sitemap: https://hram.co.il/sitemap.xml
